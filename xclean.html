@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/v4.css">
   <link rel="stylesheet" href="css/pages4.css">
   <link rel="stylesheet" href="css/x.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","@sparkjsdev/spark":"./vendor/spark/spark.module.js"}}</script>
   <script type="module" src="js/v4/common.js"></script>
   <script type="module" src="js/x.js"></script>
   <script type="module" src="js/site.js"></script>
@@ -95,7 +96,7 @@
       <p class="v4-plain-h">In plain words</p>
       <p>This page is for engineers. It describes xclean, our robot software.</p>
       <p>xclean tells a robot where it is, and where it has been, while it moves. It needs a camera with two eyes (a stereo camera) and a computer with an NVIDIA graphics card. A motion sensor (IMU) is optional. It needs no satellite signal.</p>
-      <p>Free for anyone. Walk through <!-- gen:val:places.count -->8<!-- /gen:val:places.count --> real places that it helped to rebuild in 3-D.</p>
+      <p>Free for anyone. Walk through <!-- gen:val:places.count -->9<!-- /gen:val:places.count --> real places that it helped to rebuild in 3-D.</p>
       <a class="more" href="maps.html">See the 3-D places</a>
     </aside>
   </div>
@@ -123,7 +124,7 @@
     <div class="wrap doc">
       <aside class="toc" aria-label="On this page">
         <span class="label">On this page</span>
-        <a href="#what">What it does</a><a href="#numbers">In numbers</a><a href="#install">Install and run</a><a href="#status">Tested, and not yet</a><a href="#licence">Licence</a>
+        <a href="#what">What it does</a><a href="#numbers">In numbers</a><a href="#live">Live test</a><a href="#install">Install and run</a><a href="#status">Tested, and not yet</a><a href="#licence">Licence</a>
       </aside>
       <div class="prose">
         <div class="disclose disclose--ion" data-code-when="pending" hidden><h2 class="disclose-h">The code is not public yet.</h2><p>The open-source release (Apache-2.0) is coming soon; the repository will be <code>github.com/necessityrobotics/xclean</code>. Until then, <a href="https://github.com/necessityrobotics">github.com/necessityrobotics</a> is our organisation page.</p></div>
@@ -148,9 +149,70 @@
         <p class="note">Measured on one desktop (RTX 5090) with its normal background load, host-side from frame arrival to the loop-corrected pose, in our development environment. The 38 routes were held out from xclean's development; 10 of them were run in a first launch that we set aside; we read no accuracy number from it. Robustness caveat: on 2 of those 38 routes a lock-step replay attempt was classed as a crash after a power outage (both have a valid re-run), and the unsupported-frames check passed on 9 routes, failed on 4 and is pending on 25 (all MADMAX, whose ground truth has known faults). The engine was frozen with one of its pre-registered tests (K14) failed on two routes and passed on a third (kitti_09) only through its no-harm clause; <a href="results.html#disclosures">details</a>. Source: the final board of 2026-10-30 (<a href="data/board.json">data/board.json</a> on this site).</p>
         <p>Accuracy against other systems, wins and losses, is on the <a href="results.html#accuracy">results page</a>.</p>
 
+        <h2 id="live">Live test on a laptop</h2>
+        <p>On 28 November 2026 we carried our OAK-D-Lite camera by hand through an office: about 7 minutes (413 s) and about 45 m. xclean ran live on a laptop with an Intel Core i5-12450HX processor, 16 GB of memory and an NVIDIA GeForce RTX 3050 Laptop GPU (6 GB). It told us where the camera was for the whole walk. No robot moved the camera.</p>
+        <div class="fd-hw fd-hw--live">
+          <figure class="fd-hw-fig">
+            <video controls muted playsinline preload="metadata" poster="img/hw/live_walk_poster.jpg" width="544" height="680" aria-label="Video, 14 seconds, no sound: a person carries the stereo camera and the laptop that runs xclean along a wall">
+              <source src="img/hw/live_walk.mp4" type="video/mp4">
+            </video>
+            <figcaption>Video, 14 s, no sound: a part of the test. The camera and the laptop that runs xclean are carried by hand.</figcaption>
+          </figure>
+          <figure class="fd-hw-fig">
+            <img src="img/hw/live_view.png" alt="The live view at the end of the walk: the path of the camera seen from above, and the live numbers of xclean" width="1060" height="640" loading="lazy" decoding="async">
+            <figcaption>The live view at the end of the walk. The line is the path that xclean gave live, seen from above (scale bar: 1 m). Its numbers are the running display at the end of the walk; the final figures are in the list below. We left out its camera picture and the camera's serial number.</figcaption>
+          </figure>
+        </div>
+        <ul class="ab-list">
+          <li><b>Tracking:</b> 100 % of the 7,606 images that xclean used, in one piece; the longest gap between two positions was 0.23 s. xclean did not lose the camera once.</li>
+          <li><b>Delay:</b> 68 ms from the arrival of an image to its position (median of the 7,606 images that xclean used; 111 ms at the 95th percentile). For comparison: on recorded routes replayed on our desktop PC with an NVIDIA RTX 5090, the median is 20.4 ms. That measure is made in another way: it also counts skipped images.</li>
+          <li><b>Images skipped:</b> the laptop was too slow for every image. To stay live, xclean skipped 4,802 of 12,408 images (38.7 %). The recording keeps all of them.</li>
+          <li><b>Back at the start:</b> the walk ended where it started. Before xclean closed the loop, the two ends of its path were 0.21 m apart; after, 0.03 m. This walk has no ground truth, so this is not a measure of accuracy.</li>
+          <li><b>Three maps from the same walk:</b> our map builder made three 3-D maps of the office from this run: see <a href="#live-maps">below</a>. The nrs-large map is also one of our 3-D places: <a href="explore.html?map=oak_164105">walk into it</a>.</li>
+        </ul>
+
+        <h3 class="fd-h3 xl-h3" id="laptop">The laptop</h3>
+        <ul class="ab-list fd-spec">
+          <li><b>Processor:</b> Intel Core i5-12450HX (12th generation)</li>
+          <li><b>Graphics card:</b> NVIDIA GeForce RTX 3050 Laptop GPU, 6 GB. xclean ran on it.</li>
+          <li><b>Memory:</b> 16 GB DDR5, 4800 MT/s</li>
+          <li><b>Storage:</b> 512 GB NVMe SSD (Intel SSDPEKNW512G8; Windows shows 477 GB)</li>
+        </ul>
+        <p class="fd-note">As Windows Task Manager shows them on the laptop.</p>
+
+        <h3 class="fd-h3 xl-h3" id="live-maps">Three 3-D maps of the same walk</h3>
+        <p>After the walk, we built three 3-D maps of the office on our desktop PC. Each map uses the same recording, the same camera path from xclean and the same settings of our map builder. Only the depth is different: classic 32-path SGM, nrs-large or nrs-edge. Choose a map to compare them from the same spot.</p>
+        <div class="fd-l3" id="live3d">
+          <div class="fd-l3-bar" role="group" aria-label="The depth of the map">
+            <button type="button" class="fd-l3-b" data-k="sgm32" aria-pressed="false" data-still="img/hw/live_map_sgm32.jpg" data-alt="The 3-D map built with 32-path SGM depth, seen from the walk" data-facts="&lt;b&gt;32-path SGM&lt;/b&gt; (classic stereo matching): held-out PSNR 16.22 dB for the map alone, 15.64 dB with the backdrop; SSIM 0.659; 88,750 seed points."><b>32-path SGM</b><span>classic stereo matching</span></button>
+            <button type="button" class="fd-l3-b" data-k="large" aria-pressed="true" data-still="img/hw/live_map_large.jpg" data-alt="The 3-D map built with nrs-large depth, seen from the walk" data-facts="&lt;b&gt;nrs-large&lt;/b&gt; (our large ML depth model): held-out PSNR 16.53 dB for the map alone, 16.99 dB with the backdrop; SSIM 0.664; 191,154 seed points."><b>nrs-large</b><span>our large ML depth model</span></button>
+            <button type="button" class="fd-l3-b" data-k="edge" aria-pressed="false" data-still="img/hw/live_map_edge.jpg" data-alt="The 3-D map built with nrs-edge depth, seen from the walk" data-facts="&lt;b&gt;nrs-edge&lt;/b&gt; (our small ML depth model): held-out PSNR 16.50 dB for the map alone, 16.74 dB with the backdrop; SSIM 0.655; 198,893 seed points."><b>nrs-edge</b><span>our small ML depth model</span></button>
+          </div>
+          <div class="fd-l3-frame" data-start="60">
+            <img class="fd-l3-still" src="img/hw/live_map_large.jpg" alt="The 3-D map built with nrs-large depth, seen from the walk" width="1280" height="800" loading="lazy" decoding="async">
+          </div>
+          <div class="fd-l3-tools">
+            <button type="button" class="btn fd-l3-open">Open the 3-D maps</button>
+            <input class="fd-l3-slider" type="range" min="0" max="1" value="0" step="1" aria-label="Position along the walk" hidden>
+            <span class="fd-l3-note" aria-live="polite">About 10 MB for each map. Drag to look around. Keys 1, 2 and 3 choose the map.</span>
+          </div>
+          <p class="fd-l3-facts" aria-live="polite"><b>nrs-large</b> (our large ML depth model): held-out PSNR 16.53 dB for the map alone, 16.99 dB with the backdrop; SSIM 0.664; 191,154 seed points.</p>
+        </div>
+        <div class="fd-t3wrap"><table class="fd-t3">
+          <caption>How close each map looks to 54 camera photos that we kept out of the build (higher is closer)</caption>
+          <thead><tr><th scope="col">Depth</th><th scope="col">Seed points</th><th scope="col">PSNR, map alone (dB)</th><th scope="col">PSNR, with the backdrop (dB)</th><th scope="col">SSIM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">32-path SGM<span>classic stereo matching</span></th><td>88,750</td><td>16.22</td><td>15.64</td><td>0.659</td></tr>
+            <tr><th scope="row">nrs-large<span>our large ML depth model</span></th><td>191,154</td><td>16.53</td><td>16.99</td><td>0.664</td></tr>
+            <tr><th scope="row">nrs-edge<span>our small ML depth model</span></th><td>198,893</td><td>16.50</td><td>16.74</td><td>0.655</td></tr>
+          </tbody>
+        </table></div>
+        <p class="fd-note">On this walk, both ML depths make a closer map than 32-path SGM on both PSNR measures. nrs-large is the best on all three measures. nrs-edge is close to nrs-large on PSNR, but its SSIM is the lowest of the three. One walk, indoors: on the eight places of our <a href="depth.html#maps">depth page</a>, nrs-large made the better map on 3 of 8 for the map alone. Seed points: the points with depth that start each map.</p>
+        <p>What this test is not: a person carried the camera, indoors. No robot moved it, and we did not write a pass mark before the test. The first run on a robot is still to come.</p>
+
         <h2 id="install">Install and run</h2>
         <p><span data-code-when="pending" hidden>Install and run instructions will be published with the code.</span><span data-code-when="public">Install it with pip: <code>pip install "xstereo-slam[gpu]"</code>, then run <code>xclean doctor</code>. The package name on <a href="https://pypi.org/project/xstereo-slam/" rel="noopener">PyPI</a> is <code>xstereo-slam</code>; the command is <code>xclean</code>. This command takes the newest versions of NumPy, SciPy, Numba and OpenCV, so it does not repeat our published numbers digit for digit; the README gives the command for the exact tested versions. For the source: <a href="https://github.com/necessityrobotics/xclean/archive/refs/tags/v0.3.1.zip">download xclean 0.3.1</a> (zip, about 1.4 MB), or clone it: <code>git clone https://github.com/necessityrobotics/xclean</code>. Install and run instructions are in its README. Any stereo rig, live: <a href="https://github.com/necessityrobotics/xclean/blob/main/docs/ANY_STEREO_LIVE.md">the guide</a>.</span> What you will need: a calibrated stereo camera or a recorded sequence (for live mode: a calibrated stereo rig; the OAK-D-Lite is the only camera we tested live); Windows 11 (64-bit) or Linux (x86-64 or ARM64); an NVIDIA GPU of the Turing generation (RTX 20 series) or newer, with a driver that supports CUDA 13 (R580 or newer); and Python 3.10 to 3.13 with pip, or conda and git. No CUDA Toolkit is needed: the pip packages or the conda environment carry the CUDA kernel compiler. On an NVIDIA Jetson, use JetPack 7 (Jetson Thor, or Orin on JetPack 7.2) or JetPack 6 (Jetson Orin, CUDA 12.6) with a Python venv<span data-code-when="pending" hidden>.</span><span data-code-when="public">: see the <a href="https://github.com/necessityrobotics/xclean/blob/main/docs/LINUX_JETSON.md">Linux and Jetson guide</a>.</span></p>
-        <div class="disclose"><h3>Known limits</h3><p>Tested on one machine: AMD Ryzen 9 9950X, NVIDIA RTX 5090, Windows 11. Other CPUs, GPUs and drivers are not tested. Linux and Jetson (version 0.2.0): every install route installs and passes the unit tests on GitHub's Linux machines (x86-64 and ARM64, no GPU), and every GPU kernel compiles for Jetson Orin and Thor, but we have not run xclean on a Linux GPU or a Jetson, so its accuracy and speed there are unmeasured. macOS has no CUDA. At start-up the GPU front end checks itself against the CPU code. If only its 3&times;3 solver differs (expected on CPUs without AVX-512), xclean prints a note and keeps the GPU front end. If another check fails, xclean says so and runs the whole route on the CPU front end, with higher latency.</p></div>
+        <div class="disclose"><h3>Known limits</h3><p>The board and its timings: one machine, AMD Ryzen 9 9950X, NVIDIA RTX 5090, Windows 11. Live, xclean also ran once on a laptop: Intel Core i5-12450HX, NVIDIA GeForce RTX 3050 Laptop GPU (6 GB) (<a href="#live">the live test</a>). Other CPUs, GPUs and drivers are not tested. Linux and Jetson (version 0.2.0): every install route installs and passes the unit tests on GitHub's Linux machines (x86-64 and ARM64, no GPU), and every GPU kernel compiles for Jetson Orin and Thor, but we have not run xclean on a Linux GPU or a Jetson, so its accuracy and speed there are unmeasured. macOS has no CUDA. At start-up the GPU front end checks itself against the CPU code. If only its 3&times;3 solver differs (expected on CPUs without AVX-512), xclean prints a note and keeps the GPU front end. If another check fails, xclean says so and runs the whole route on the CPU front end, with higher latency.</p></div>
 
         <h2 id="status">Tested, and not yet</h2>
         <div class="table-wrap"><table class="t status-t">
@@ -161,14 +223,15 @@
             <tr><td class="wrapcell">Release package 0.1.0: lock-step identity with the frozen engine, on CPU (5 routes)</td><td class="wrapcell"><span class="pass">Identical</span>, except once: the last frame of rosario_01 differed in 1 of 4 runs, from an end-of-stream race in the frozen engine's lock-step feeder</td></tr>
             <tr><td class="wrapcell">Release package 0.1.0: offline runner on the GPU</td><td class="wrapcell"><span class="pass">Byte for byte</span> the frozen engine's output under deterministic settings. Its default settings vary from run to run, for the frozen engine too.</td></tr>
             <tr><td class="wrapcell">Release package 0.1.0: lock-step and paced replay on the GPU</td><td class="wrapcell"><span class="pass">Same poses</span> as the frozen engine on every frame (EuRoC MH_04, and one of our OAK-D-Lite recordings on a quiet machine); paced latency within the final board's range</td></tr>
-            <tr><td class="wrapcell">Live on-device run of the release on the OAK-D-Lite</td><td class="wrapcell"><span class="pass">Done</span> with the camera standing still on a tripod: three 60 s live runs, 0 of 1,801 frames dropped in each. A live run with the camera moving is still to come.</td></tr>
+            <tr><td class="wrapcell">Live on-device run of the release on the OAK-D-Lite</td><td class="wrapcell"><span class="pass">Done</span> with the camera standing still on a tripod: three 60 s live runs, 0 of 1,801 frames dropped in each. A live run with the camera moving: see the next row.</td></tr>
+            <tr><td class="wrapcell">Live run with the camera moving (28 November 2026)</td><td class="wrapcell"><span class="pass">Done</span> once, indoors: the OAK-D-Lite carried by hand for 413 s (about 45 m), xclean live on a laptop (Intel Core i5-12450HX, NVIDIA GeForce RTX 3050 Laptop GPU 6 GB, 16 GB memory), run from our source code, not from the pip package. Tracking 100 %, one piece; median delay 68 ms; the laptop skipped 38.7 % of the images to stay live. No ground truth. Not on a robot. Details: <a href="#live">the live test</a>.</td></tr>
             <tr><td class="wrapcell">Our OAK-D-Lite routes on the board</td><td class="wrapcell">Recorded on the camera and replayed in real time (paced); no ground truth</td></tr>
             <tr><td class="wrapcell">A fresh install, without the CUDA Toolkit</td><td class="wrapcell"><span class="pass">Done</span> on our machine: the package installed into a new environment and passed <code>xclean doctor</code>; with the toolkit hidden from xclean, a whole EuRoC run gave the same trajectory. A machine that never had the toolkit is not tested.</td></tr>
             <tr><td class="wrapcell">Version 0.2.0 on Windows</td><td class="wrapcell"><span class="pass">264 pass</span> (5 skipped), unit tests with the GPU hidden; the SLAM engine is unchanged from 0.1.0. On the GPU, 0.2.0 was the baseline of the 0.3.0 tests: the same poses on every frame.</td></tr>
             <tr><td class="wrapcell">Linux and NVIDIA Jetson (version 0.2.0)</td><td class="wrapcell"><span class="pass">Installs</span> and passes its unit tests on GitHub's Linux machines (x86-64 and ARM64; conda, and CUDA 12.6 or 13 toolkits), and every GPU kernel compiles for Jetson Orin and Thor. Not yet run on a Linux GPU or a Jetson.</td></tr>
             <tr><td class="wrapcell">Version 0.3.0: any calibrated stereo rig, live (<code>xclean live --source</code>)</td><td class="wrapcell"><span class="pass">Done</span> for the OAK-D-Lite: a 30 s live run with the camera standing still, 0 of 901 frames dropped, the same poses as the replays of its recording. Unit tests 294 pass (5 skipped) on Windows; Linux CI 6 of 6. GPU poses identical to 0.2.0 on EuRoC V1_01_easy and our own OAK data. USB stereo cameras, two USB cameras and SDK sources: tested with recordings and simulated cameras only.</td></tr>
             <tr><td class="wrapcell">Version 0.3.1: install with pip alone (<code>pip install "xstereo-slam[gpu]"</code>)</td><td class="wrapcell"><span class="pass">Done</span> on our machine with the CUDA Toolkit hidden: <code>xclean doctor</code> shows no failure and 312 unit tests pass (5 skipped). With the exact tested versions, a whole EuRoC V1_01_easy run gives the same pose on every frame as 0.3.0. With the newest versions of NumPy, SciPy, Numba and OpenCV, the poses on that run differ by at most 3.0 cm; the error against ground truth is 3.65 cm, and 3.74 cm with the exact tested versions. On GitHub's Linux machines (x86-64 and ARM64, no GPU) the pip install passes its unit tests. The SLAM engine is unchanged from 0.3.0. A machine that never had the toolkit, a Linux GPU and a Jetson are not tested.</td></tr>
-    <tr><td class="wrapcell">Other GPUs, CPUs and drivers, another machine</td><td class="wrapcell">Not tested: all timings come from one desktop</td></tr>
+    <tr><td class="wrapcell">Other GPUs, CPUs and drivers, another machine</td><td class="wrapcell">Board timings: one desktop only. Live: one laptop with an NVIDIA GeForce RTX 3050 Laptop GPU (the live run above). Others not tested</td></tr>
           </tbody>
         </table></div>
 
@@ -193,5 +256,6 @@
   </div>
 </footer>
 <!-- /gen:footer -->
+<script type="module" src="js/fund_live3d.js"></script>
 </body>
 </html>

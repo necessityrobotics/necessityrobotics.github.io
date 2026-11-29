@@ -82,9 +82,11 @@ const dark = LIVE_HOME && darkEl ? mountDark(darkEl, stage, PHONE ? { at: [0.5, 
   : { at: [0.62, 0.36], light: TOUCH, intro: TOUCH }) : null;
 const caps = [...document.querySelectorAll('.h-cap')], rail = [...document.querySelectorAll('.h-rail li')];
 // phones: pictures of the same views, cut at each stop
-const PICS = ['/img/places/oak_161206_p.jpg', '/img/places/oak_161206_p.jpg', HERE('img/a_p2.jpg'), HERE('img/a_p3.jpg'), HERE('img/atlas_p.jpg'), HERE('img/atlas_p.jpg')];
+// owner 11-28 ("the camera goes to the far right on a slow link"): the pictures of stops 1-3 are frames of the LIVE view
+// (img/f_p1..3, f_l1..3; made with the walk at at00, see startLive), so a place that arrives late takes over without a jump
+const PICS = ['/img/places/oak_161206_p.jpg', HERE('img/f_p1.jpg'), HERE('img/f_p2.jpg'), HERE('img/f_p3.jpg'), HERE('img/atlas_p.jpg'), HERE('img/atlas_p.jpg')];
 // a desktop without the live place: the first screen is a frame of this very view (img/first.jpg)
-const PICS_L = [HERE('img/first.jpg'), HERE('img/first.jpg'), HERE('img/a_l2.jpg'), HERE('img/a_l3.jpg'), HERE('img/a_l3.jpg'), HERE('img/a_l3.jpg')];
+const PICS_L = [HERE('img/first.jpg'), HERE('img/f_l1.jpg'), HERE('img/f_l2.jpg'), HERE('img/f_l3.jpg'), HERE('img/f_l3.jpg'), HERE('img/f_l3.jpg')];
 
 // links keep the test switches; the 3-D view opens where the visitor is on the path
 const keep = new URLSearchParams();
@@ -382,6 +384,10 @@ async function startLive(handle) {
     live.rise = { cap, capAt, P1, P2, endPos, endTarget: mid.clone(), ahead, f: f.clone() };
   }
   build();
+  // a late arrival (a slow link, owner 11-28): the visitor has already left the first screen, so no walk will run. The
+  // pictures of stops 1-3 were made from this view with the walk at at00: the live view starts there too and takes over
+  // the picture on screen without a jump to the side.
+  if (bt >= RIDE_B) { live.ride.at = at00; live.ride.at0 = null; live.ride.lock = 0; build(); }
 
   const rp = new THREE.Vector3(), T = new THREE.Vector3(), yawQ = new THREE.Quaternion(), pv = new THREE.Vector3();
   const fwd = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(), F = new THREE.Vector3(), dir = new THREE.Vector3(), rot = new THREE.Quaternion(), dPar = new THREE.Vector3();

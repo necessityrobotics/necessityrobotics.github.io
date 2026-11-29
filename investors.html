@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="css/v4.css">
   <link rel="stylesheet" href="css/pages4.css">
   <link rel="stylesheet" href="css/x.css">
-  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","@sparkjsdev/spark":"./vendor/spark/spark.module.js"}}</script>
   <script type="module" src="js/v4/common.js"></script>
   <script type="module" src="js/x.js"></script>
   <script type="module" src="js/site.js"></script>
@@ -77,7 +77,7 @@
     <div class="wrap">
       <p class="eyebrow">For investors</p>
       <h1>We are raising our first round.</h1>
-      <p class="lead">Our software is released. The round will pay for the first robot that runs it: four wheels and two arms, to pick up litter from the streets of India.</p>
+      <p class="lead">Our software is released. The round will pay for the first robot that runs it, and for one paid task that the robot does from start to end.</p>
       <p class="phead-cap"><b>Behind this text</b> A park path in India, recorded with our own OAK-D-Lite camera. It is a 3-D place that we built, not a photo.</p>
     </div>
   </header>
@@ -86,32 +86,93 @@
     <div class="wrap doc ab-doc">
       <aside class="toc" aria-label="On this page">
         <span class="label">On this page</span>
-        <a href="#ask">The ask</a><a href="#built">What we have built</a><a href="#hardware">Hardware so far</a><a href="#round">What the round builds</a><a href="#team">Who we are</a><a href="#programmes">Grant programmes</a><a href="#limits">Not done yet</a><a href="#contact">Contact</a>
+        <a href="#ask">The ask</a><a href="#team">Who we are</a><a href="#built">What we have built</a><a href="#live">First live test</a><a href="#problem">The open problem</a><a href="#body">Our robot and its data</a><a href="#hardware">Hardware so far</a><a href="#round">What the round builds</a><a href="#money">How we use the money</a><a href="#limits">Not done yet</a><a href="#programmes">Grant programmes</a><a href="#contact">Contact</a>
       </aside>
       <div class="prose">
         <h2 id="ask">The ask</h2>
         <div class="fd-ask">
-          <p><b>We ask for funding to build our first robot:</b> four wheels and two arms, for one job: to pick up litter from the streets of India. It will run the software that we have already released. This round will build the robot and take it through three steps to milestone 1: the robot will pick up litter on a street in India. We raise one small round, paid in full at the start.</p>
-          <p>That software is built to tell a robot where it is, and how far away things are. It is open source. xclean is tested on <!-- gen:val:board.routes -->72<!-- /gen:val:board.routes --> recorded routes. Our depth models are tested on public sets of real photos that they never saw.</p>
+          <p><b>We raise about ₹4–5 crore (about US$475,000–600,000) for 18 months in one round, paid in full at the start.</b> That is about ₹22–28 lakh a month. Two founders, both full-time, in India: Sumedh Bouddh (software) and Karan Davande (hardware).</p>
+          <p><b>What it builds:</b> our first robot, with four wheels and an arm, running the software that we have already released. The robot will do one task for a buyer from start to end: go to the work, find the objects, pick them up, place them, and try again when a pick fails. We choose the task with the buyers who will pay for it. Three milestones in 18 months, each with a pass mark that we publish before the test.</p>
+          <p>That software is built to tell a robot where it is, and how far away things are. It is open source. xclean is tested on <!-- gen:val:board.routes -->72<!-- /gen:val:board.routes --> recorded routes. Our depth models are tested on public sets of real photos that they never saw. In our first live test on a moving camera, xclean tracked a 7-minute walk with no loss, on a laptop: see <a href="#live">First live test</a>.</p>
           <p>We have not built a working robot yet. Our hardware so far is one early arm prototype, and one four-wheel test platform from 2025 that drives but does no task.</p>
         </div>
         
         <p class="ab-mail"><a class="btn btn--ion" href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a> <a class="btn" href="explore.html">Walk into a 3-D place we built</a></p>
 
+        <h2 id="team">Who we are</h2>
+        <ul class="ab-list">
+          <li><b>Sumedh Bouddh</b>, founder. Author of our two papers and our technical note. He builds the software: xclean, the depth models and their tests. He is self-taught: his formal education ended with high school.</li>
+          <li><b>Karan Davande</b>, co-founder. He does all our hardware and mechatronics work, including the arm prototype. He holds a B.Tech in computer science.</li>
+        </ul>
+        <p>Necessity Robotics is a private limited company, registered in India. Both founders work on it full-time.</p>
+        <p>The company number (CIN), and the email and phone number of each founder, are on our <a href="about.html#who">About</a> page.</p>
+
         <h2 id="built">What we have built</h2>
         <p>A live SLAM system, two depth models and a map builder, in four open-source packages: xclean, nrs-large, nrs-edge and xclean-maps. All four were released in November 2026. All are free under Apache-2.0, also for commercial use. We developed and trained them on one desktop PC with one graphics card.</p>
         <ul class="ab-list">
-          <li><b>xclean: live SLAM.</b> It is built to tell a robot where it is, from a stereo camera. It uses no satellite signal (GPS). <!-- gen:val:board.speed_ms -->20.4<!-- /gen:val:board.speed_ms --> ms from the arrival of an image to its position (median, on one desktop PC with an NVIDIA RTX 5090). Tested on <!-- gen:val:board.runs -->216<!-- /gen:val:board.runs --> real-time replays of <!-- gen:val:board.routes -->72<!-- /gen:val:board.routes --> recorded routes: an indoor drone, cars, a rover, a farm robot and our own camera.
+          <li><b>xclean: live SLAM.</b> It is built to tell a robot where it is, from a stereo camera. It uses no satellite signal (GPS). <!-- gen:val:board.speed_ms -->20.4<!-- /gen:val:board.speed_ms --> ms from the arrival of an image to its position (median, on one desktop PC with an NVIDIA RTX 5090). Tested on <!-- gen:val:board.runs -->216<!-- /gen:val:board.runs --> real-time replays of <!-- gen:val:board.routes -->72<!-- /gen:val:board.routes --> recorded routes: an indoor drone, cars, a rover, a farm robot and our own camera. Live on a moving camera: once, carried by hand (<a href="#live">below</a>).
             <span class="fd-links"><a href="xclean.html">How it works</a><a href="results.html">Every result</a><code>pip install "xstereo-slam[gpu]"</code></span></li>
           <li><b>nrs-large: stereo depth.</b> How far away each point is, from two camera photos. We trained it from scratch, in <!-- gen:val:model.gpu_hours -->92<!-- /gen:val:model.gpu_hours --> hours on one graphics card, on computer-made images only. It passed <!-- gen:val:model.gate -->4 of 4<!-- /gen:val:model.gate --> pass marks that we set before training, on real photos it never saw. The network design (DLNR) and the training recipe are from other teams. The trained weights are ours.
             <span class="fd-links"><a href="depth.html">See the depth</a></span></li>
           <li><b>nrs-edge: a small depth model,</b> designed for the small computer inside a robot. It has 6 million parameters; nrs-large has 57 million. The network design (Lite Any Stereo V2) is from another team. The trained weights are ours.
             <span class="fd-links"><a href="nrs-edge.html#numbers">Its results</a><code>pip install nrs-edge</code></span></li>
           <li><b>xclean-maps: the map builder.</b> It turns a recording into a 3-D place. The 3-D places on this site use a newer version with our depth model; that version is not released yet.
-            <span class="fd-links"><a href="maps.html">The eight 3-D places</a></span></li>
+            <span class="fd-links"><a href="maps.html">The nine 3-D places</a></span></li>
           <li><b>Two papers and one technical note.</b> We publish them on this site as PDF; they are not peer-reviewed. They give the test protocols, every result and the limits.
             <span class="fd-links"><a href="papers/xclean_paper.pdf">xclean (PDF)</a><a href="papers/nrs_large_paper.pdf">nrs-large (PDF)</a><a href="papers/nrs_edge_note.pdf">nrs-edge (PDF)</a></span></li>
         </ul>
+
+        <h2 id="live">First live test on a moving camera</h2>
+        <p>On 28 November 2026 we carried our OAK-D-Lite camera by hand through an office: about 7 minutes (413 s) and about 45 m. xclean ran live on a laptop with an Intel Core i5-12450HX processor, 16 GB of memory and an NVIDIA GeForce RTX 3050 Laptop GPU (6 GB). It told us where the camera was for the whole walk. No robot moved the camera.</p>
+        <div class="fd-hw fd-hw--live">
+          <figure class="fd-hw-fig">
+            <video controls muted playsinline preload="metadata" poster="img/hw/live_walk_poster.jpg" width="544" height="680" aria-label="Video, 14 seconds, no sound: a person carries the stereo camera and the laptop that runs xclean along a wall">
+              <source src="img/hw/live_walk.mp4" type="video/mp4">
+            </video>
+            <figcaption>Video, 14 s, no sound: a part of the test. The camera and the laptop that runs xclean are carried by hand.</figcaption>
+          </figure>
+          <figure class="fd-hw-fig">
+            <img src="img/hw/live_view.png" alt="The live view at the end of the walk: the path of the camera seen from above, and the live numbers of xclean" width="1060" height="640" loading="lazy" decoding="async">
+            <figcaption>The live view at the end of the walk. The line is the path that xclean gave live, seen from above (scale bar: 1 m). Its numbers are the running display at the end of the walk; the final figures are in the list below. We left out its camera picture and the camera's serial number.</figcaption>
+          </figure>
+        </div>
+        <ul class="ab-list">
+          <li><b>Tracking:</b> on the laptop, xclean used 7,606 images and skipped 38.7 % of the camera images to keep up. It gave a position for 100 % of the images it used, in one piece; the longest gap between two positions was 0.23 s. It did not lose the camera once.</li>
+          <li><b>Delay:</b> 68 ms from the arrival of an image to its position, on the laptop (median of the images that xclean used; 111 ms at the 95th percentile). The 20.4 ms above is measured another way, in replays on our desktop PC.</li>
+          <li><b>Three 3-D maps of the walk:</b> the same recording and camera path, with depth from 32-path SGM, nrs-large and nrs-edge. You can compare them.</li>
+        </ul>
+        <p class="fd-links"><a href="xclean.html#live">The full test: every result, the laptop and the three 3-D maps</a></p>
+        <p>What this test is not: a person carried the camera, indoors. No robot moved it, and we did not write a pass mark before the test. Milestone 1 of the round is the first run on a robot.</p>
+
+        <h2 id="problem">The open problem</h2>
+        <p>Robots work well where the place is built around them. They still fail on mixed, messy objects in places built for people. The numbers below are from published results; the labs and companies named are not ours.</p>
+        <div class="fd-t3wrap">
+          <table class="fd-t3 fd-tt">
+            <thead><tr><th scope="col">Where</th><th scope="col">Published result</th></tr></thead>
+            <tbody>
+              <tr><td>Parcel picking, in a place built for the robot</td><td>99 % or more, with a person on call for hard items (company figures)</td></tr>
+              <tr><td>Lab tasks the robot was trained on</td><td>80–97 % (RT-1: 97 %)</td></tr>
+              <tr><td>New objects, with no training on them</td><td>15 % for one model with no extra training (NVIDIA GR00T N1.5)</td></tr>
+              <tr><td>30 homes the robot never saw</td><td>56 % (Figure Helix 2.5; the company's own test)</td></tr>
+              <tr><td>50 household tasks, in simulation</td><td>26 % score, with partial credit (winner of the BEHAVIOR challenge 2025)</td></tr>
+              <tr><td>Folding clothes</td><td>95 % on t-shirts, 75 % on jeans; robots are 3 to 10 times slower than people (Epoch AI, 2026)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>Why money alone has not solved it.</b> A robot learns from data of robots doing the work, with their failures. That data is not on the internet. One of the largest robot training sets (for the π0 model) holds about 10,000 hours, about one year of one robot. A language model trains on more than 15 trillion words and word parts. Computers scale with money; robot data from real work scales with time spent in real work.</p>
+        <p class="fd-note">Sources: Epoch AI, "Where autonomy works" (2026); the RT-1, GR00T N1.5, π0 and Open X-Embodiment papers; Figure; BEHAVIOR challenge 2025; Meta (Llama 3). We checked each number at its source, or at a copy of it, in November 2026.</p>
+
+        <h2 id="body">Our robot, and why its data will be useful later</h2>
+        <p>Published robot data does not yet work reliably on a new robot body without that robot's own data. In one real-robot test (Mirage), a policy moved to a new arm with none of its own data scored 0 % on all four tasks; with the paper's own image fix it scored 30–90 %. As a start, the data helps a lot: with about 100 demonstrations on each new robot, a model trained first on many robots reached 72 % on average over six setups, and the same tasks learned from zero reached 20 % (Octo). So we need our own robot and our own data for our task.</p>
+        <p>In the studies we found, the way the data is recorded changed the results more than the make of the arm:</p>
+        <ul class="ab-list">
+          <li><b>Cameras fixed in the same place on the robot.</b> In one test in simulation (LIBERO-Plus), a published model fell from 76.5 % to 1.1 % when the camera viewpoint changed between training and test.</li>
+          <li><b>A camera on the wrist.</b> In one published real-robot study (arXiv 2611.10490, 2026), three tasks lost 18 to 28 points without it.</li>
+          <li><b>Moves recorded relative to the hand,</b> not as fixed positions: 16 of 20 against 5 of 20 in one published test (UMI).</li>
+          <li><b>The usual gripper and the usual data format:</b> a two-finger gripper, and the open LeRobot and Open X-Embodiment formats that public data uses.</li>
+        </ul>
+        <p>Our first robot will follow these rules. It will have four wheels, one arm first (a second arm later), a bought two-finger gripper, a camera fixed on the wrist, and our stereo camera on a fixed mast for xclean and nrs-edge. The arm is our five-joint prototype if it passes its pass mark in milestone 1; if it does not, we buy a six-joint arm. For each attempt we will record the images, the joint positions, the hand position, the gripper width, the motor currents, the delay of each part, and if the pick passed or failed, with the reason. We will also build a hand-held copy of the gripper with its camera, to record the task by hand before the robot is ready.</p>
+        <p class="fd-note">Sources: the Mirage, Octo, LIBERO-Plus and UMI papers, and one published study of wrist cameras. We checked each number at its source in November 2026. The design of the robot is our plan; no part of it is bought yet. We expect our data to pool with public data because we follow these rules; we will measure it.</p>
 
         <h2 id="hardware">Hardware so far</h2>
         <p>One arm prototype, and one four-wheel test platform from 2025. Both are early steps, not a working robot.</p>
@@ -165,49 +226,64 @@
         
 
         <h2 id="round">What the round builds</h2>
-        <p>One robot, built and tested in three steps. The robot will work outdoors, in the real world, from its first step. Each step has its own pass mark. We will write it down before the step starts. We will publish the result of each step, the failures too.</p>
+        <p>One robot design and one paid task, in three milestones over 18 months. We build two copies of the robot, for faster tests. The robot is on wheels because one robot can serve several machines or sorting stations, and carry its own bins. Each milestone has its own pass marks. We publish them before the test, and we publish the result of each milestone, the failures too.</p>
         <ul class="ab-list fd-order">
-          <li><span class="fd-k">The robot</span><b>Four wheels and two arms.</b> It will run the software that we have released: xclean will tell the robot where it is, and nrs-edge, our small depth model, will tell its arms how far away things are. We will train the ML models that find litter and guide the arms to pick it up.</li>
-          <li><span class="fd-k">Step 1</span><b>Our software will run on the moving robot.</b> xclean and nrs-edge will run on the robot's own computer while it drives outdoors. This will be their first run on any robot. We will publish the route, the delay from an image to its position, and the speed of nrs-edge on that computer.</li>
-          <li><span class="fd-k">Step 2</span><b>One arm will pick up one kind of litter outdoors.</b> The place: a path that we choose, with no traffic. We will publish the success rate over all trials.</li>
-          <li><span class="fd-k">Step 3</span><b>Both arms will pick up litter on a street in India.</b> The robot will drive along the street, find litter on the ground and pick it up. We will write the pass mark down before the first trial. We will publish the success rate over all trials.</li>
-          <li><span class="fd-k">Milestone 1</span><b>The robot will pick up litter on a street in India.</b> This is our goal for the first robot. It is reached when step 3 passes its pass mark.</li>
-          <li><span class="fd-k">Milestone 2</span><b>The same work in the mountains of north India.</b> Himachal Pradesh, Uttarakhand, Ladakh, and Jammu and Kashmir. The ground is rougher there, and the light is harder. This was our first idea for the robot, and it is our mission. It comes after milestone 1.</li>
+          <li><span class="fd-k">The robot</span><b>Four wheels and an arm, a second arm later.</b> It will run the software that we have released: xclean will tell the robot where it is, and nrs-edge, our small depth model, will tell the arm how far away things are. We will train the models that find the objects and guide the arm to pick them up.</li>
+          <li><span class="fd-k">Milestone 1 · months 0–4</span><b>Our software and the arm run on the robot.</b> Pass marks:
+            <span class="ab-st">xclean and nrs-edge run on the robot's own computer while it drives. On three routes that we did not use to develop it, xclean gives at least 15 positions a second with no gap longer than 0.5 s, and we publish the share of camera images it uses. nrs-edge gives 10 or more depth images a second; if it does not, we use 32-path SGM, the classical method behind one of our maps, which is not tested on a robot yet.</span>
+            <span class="ab-st">The arm reaches commanded positions with a median error under 10 mm over 50 moves. The bought gripper grasps, lifts and holds each of 20 test objects, by a fixed script. If the task is machine loading, the arm pass mark becomes the tolerance of the buyer's fixture.</span>
+            <span class="ab-st">One unedited video: the robot drives, finds an object, picks it up, and fails where it fails. The pick in this video is controlled by a person or by a fixed script, and the video says which.</span>
+            <span class="ab-st">We talk with at least 10 possible buyers, and one signs a letter of intent for a paid trial. If no buyer signs by month 4, we say so, run milestone 2 at our test site, and keep talking with buyers.</span></li>
+          <li><span class="fd-k">Milestone 2 · months 5–10</span><b>The task from start to end, measured.</b> At a test site set up like the buyer's work. We record at least 500 attempts of the full task. Before the test we fix one set of objects of the same kinds as the task, which we keep out of training, and run 100 trials on it. A trial is a success when the robot finds, picks and places the object with no help from a person, within a time limit that we publish first. Pass mark: at least 50 % success on that set, after training on our own attempts. We fine-tune a published open model (π0, from Physical Intelligence) on the same training data, run it on the same 100 trials, and publish both results, the data and the failures.</li>
+          <li><span class="fd-k">Milestone 3 · months 11–18</span><b>A paid trial for a buyer.</b> The robot does the task at the buyer's site, on a schedule set with the buyer. We retrain the models at least twice from the failures at the buyer's site, and test again each time on the same fixed set of milestone 2. Pass marks: the buyer pays for the trial, and success on the fixed set rises by at least 15 points. We publish the success rate, the cost of each task, and what the buyer pays.</li>
         </ul>
-        <p id="why-litter"><b>Why litter.</b> The work is outdoors, in the real world. Every run will give us real data: what the robot saw, what it did, and if the pick passed or failed. A failed pick costs little: no customer's product breaks. Litter has no fixed shape, so the robot must learn to handle many kinds of things. We need no customer's building to start. A table in a laboratory cannot give us outdoor data.</p>
-        <p><b>One small round from investors, paid in full at the start.</b> Then the work does not stop between the steps. You can follow the work in public: each step has its pass mark first, and we publish each result.</p>
+        <p id="who-pays"><b>Who pays, and which task.</b> In India a robot rarely pays for itself on wages alone. It sells where people are short, where the work is unsafe, or where the law asks for change. Our desk study of published figures found tasks that fit one arm on wheels: picking what the bulk sorters miss in mixed waste at recovery plants; taking apart electronic waste for formal recyclers, where the work is unsafe and the rules ask for records (India makes 1.42 million tonnes of electronic waste a year, about 31 % of it untreated); and loading and unloading machines for car-parts makers (61 % of 450 suppliers report a critical shortage of workers). Bulk waste sorting is already sold in India (Ishitva, EverestLabs); we do not compete with it. We choose the task with the buyers in milestone 1.</p>
+        <p id="why-us"><b>Why us.</b> We built and tested the perception that a robot needs on one PC, and we released it. We write the pass mark before each test and publish every loss. We control every software layer that will run on the robot. And we work in India, where real work is close and a small round goes far.</p>
+        <p><b>Safety at the test sites.</b> We test only with the permission of the site owner. A person with a stop switch watches every run. We blur faces and number plates before we publish any video. At a buyer's site we record only with the buyer's written consent, and we publish no worker's face or name.</p>
+        <p><b>One round from investors, paid in full at the start.</b> Then the work does not stop between the milestones. You can follow the work in public: each milestone has its pass marks first, and we publish each result.</p>
         <p>After the first robot: robot hands, more robot bodies and our own hardware, in time. Our plan and the reason for each step are on <a href="about.html#plan">About</a>.</p>
 
-        <h2 id="team">Who we are</h2>
-        <ul class="ab-list">
-          <li><b>Sumedh Bouddh</b>, founder. Author of our two papers and our technical note. He builds the software: xclean, the depth models and their tests. He is self-taught: his formal education ended with high school.</li>
-          <li><b>Karan Davande</b>, co-founder. He does all our hardware and mechatronics work, including the arm prototype. He holds a B.Tech in computer science.</li>
-        </ul>
-        <p>Necessity Robotics is a private limited company, registered in India. Both founders work on it full-time.</p>
-        <p>The company number (CIN), and the email and phone number of each founder, are on our <a href="about.html#who">About</a> page.</p>
-
-        <h2 id="programmes">For grant programmes and hubs</h2>
-        <ul class="ab-list">
-          <li><b>Who applies:</b> Necessity Robotics, a private limited company registered in India, with two founders. Both founders work on it full-time.</li>
-          <li><b>What exists:</b> released and tested software (above), one arm prototype and one four-wheel test platform.</li>
-          <li><b>What a grant builds:</b> one or more of the three steps to milestone 1. Step 1: our software will run on our first robot while it drives outdoors. Step 2: one arm will pick up one kind of litter outdoors, on a path with no traffic. We will publish the success rate.</li>
-          <li><b>How we report:</b> each step has its own pass mark. We write it down before the step starts. We will publish the result of each step, the failures too.</li>
-          <li><b>Documents:</b> the company number (CIN) is on our <a href="about.html#who">About</a> page. We send the budget, the schedule and the company papers with an application.</li>
-        </ul>
+        <h2 id="money">How we use the money</h2>
+        <p>We ask for about ₹4–5 crore (about US$475,000–600,000) for 18 months. The smallest round that still works is about ₹2–2.5 crore: it pays for months 0–10 (milestones 1 and 2), and we would raise again on their result.</p>
+        <div class="fd-t3wrap">
+          <table class="fd-t3 fd-tt">
+            <thead><tr><th scope="col">Part</th><th scope="col">Share</th><th scope="col">Of ₹4–5 crore</th><th scope="col">What it pays for</th></tr></thead>
+            <tbody>
+              <tr><td>People</td><td>about 40 %</td><td>₹1.6–2.0 crore</td><td>Two engineers (robot control; models and data), and the pay of the two founders</td></tr>
+              <tr><td>Hardware</td><td>about 30 %</td><td>₹1.2–1.5 crore</td><td>The four-wheel base, the arm work and a bought arm if needed, bought grippers, wrist cameras, the camera mast, the robot's own computer, a second robot for faster tests, the hand-held gripper</td></tr>
+              <tr><td>Data</td><td>about 20 %</td><td>₹0.8–1.0 crore</td><td>The recording setup, labelling, the test site, and days of work at the buyer's site in milestone 3</td></tr>
+              <tr><td>Computing</td><td>about 10 %</td><td>₹0.4–0.5 crore</td><td>Model training beyond our one desktop PC</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fd-note">The shares are our plan, not quotes from suppliers. We send the detailed budget with an application or on request. Grants extend the time we can work; they do not replace the round.</p>
 
         <h2 id="limits">Not done yet</h2>
         <p>We state our limits ourselves. The full record is on the <a href="results.html">Results</a> page, the <a href="depth.html">nrs-large</a> page and the <a href="nrs-edge.html">nrs-edge</a> page.</p>
         <ul class="ab-list">
-          <li><b>No working robot is built yet, and we have no customer yet.</b> Our arm prototype turns one joint under power. It has no gripper and cannot do a task. No clip shows a joint that moves to a commanded position. Our test platform from 2025 drives, but it has no arm and does no task. Our first round will pay for the first robot and its steps to milestone 1.</li>
-          <li><b>The models that find litter and guide the arms do not exist yet.</b> We will train them for the first robot.</li>
-          <li><b>xclean has run live only on a camera that stands still.</b> Our tests on moving routes are real-time replays of recordings. Step 1 will be its first run on a robot.</li>
+          <li><b>No working robot is built yet, and we have no customer yet.</b> Our arm prototype turns one joint under power. It has no gripper and cannot do a task. No clip shows a joint that moves to a commanded position. Our test platform from 2025 drives, but it has no arm and does no task. Our first round will pay for the first robot and its three milestones.</li>
+          <li><b>The models that find objects and guide the arm do not exist yet.</b> We will train them for the first robot.</li>
+          <li><b>The task is not chosen yet.</b> We have not yet talked with buyers. Milestone 1 includes at least 10 buyer talks and one letter of intent.</li>
+          <li><b>The design of the first robot is a plan.</b> No base, gripper, wrist camera or robot computer is bought yet. We have no recorded pick and no letter of intent from a buyer.</li>
+          <li><b>xclean has run live on a moving camera only once.</b> A person carried the camera indoors, on 28 November 2026. It has not run on a robot. On the laptop it skipped 38.7 % of the images. Our other tests on moving routes are real-time replays of recordings. Milestone 1 will be its first run on a robot.</li>
           <li><b>xclean is not more accurate than the two published systems we compared it with,</b> ORB-SLAM3 and OKVIS2-X. On the routes that we kept out of development, it was worse more often than better. Every route and every loss is on the <a href="results.html">Results</a> page.</li>
           <li><b>nrs-large is slow:</b> <!-- gen:val:model.s_per_view -->0.28<!-- /gen:val:model.s_per_view --> s per photo pair on one RTX 5090. We use it after a recording, not live. On one other public set it scored worse than the published result for the same design.</li>
           <li><b>nrs-edge is less exact than nrs-large.</b> We set three pass marks before the test: it passed one and failed two. Its speed on a robot's computer is not measured yet. The live depth of the robot will depend on it.</li>
         </ul>
 
+        <h2 id="programmes">For grant programmes and hubs</h2>
+        <ul class="ab-list">
+          <li><b>Who applies:</b> Necessity Robotics, a private limited company registered in India, with two founders. Both founders work on it full-time.</li>
+          <li><b>What exists:</b> released and tested software (above), one arm prototype and one four-wheel test platform.</li>
+          <li><b>What a grant builds:</b> the parts of milestone 1 that fit its size: the bought gripper, the robot's computer, the arm and gripper pass marks, and the unedited video. A proof-of-concept grant does not pay for a whole milestone; the round does.</li>
+          <li><b>Use of grant money:</b> parts, tests and engineers, as each programme allows. We report each pass mark before the next tranche.</li>
+          <li><b>How we report:</b> each milestone has its own pass marks. We publish them before the test. We publish the result of each milestone, the failures too.</li>
+          <li><b>Programmes we aim for:</b> the Startup India Seed Fund and NIDHI-PRAYAS through a technology incubator, and robotics hubs. A grant extends the time we can work; it does not replace the round.</li>
+          <li><b>Documents:</b> the company number (CIN) is on our <a href="about.html#who">About</a> page. We send the budget, the schedule and the company papers with an application.</li>
+        </ul>
+
         <h2 id="contact">Contact</h2>
-        <p>Write to us. We read every message, and we answer with the amount and our plan for milestone 1. Grant programmes and innovation hubs: write to us too.</p>
+        <p>Write to us. We read every message, and we answer with the details you ask for. Grant programmes and innovation hubs: write to us too.</p>
         <p class="ab-mail"><a class="btn btn--ion" href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a> <a class="btn" href="https://github.com/necessityrobotics" rel="noopener">GitHub</a> <a class="btn" href="about.html">About us</a></p>
       </div>
     </div>
