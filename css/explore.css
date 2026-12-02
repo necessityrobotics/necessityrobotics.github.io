@@ -624,3 +624,25 @@ html.xp-bare body.xp { grid-template-rows: minmax(0, 1fr); }
   html body .xp-look-b { min-width: 40px; padding: 0 9px; }
   html body .xp-look-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* "Explore manually" (the free view, js/place/free.js): one bar at the top, the walk controls step aside */
+.xp-free span:first-of-type { color: inherit; }
+.xp-freeui { position: absolute; z-index: 6; left: 10px; right: 10px; top: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.xp-freeui[hidden] { display: none; }
+.xp-freeui > * { pointer-events: auto; }
+.xp-free-t { padding: 9px 14px; background: rgba(0, 0, 0, .9); border: 1px solid var(--line-2); border-radius: 12px; font: 600 13.5px/1.4 var(--sans); color: var(--fg-2); text-align: center; max-width: 680px; text-wrap: balance; }
+.xp-free-t b { color: var(--fg); margin-right: 4px; }
+.xp-free-t i { display: block; font-style: normal; color: var(--fg-3, #9a9a9a); font-size: 12.5px; margin-top: 2px; }
+.xp-free-b { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.xp-free-b .btn { min-height: 44px; }
+.xp[data-free][data-state] .xp-hint.xp-live, .xp[data-free][data-state] .xp-help.xp-live, .xp[data-free][data-state] .xp-photo.xp-live, .xp[data-free][data-state] #xp-move.xp-live,
+.xp[data-free][data-state] #xp-backpath.xp-live, .xp[data-free][data-state] .xp-you.xp-live, .xp[data-free] .xp-said { display: none !important; }
+.xp[data-free] canvas { cursor: grab; }
+.xp[data-free] [data-dragging] canvas { cursor: grabbing; }
+@media (max-width: 759px) { .xp-free-t { font-size: 12.5px; padding: 7px 10px; } .xp-free-b .btn { padding-inline: 12px; } }
+.xp[data-free] .pl-step, .xp[data-free] .pl-step-label, .xp[data-free] .pl-pick, .xp[data-free] .pl-you { display: none !important; }
+.xp-free-l { display: inline-flex; gap: 0; }
+.xp-free-l .btn { border-radius: 0; margin-left: -1px; }
+.xp-free-l .btn:first-child { border-radius: 10px 0 0 10px; }
+.xp-free-l .btn:last-child { border-radius: 0 10px 10px 0; }
+.xp-free-l .btn[aria-pressed="true"] { border-color: var(--ion); color: var(--fg); }

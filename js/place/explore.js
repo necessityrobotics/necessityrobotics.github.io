@@ -47,6 +47,10 @@ for (const a of document.querySelectorAll('#xp-places .v4-placerow-item')) {
 // the plain part of the sheet
 $('xp-s-kind').innerHTML = `<b>${esc(place.name)}</b>${esc(place.kind)}`;
 $('xp-s-limits').textContent = place.limits_plain;
+if (place.story) {                                               // a page that tells how this map was made
+  const a = document.createElement('a'); a.href = place.story.href; a.textContent = `${place.story.text} →`;
+  $('xp-s-limits').append(' ', a);
+}
 $('xp-s-intro').textContent = P.limitsIntro;
 $('xp-s-bw-h').hidden = $('xp-s-bw').hidden = place.colour !== false;
 $('xp-s-credit').textContent = place.credit_plain;
@@ -139,6 +143,14 @@ function onEvent(type, d) {
     body.toggleAttribute('data-above', d.on);
     $('xp-aboveui').hidden = !d.on;
     if (d.on) { saidEl.classList.remove('is-on'); photoOpen(false); }
+    return;
+  }
+  if (type === 'free') {
+    body.toggleAttribute('data-free', d.on);
+    $('xp-freeui').hidden = !d.on;
+    if (d.on) { saidEl.classList.remove('is-on'); photoOpen(false); $('xp-free-back').focus({ preventScroll: true }); }
+    else $('xp-free').focus({ preventScroll: true });
+    sizes();
     return;
   }
   if (type === 'offpath') { $('xp-backpath').hidden = !d.show; return; }
@@ -250,6 +262,7 @@ document.addEventListener('keydown', e => {
   if ($('xp-photo').classList.contains('is-open')) { photoOpen(false); return; }
   if (body.hasAttribute('data-riding')) { view?.ride(false); return; }
   if (body.hasAttribute('data-above')) view?.above(false);
+  if (body.hasAttribute('data-free')) { view?.free(false); body.removeAttribute('data-free'); $('xp-freeui').hidden = true; }
 });
 document.addEventListener('pointerdown', e => {         // a tap outside an open panel closes it
   const open = Object.values(panels).find(p => !p.el.hidden);
@@ -333,6 +346,7 @@ function rideToggle() {
   if (!view || !view.live) return;
   if (body.hasAttribute('data-riding')) { view.ride(false); return; }
   if (body.hasAttribute('data-above')) view.above(false);
+  if (body.hasAttribute('data-free')) view.free(false);
   faceAhead();
   if (atEnd || view.at >= view.total - 0.6) {            // at the end: one jump to the start (no long glide), then the ride
     atEnd = false;
@@ -366,6 +380,13 @@ for (const sb of document.querySelectorAll('#xp-speed button')) {
 $('xp-above').addEventListener('click', () => { view.above(true); $('xp-ground').focus({ preventScroll: true }); });
 $('xp-ground').addEventListener('click', () => { view.above(false); $('xp-above').focus({ preventScroll: true }); });
 $('xp-backpath').addEventListener('click', () => view.toPath());
+$('xp-free').addEventListener('click', () => view.free(true));
+$('xp-free-back').addEventListener('click', () => view.free(false));
+for (const b of document.querySelectorAll('#xp-freeui [data-fl]')) b.addEventListener('click', () => {
+  view.setLayer(b.dataset.fl);
+  document.querySelectorAll('#xp-freeui [data-fl], #xp-layer button').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.fl || x.dataset.v) === b.dataset.fl)));
+});
+for (const b of document.querySelectorAll('#xp-freeui [data-fv]')) b.addEventListener('click', () => view.freeFit(b.dataset.fv === 'fit' ? null : b.dataset.fv));
 $('xp-again').addEventListener('click', () => view.again());
 
 // ------------------------------------------------------------------ For engineers (closed by default; nothing of the old viewer panel is lost)

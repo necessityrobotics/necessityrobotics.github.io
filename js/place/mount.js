@@ -213,6 +213,9 @@ export async function mountPlace(el, opts = {}) {
     moveBy(f, r) { E()?.moveBy(f, r); },
     ride(on) { return E() ? E().ride(on) : false; },
     above(on) { E()?.above(on); },
+    free(on) { E()?.free(on); },
+    freeFit(v) { E()?.freeFit(v); },
+    get isFree() { return !!E()?.S.free.on; },
     toPath() { E()?.toPath(); },
     covers(to) { const e = E(); if (!e) return false; const at = to?.kf != null ? e.photos[to.kf]?.at : to?.at; return at != null && e.covers(at); },
     again,
@@ -240,7 +243,7 @@ export async function mountPlace(el, opts = {}) {
     get look() { return E() ? E().S.tyaw * 180 / Math.PI : null; }, get off() { return E() ? E().S.off : null; },
     get riding() { return !!E()?.S.riding; }, get isAbove() { return !!E()?.S.above.on; }, get tier() { return E()?.tier || null; },
     stepBy: m => handle.stepBy(m), lookBy: (x, y) => handle.lookBy(x, y), goTo: (t, o) => handle.goTo(t, o), ride: on => handle.ride(on),
-    above: on => handle.above(on), walk: n => handle.walk(n), handle,
+    above: on => handle.above(on), walk: n => handle.walk(n), free: on => handle.free(on), get isFree() { return handle.isFree; }, handle,
   };
   return handle;
 }

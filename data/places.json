@@ -1,5 +1,5 @@
 {
- "note": "The 9 public 3-D places in display order. EDIT BY HAND: name, short, real, this, travel, camera, country, colour, start_kf, limits_plain, credit_plain, hero, hero_photos[].kf. DERIVED (never type them; run tools/make_places.py): kind, length, still, photo, start_at_m, start_t, start_t_kf, start_file, hero_photos[].file / at_m / t / t_kf / src. After any change run tools/make_places.py, then tools/build_static.py.",
+ "note": "The 12 public 3-D places in display order. EDIT BY HAND: name, short, real, this, travel, camera, country, colour, start_kf, limits_plain, credit_plain, hero, hero_photos[].kf. DERIVED (never type them; run tools/make_places.py): kind, length, still, photo, start_at_m, start_t, start_t_kf, start_file, hero_photos[].file / at_m / t / t_kf / src. After any change run tools/make_places.py, then tools/build_static.py.",
  "owner_confirm": "OWNER TO CONFIRM: (1) the 9 plain names (name, short, real, this); (2) the hero place (hero = oak_161206, the park path); (3) the start position of each place (start_kf) and the 6 hero photos. Nothing else in the site hard-codes these: change them here, then run tools/make_places.py and tools/build_static.py.",
  "hero": "oak_161206",
  "hero_photos": [
@@ -54,7 +54,7 @@
  ],
  "rosario_credit": "Source images: The Rosario Dataset, CIFASIS-CONICET, CC BY 4.0.",
  "own_credit": "3-D place by Necessity Robotics. Free to reuse with credit.",
- "limits_intro_plain": "For the eight outdoor places, the camera positions come from our software alone, in a replay of the recording at real speed. For the office, they come from its live run on a laptop. No outside measurement corrected them.",
+ "limits_intro_plain": "For eight of the places, the camera positions come from our software alone, in a replay of the recording at real speed. For the office and the building site, they come from its live run on a laptop. No outside measurement corrected them.",
  "places": [
   {
    "id": "oak_161206",
@@ -253,6 +253,79 @@
    "start_t": 188.867887,
    "start_t_kf": 27,
    "start_file": "keyframes/kf005667.jpg"
+  },
+  {
+   "id": "oak_143315",
+   "name": "A building site (live run)",
+   "short": "Building site (live)",
+   "kind": "159 m walk · our own camera · India",
+   "colour": false,
+   "still": "img/places/oak_143315.jpg",
+   "photo": "img/places/oak_143315_photo.jpg",
+   "start_kf": 4,
+   "start_at_m": 5.1,
+   "limits_plain": "The camera poses come from xclean's live run on a laptop, not from an outside measurement. The depth model gave depth to the sky, so blobs float above the buildings.",
+   "credit_plain": "3-D place by Necessity Robotics. Free to reuse with credit.",
+   "real": "A real building site in India",
+   "this": "this building site",
+   "travel": "walk",
+   "camera": "our own camera",
+   "country": "India",
+   "length": "159 m",
+   "start_t": 108.748176,
+   "start_t_kf": 4,
+   "start_file": "keyframes/kf003263.jpg",
+   "depth_pair": false
+  },
+  {
+   "id": "oak_143309",
+   "name": "The building site, second walk",
+   "short": "Building site (2nd walk)",
+   "kind": "288 m walk · our own camera · India",
+   "colour": false,
+   "still": "img/places/oak_143309.jpg",
+   "photo": "img/places/oak_143309_photo.jpg",
+   "start_kf": 15,
+   "start_at_m": 55.2,
+   "limits_plain": "The camera poses come from xclean's lock-step replay of the recording, not from an outside measurement. The depth model gave depth to the sky, so blobs float above the buildings.",
+   "credit_plain": "3-D place by Necessity Robotics. Free to reuse with credit.",
+   "real": "A real building site in India",
+   "this": "this building site",
+   "travel": "walk",
+   "camera": "our own camera",
+   "country": "India",
+   "length": "288 m",
+   "start_t": 317.51268,
+   "start_t_kf": 15,
+   "start_file": "keyframes/kf009527.jpg",
+   "depth_pair": false
+  },
+  {
+   "id": "oak_joint_site",
+   "name": "The building site, one map from both walks",
+   "short": "Building site (joint)",
+   "kind": "301 m walk · our own camera · India",
+   "colour": false,
+   "still": "img/places/oak_joint_site.jpg",
+   "photo": "img/places/oak_joint_site_photo.jpg",
+   "start_kf": 4,
+   "start_at_m": 1.3,
+   "limits_plain": "Two walks on different days, put into one frame afterwards. Only the second walk went inside the house. The site changed between the walks, so some objects may look doubled.",
+   "credit_plain": "3-D place by Necessity Robotics. Free to reuse with credit.",
+   "real": "A real building site in India",
+   "this": "this building site",
+   "travel": "walk",
+   "camera": "our own camera",
+   "country": "India",
+   "length": "301 m",
+   "start_t": 108.7482,
+   "start_t_kf": 4,
+   "start_file": "keyframes/a_kf003263.jpg",
+   "depth_pair": false,
+   "story": {
+    "href": "merge.html",
+    "text": "How we made this map"
+   }
   }
  ]
 }

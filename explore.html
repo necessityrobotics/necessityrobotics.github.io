@@ -112,6 +112,7 @@
     <div class="xp-map" id="xp-map"></div>
     <p class="xp-map-note"><span class="when-touch">Tap the path</span><span class="when-fine">Click the path</span><i class="xp-note-more"> to jump there</i></p>
     <button class="xp-above" id="xp-above" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg><span>See the whole path from above</span></button>
+    <button class="xp-above xp-free" id="xp-free" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg><span>Explore manually</span></button>
   </section>
 
   <!-- the real camera photo of this spot: flat, it cannot turn. Phone: a small picture; a tap opens the card. -->
@@ -143,6 +144,20 @@
 
   <!-- off the path, or above it: one button back -->
   <button class="xp-center xp-live" id="xp-backpath" type="button" hidden>Back to the camera&rsquo;s path</button>
+  <!-- "Explore manually": the free view (orbit, pan, zoom anywhere); one bar with the controls and the way back -->
+  <div class="xp-freeui xp-live" id="xp-freeui" hidden>
+    <p class="xp-free-t"><b>Exploring freely.</b>
+      <span class="when-fine">Drag: orbit &middot; Middle drag or right drag: pan &middot; Shift + middle drag: orbit &middot; Wheel: zoom &middot; Double-click: look there &middot; F: fit all</span>
+      <span class="when-touch">One finger: orbit &middot; Two fingers: move &middot; Pinch: zoom &middot; Double tap: zoom in</span>
+      <i>Away from the camera&rsquo;s path the map has holes and floating blobs.</i></p>
+    <div class="xp-free-b" role="group" aria-label="Views">
+      <button class="btn" type="button" data-fv="fit">Fit all</button>
+      <button class="btn" type="button" data-fv="top">Top</button>
+      <button class="btn" type="button" data-fv="iso">3/4 view</button>
+      <span class="xp-free-l" role="group" aria-label="What to show"><button class="btn" type="button" data-fl="splats" aria-pressed="true">Splats</button><button class="btn" type="button" data-fl="points" aria-pressed="false">Points</button><button class="btn" type="button" data-fl="both" aria-pressed="false">Both</button></span>
+      <button class="btn btn--ion" type="button" id="xp-free-back">Back to the path</button>
+    </div>
+  </div>
   <div class="xp-aboveui xp-live" id="xp-aboveui" hidden>
     <p class="xp-above-t">The whole path the camera took. <span class="when-touch">Tap</span><span class="when-fine">Click</span> the line to go down there.</p>
     <button class="btn btn--ion xp-ground" id="xp-ground" type="button">Back to the ground</button>
@@ -176,6 +191,9 @@
     <li><a class="v4-placerow-item" href="explore.html?map=rosario_03" data-place="rosario_03" aria-label="Soybean rows beside a dry field. Walk in."><img src="img/places/rosario_03.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span>Soybean rows</span></a></li>
     <li><a class="v4-placerow-item" href="explore.html?map=rosario_04" data-place="rosario_04" aria-label="Long green soybean rows. Walk in."><img src="img/places/rosario_04.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span>Green rows</span></a></li>
     <li><a class="v4-placerow-item" href="explore.html?map=oak_164105" data-place="oak_164105" aria-label="An office, mapped from a live run. Walk in."><img src="img/places/oak_164105.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span>Office (live)</span></a></li>
+    <li><a class="v4-placerow-item" href="explore.html?map=oak_143315" data-place="oak_143315" aria-label="A building site (live run). Walk in."><img src="img/places/oak_143315.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span>Building site (live)</span></a></li>
+    <li><a class="v4-placerow-item" href="explore.html?map=oak_143309" data-place="oak_143309" aria-label="The building site, second walk. Walk in."><img src="img/places/oak_143309.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span>Building site (2nd walk)</span></a></li>
+    <li><a class="v4-placerow-item" href="explore.html?map=oak_joint_site" data-place="oak_joint_site" aria-label="The building site, one map from both walks. Walk in."><img src="img/places/oak_joint_site.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"><span>Building site (joint)</span></a></li>
   </ul>
   <p class="v4-credit v4-placerow-credit">Soybean field, Soybean rows and Green rows. Source images: The Rosario Dataset, CIFASIS-CONICET, CC BY 4.0.</p>
   <!-- /gen:placerow -->

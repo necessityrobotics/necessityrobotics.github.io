@@ -209,7 +209,7 @@ export async function mountAtlas(root, links, opts = {}) {
     const pl = P.byId[id];
     pick.innerHTML = `<p class="f-pick-n">${pl.name}</p>
       <a class="btn btn--acc f-pick-go" href="${links.open(id)}">Walk in (3-D) <span aria-hidden="true">&rarr;</span></a>
-      <a class="btn f-pick-depth" href="${links.depth(id)}">Its depth: classic vs ML <span aria-hidden="true">&rarr;</span></a>
+      ${pl.depth_pair === false ? '' : `<a class="btn f-pick-depth" href="${links.depth(id)}">Its depth: classic vs ML <span aria-hidden="true">&rarr;</span></a>`}
       ${AR ? '<button type="button" class="btn f-pick-ar">See it on your table (AR)</button>' : ''}
       <button type="button" class="f-pick-x" aria-label="Close">&times;</button>`;
     pick.querySelector('.f-pick-ar')?.addEventListener('click', () => {

@@ -9,6 +9,7 @@
 //   view       heading = camera heading(at) + look.yaw ; pitch = rest + look.pitch ; roll = 0 (always level)
 //   walk       stepBy(metres): an eased 300 ms move along the path          ride(on): a glide at the recorded speed
 //   above      a view of the whole path from above; a tap on the path glides down to that point
+//   free       "Explore manually": orbit, pan and zoom anywhere (Fusion controls, js/place/free.js); back to the path
 //   ground     the camera's path is a ribbon on the ground under the camera's path; the stepping circles are DOM buttons
 //              projected onto that ground after each drawn frame (js/place/steps.js)
 import * as THREE from 'three';
@@ -20,6 +21,7 @@ import { getJSON, siteUrl, REDUCED } from '../v4/common.js';
 import { PathTrack, fitRoute, makeRibbon } from './path.js';
 import { StepCircles } from './steps.js';
 import { attachFull, attachFrame } from './controls.js';
+import { attachFree, ORBIT } from './free.js';
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const DEG = Math.PI / 180;
@@ -85,6 +87,7 @@ export class PlaceEngine {
       tw: null,                                           // the running move along the path { from, to, t0, dur, offFrom, offTo }
       riding: false, rideDir: 1, rideLast: 0, facing: 1,
       above: { on: false, k: 0, tw: null, az: 0, el: 55 * DEG, zoom: 1, taz: 0, tel: 55 * DEG },
+      free: { on: false, k: 0, tw: null },                // the free view (k: 1 = free pose, 0 = the ground pose)
       firstLook: false, firstStep: false, walked: 0,
     };
     this.tiers = {};                                      // 'cut' | 'lite' | 'standard' | 'full' -> true once loaded
@@ -95,6 +98,8 @@ export class PlaceEngine {
     this._q = new THREE.Quaternion(); this._e = new THREE.Euler(0, 0, 0, 'YXZ');
     this._gp = new THREE.Vector3(); this._gq = new THREE.Quaternion(); this._ap = new THREE.Vector3(); this._aq = new THREE.Quaternion();
     this._m = new THREE.Matrix4();
+    this._F = { t: new THREE.Vector3(), d: 8, az: 0, el: 0 };   // the free view: target, distance, azimuth, elevation
+    this._fp = new THREE.Vector3(); this._fq = new THREE.Quaternion();
     this._lastPose = ''; this._photoKey = ''; this._lastTick = 0; this._offShown = false;
   }
 
@@ -304,7 +309,11 @@ export class PlaceEngine {
     if (!this.W || !this.H) return;
     const cam = this.stage.camera, f = this.fov();
     cam.fov = f.v / DEG; cam.aspect = this.W / this.H;
-    cam.near = 0.08; cam.far = 4000;
+    if (this.S.free.on || this.S.free.k > 0) {      // planes follow the zoom, also during the glide back to the path
+      const d = this.S.free.on ? this._F.d : cam.position.distanceTo(this._F.t);
+      cam.near = clamp(d * 0.02, 0.01, 5); cam.far = Math.max(4000, d * 6);
+    }
+    else { cam.near = 0.08; cam.far = 4000; }
     cam.updateProjectionMatrix();
     this.ribbon.uniforms.uViewH.value = this.H * this.stage.drawScale;
   }
@@ -340,6 +349,12 @@ export class PlaceEngine {
       A.k = A.tw.from + (A.tw.to - A.tw.from) * easeInOut(kk);
       if (kk >= 1) { const done = A.tw.done; A.tw = null; done?.(); } else more = true;
     }
+    const F = S.free;
+    if (F.tw) {
+      const kf = F.tw.dur <= 0 ? 1 : clamp((now - F.tw.t0) / F.tw.dur, 0, 1);
+      F.k = F.tw.from + (F.tw.to - F.tw.from) * easeInOut(kf);
+      if (kf >= 1) F.tw = null; else more = true;
+    }
     if (A.k > 0) {
       const ka = dt >= 0.2 ? 1 : 1 - Math.exp(-dt * 18);
       A.az += (A.taz - A.az) * ka; A.el += (A.tel - A.el) * ka;
@@ -367,16 +382,28 @@ export class PlaceEngine {
     this._m.lookAt(p, O.c, UP);
     q.setFromRotationMatrix(this._m);
   }
+  _freePose(p, q) {
+    const F = this._F, ce = Math.cos(F.el), se = Math.sin(F.el);
+    p.set(F.t.x + Math.sin(F.az) * ce * F.d, F.t.y + se * F.d, F.t.z + Math.cos(F.az) * ce * F.d);
+    this._m.lookAt(p, F.t, UP);
+    q.setFromRotationMatrix(this._m);
+  }
   _camera() {
-    const cam = this.stage.camera, A = this.S.above;
+    const cam = this.stage.camera, A = this.S.above, FK = this.S.free.k;
     this._groundPose(this._gp, this._gq);
     if (A.k > 0 && this._ov) {
       this._abovePose(this._ap, this._aq);
       cam.position.lerpVectors(this._gp, this._ap, A.k);
       cam.quaternion.slerpQuaternions(this._gq, this._aq, A.k);
     } else { cam.position.copy(this._gp); cam.quaternion.copy(this._gq); }
-    if (A.k !== this._bgK) { this._bgK = A.k; this.stage.renderer.setClearColor(this._bg.copy(this.sky).multiplyScalar(1 - A.k), 1); }
-    const u = this.ribbon.uniforms, above = A.k > 0.02;
+    if (FK > 0) {
+      this._freePose(this._fp, this._fq);
+      if (FK >= 1) { cam.position.copy(this._fp); cam.quaternion.copy(this._fq); }
+      else { cam.position.lerp(this._fp, FK); cam.quaternion.slerp(this._fq, FK); }
+    }
+    const bgK = Math.max(A.k, FK);                       // from above and in the free view the backdrop is black
+    if (bgK !== this._bgK) { this._bgK = bgK; this.stage.renderer.setClearColor(this._bg.copy(this.sky).multiplyScalar(1 - bgK), 1); }
+    const u = this.ribbon.uniforms, above = A.k > 0.02 || FK > 0.02;
     u.uAt.value = this.S.at;
     u.uBack.value = above ? 1e9 : 10; u.uAhead.value = above ? 1e9 : this.ride_ ? 90 : 45; u.uFar.value = above ? 1e9 : this.ride_ ? 110 : 48;
     u.uPx.value = this.stage.drawScale;
@@ -400,13 +427,13 @@ export class PlaceEngine {
     this.steps.place(this);
     const p = cam.position, xy = this.fit.xy(this._gp.x, this._gp.z);
     const heading = this.fit.ok ? this.fit.deg(this.viewYaw) : null;
-    const key = `${S.at.toFixed(2)}|${S.off.toFixed(2)}|${this.viewYaw.toFixed(3)}|${(S.pitch + this.dev.pitch).toFixed(3)}|${S.above.k.toFixed(2)}|${p.x.toFixed(2)}`;
+    const key = `${S.at.toFixed(2)}|${S.off.toFixed(2)}|${this.viewYaw.toFixed(3)}|${(S.pitch + this.dev.pitch).toFixed(3)}|${S.above.k.toFixed(2)}|${p.x.toFixed(2)}|${S.free.k.toFixed(2)}`;
     if (key !== this._lastPose) {
       this._lastPose = key;
       this.emit('pose', {
         at: S.at, total: this.total, heading, x: this.fit.ok ? xy[0] : null, y: this.fit.ok ? xy[1] : null,
         look: (this.viewYaw - this.track.tanAt(S.at)) / DEG, pitch: (this.rest + S.pitch + this.dev.pitch) / DEG, off: S.off, facing: S.facing,
-        above: S.above.on, riding: S.riding, walked: S.walked,
+        above: S.above.on, free: S.free.on, riding: S.riding, walked: S.walked,
       });
       this._photo();
       const show = Math.abs(S.off) > 0.3;
@@ -551,6 +578,7 @@ export class PlaceEngine {
     const A = this.S.above;
     on = !!on;
     if (A.on === on) return;
+    if (on && this.S.free.on) this.free(false);
     this.ride(false);
     A.on = on;
     if (on) this._overview(false);
@@ -616,9 +644,100 @@ export class PlaceEngine {
   }
   /** A tap or click on the picture (not a drag). */
   tap(px, py) {
+    if (this.S.free.on) return;
     const hit = this.pickPath(px, py, 30);
     if (this.mode === 'frame') { this.emit('enter', { at: hit ? hit.at : this.S.at }); return; }
     if (hit) this.goTo({ at: hit.at });
+  }
+  // ------------------------------------------------------------------ the free view ("Explore manually")
+  /** On: the view leaves the path where it is (no jump) and orbits a point a few metres ahead. Off: a glide back. */
+  free(on) {
+    const F = this.S.free;
+    on = !!on;
+    if (F.on === on || !this.live) return;
+    this.ride(false);
+    if (on && this.S.above.on) { const A = this.S.above; A.on = false; A.k = 0; A.tw = null; this.emit('above', { on: false }); }
+    F.on = on;
+    if (on) {
+      const cam = this.stage.camera, fwd = this._v.set(0, 0, -1).applyQuaternion(cam.quaternion), d = this.ride_ ? 12 : 8;
+      this._F.t.copy(cam.position).addScaledVector(fwd, d);
+      this._F.d = d;
+      this._F.el = clamp(Math.asin(clamp(-fwd.y, -1, 1)), -89 * DEG, 89 * DEG);
+      this._F.az = Math.atan2(-fwd.x, -fwd.z);
+      F.k = 1; F.tw = null;
+      this._keysWas = this.keysOff; this.keysOff = true;
+      this._freeCtl = attachFree(this);
+    } else {
+      this._freeCtl?.detach(); this._freeCtl = null;
+      this.keysOff = !!this._keysWas;
+      F.tw = { from: F.k, to: 0, t0: performance.now(), dur: REDUCED ? 0 : 900 };
+    }
+    this.steps.setAbove(on);
+    this.emit('free', { on });
+    this.stage.invalidate();
+  }
+  /** Orbit about the target by a pointer move (CSS pixels). */
+  freeOrbit(dx, dy) {
+    const F = this._F;
+    F.az -= dx * ORBIT;
+    F.el = clamp(F.el + dy * ORBIT, -89 * DEG, 89 * DEG);
+    this.stage.invalidate();
+  }
+  /** Pan: the point under the pointer stays under it (at the target's depth). */
+  freePan(dx, dy) {
+    const F = this._F, cam = this.stage.camera, u = 2 * F.d * Math.tan(this.fov().v / 2) / (this.H || 1);
+    const right = this._v.set(1, 0, 0).applyQuaternion(cam.quaternion), up = this._v2.set(0, 1, 0).applyQuaternion(cam.quaternion);
+    F.t.addScaledVector(right, -dx * u).addScaledVector(up, dy * u);
+    this.stage.invalidate();
+  }
+  /** The point at the target's depth under a pixel of the box. */
+  _freeRay(px, py, out) {
+    const cam = this.stage.camera;
+    out.set(px / this.W * 2 - 1, 1 - py / this.H * 2, 0.5).unproject(cam).sub(cam.position).normalize();
+    return out.multiplyScalar(this._F.d).add(cam.position);
+  }
+  /** Zoom by factor f (< 1 = closer) toward the point under the pointer, as Fusion does. */
+  /** The camera at the free pose NOW: several zoom events can come in one frame (a pinch, a fast wheel). */
+  _freeSync() {
+    const cam = this.stage.camera;
+    this._freePose(cam.position, cam.quaternion); cam.updateMatrixWorld();
+  }
+  freeZoom(f, px, py) {
+    const F = this._F, MIN = 0.25, MAX = 50000;
+    this._freeSync();
+    if (f < 1 && F.d * f < MIN) {
+      // At the closest orbit distance: no wall. The view flies forward toward the pointer (Fusion's dolly-through);
+      // the target moves with it, so the next step keeps going. First zoom down to MIN, then fly the rest of the step.
+      if (F.d > MIN) { const g = MIN / F.d; this.freeZoom(g, px, py); f /= g; this._freeSync(); }
+      const cam = this.stage.camera, dir = this._v.set(px / this.W * 2 - 1, 1 - py / this.H * 2, 0.5).unproject(cam).sub(cam.position).normalize();
+      F.t.addScaledVector(dir, Math.min(1 - f, 0.5));
+      this.stage.invalidate();
+      return;
+    }
+    const d = clamp(F.d * f, MIN, MAX);
+    f = d / F.d;
+    const P = this._freeRay(px, py, this._v);
+    F.t.sub(P).multiplyScalar(f).add(P);
+    F.d = d;
+    this.stage.invalidate();
+  }
+  /** Turn to look at the point under the pointer; the camera stays where it is. */
+  freeLookAt(px, py) {
+    this._freeSync();
+    const F = this._F, cam = this.stage.camera, P = this._freeRay(px, py, this._v), dir = this._v2.copy(cam.position).sub(P);
+    F.d = Math.max(0.3, dir.length()); dir.normalize();
+    F.t.copy(P); F.el = clamp(Math.asin(clamp(dir.y, -1, 1)), -89 * DEG, 89 * DEG); F.az = Math.atan2(dir.x, dir.z);
+    this.stage.invalidate();
+  }
+  /** Fit all: the whole path in view, seen from the side the view faces now. view: 'top' | 'iso' | null. */
+  freeFit(view = null) {
+    const F = this._F;
+    this._overview(true);
+    if (!this._ov) this._overview(false);
+    F.t.copy(this._ov.c); F.d = this._ov.dist * 1.05;
+    F.el = view === 'top' ? 89 * DEG : view === 'iso' ? 35 * DEG : clamp(F.el, 30 * DEG, 70 * DEG);
+    if (view === 'iso') F.az = Math.round((F.az - Math.PI / 4) / (Math.PI / 2)) * (Math.PI / 2) + Math.PI / 4;
+    this.stage.invalidate();
   }
   setOffscreen(off) { this.stage?.setOff(off); }
   info() {

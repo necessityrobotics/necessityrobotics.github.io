@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- page-to-page cross-fade opt-in, inline so it holds from the first style pass (site.css repeats it): without it the
+       incoming page can be styled before site.css arrives, and Chrome aborts the transition with an uncaught InvalidStateError -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <title>One map from two walks · Necessity Robotics</title>
+  <meta name="description" content="How we joined two walks of one building site, on two different days, into one 3-D map: photo matching, a pose graph and one build from both photo sets. With the results and what did not work.">
+  <!-- sharing: absolute URLs (GitHub Pages); the card image is the home page's poster (our recording, CC BY 4.0) -->
+  <link rel="canonical" href="https://necessityrobotics.github.io/merge.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Necessity Robotics">
+  <meta property="og:title" content="One map from two walks · Necessity Robotics">
+  <meta property="og:description" content="How we joined two walks of one building site, on two different days, into one 3-D map: photo matching, a pose graph and one build from both photo sets. With the results and what did not work.">
+  <meta property="og:url" content="https://necessityrobotics.github.io/merge.html">
+  <meta property="og:image" content="https://necessityrobotics.github.io/img/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Our 3-D map of a street in India (route oak_161834), rendered from xclean's camera poses; not camera video.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e0cf' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f2f5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/v4.css">
+  <link rel="stylesheet" href="css/pages4.css">
+  <link rel="stylesheet" href="css/x.css">
+  <script type="module" src="js/v4/common.js"></script>
+  <script type="module" src="js/x.js"></script>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/copy.js"></script>
+<script>document.documentElement.dataset.acc = 'trio';(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},s=q.get('still'),k=null;try{k=sessionStorage.getItem('nr-still');}catch(e){}var t=matchMedia('(hover: none), (pointer: coarse)').matches,ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);var et=c.effectiveType||'',slow=c.saveData===true||/(^|-)2g$/.test(et)||(t&&(et==='3g'||(c.downlink>0&&c.downlink<1)));var weak=t&&((n.deviceMemory>0&&n.deviceMemory<=3)||(!ios&&n.hardwareConcurrency>0&&n.hardwareConcurrency<=4));if(s==='1'){d.classList.add('nr-still');d.classList.remove('f-drift');}}catch(e){}})();</script>
+<link rel="stylesheet" href="css/recolour.css">
+<link rel="stylesheet" href="css/v12.css">
+<link rel="stylesheet" href="css/accent.css">
+<link rel="stylesheet" href="css/fund.css">
+</head>
+<body class="v12">
+<a class="skip" href="#main">Skip to content</a>
+<!-- gen:header -->
+<header class="v4-head nr-head">
+  <div class="wrap v4-head-in">
+    <a class="wordmark v4-wordmark" href="./" aria-label="Necessity Robotics, home">Necessity <i>Robotics</i></a>
+    <nav class="v4-nav nr-nav" id="v4-nav" aria-label="Main">
+      <div class="nr-dd" data-dd="products">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-products">Open source<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel nr-dd-panel--2 fd-dd3" id="nr-dd-products">
+          <p class="nr-dd-h">Open source</p>
+          <a class="nr-dd-item nr-dd-item--path" href="xclean.html"><span class="nr-dd-k">Live SLAM</span><span class="nr-dd-n">xclean</span><span class="nr-dd-t">Tells a robot where it is, from a stereo camera.</span><span class="nr-dd-s">Open source &middot; Apache-2.0</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="depth.html"><span class="nr-dd-k">Depth model &middot; large</span><span class="nr-dd-n">nrs-large</span><span class="nr-dd-t">How far away each point is, from two camera photos. Our larger, more exact model.</span><span class="nr-dd-s">57 million parameters &middot; Free download</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="nrs-edge.html"><span class="nr-dd-k">Depth model &middot; small</span><span class="nr-dd-n">nrs-edge</span><span class="nr-dd-t">How far away each point is, in a small model for the computer inside a robot.</span><span class="nr-dd-s">6 million parameters &middot; Free download</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="maps.html">3-D places</a>
+      <div class="nr-dd" data-dd="research">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-research">
+          <p class="nr-dd-h">Research</p>
+          <a class="nr-dd-item" href="results.html"><span class="nr-dd-n">Results</span><span class="nr-dd-t">Every route and every loss, in one table.</span></a>
+          <a class="nr-dd-item" href="paper.html"><span class="nr-dd-n">Paper</span><span class="nr-dd-t">The method and the test protocol.</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="about.html">About</a>
+      <a class="nr-a" href="investors.html">Investors</a>
+      <a class="nr-a" href="about.html#join">Join us</a>
+      <a class="nr-a nr-a--contact" href="about.html#contact">Contact</a>
+    </nav>
+    <a class="nr-cta" href="about.html#contact">Contact</a>
+    <button class="v4-menu-btn" type="button" aria-expanded="false" aria-controls="v4-nav"><span class="v4-menu-ico" aria-hidden="true"></span><span class="v4-menu-txt">Menu</span></button>
+  </div>
+</header>
+<!-- /gen:header -->
+
+<!-- v4: the engineer pages keep one-click links to each other (the shared header has one link, "For engineers") -->
+<nav class="pg-eng v4-top" aria-label="Pages for engineers">
+  <div class="wrap pg-eng-in">
+    <span class="pg-eng-l">For engineers</span>
+    <a href="xclean.html">xclean</a>
+    <a href="results.html">Results</a>
+    <a href="paper.html">Paper</a>
+    <a href="credits.html">Data credits</a>
+    <a href="https://github.com/necessityrobotics/xclean" data-code-href>GitHub</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <div class="wrap pg-plain">
+    <aside class="v4-plain" aria-label="In plain words">
+      <p class="v4-plain-h">In plain words</p>
+      <p>We walked around one building site two times, on two different days, with a small stereo camera in the hand.</p>
+      <p>Each walk gave its own 3-D map. After the walks, we joined the two walks into one 3-D map. This page tells how, step by step. It also tells what did not work.</p>
+      <a class="more" href="explore.html?map=oak_joint_site">Walk through the joint map</a>
+    </aside>
+  </div>
+  <header class="phead phead--media" data-head-over>
+    <div class="wrap">
+      <div>
+      <p class="eyebrow">3-D places &middot; how we made this map</p>
+      <h1>One map from two walks</h1>
+      <p class="lead">Two walks of one building site in India: 30 November and 2 December 2026, with a Luxonis OAK-D-Lite carried by hand. The first walk went around the outside of the house. The second walk went inside the rooms, and around the outside except one side. We found the same places in the photos of both walks, put both walks into one frame, and built one 3-D map from the photos of both walks. All of this ran after the walks, on one desktop. It is not a live feature.</p>
+      <div class="btns">
+        <a class="btn btn--ion" href="explore.html?map=oak_joint_site">The joint map <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="explore.html?map=oak_143315">Walk 1 alone</a>
+        <a class="btn" href="explore.html?map=oak_143309">Walk 2 alone</a>
+      </div>
+      </div>
+      <figure class="phead-fig">
+        <div class="frame"><img src="img/places/oak_joint_site.jpg" alt="The joint 3-D map of the building site: a brick wall and the ground, drawn from the map, not a photo" width="1280" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></div>
+        <figcaption><b>Fig. 1</b> A picture drawn from the joint map at its first keyframe. Not a photo. Black and white, because the camera's two eyes see no colour.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap doc">
+      <aside class="toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        <a href="#walks">The two walks</a><a href="#match">1. Same places</a><a href="#graph">2. One frame</a><a href="#build">3. One map</a><a href="#result">Result</a><a href="#failed">What did not work</a><a href="#limits">Limits</a><a href="#tools">Tools</a>
+      </aside>
+      <div class="prose">
+        <h2 id="walks">The two walks</h2>
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Walk</th><th>Date</th><th>Where</th><th>Keyframes</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>30 November 2026</td><td class="wrapcell">All around the outside of the house</td><td>1,132</td></tr>
+            <tr><td>2</td><td>2 December 2026</td><td class="wrapcell">Inside the rooms, and the outside except the right side</td><td>3,405</td></tr>
+          </tbody>
+        </table></div>
+        <p>For each walk, <a href="xclean.html">xclean</a> gave the camera's pose at each keyframe, and our map builder made one 3-D map. Each walk has its own place on this site. Each walk has its own frame of reference: the two maps do not line up.</p>
+
+        <h2 id="match">Step 1. Find the same places in both walks</h2>
+        <ul class="ticks">
+          <li>For keyframes of walk 2, we searched the photos of walk 1 for the same view (SIFT image features).</li>
+          <li>For each candidate pair, we checked the geometry: the matched points, with their stereo depth from walk 1, must give one camera pose (PnP with RANSAC).</li>
+          <li>253 candidate pairs passed. 86 of them agreed on one shift between the two walks.</li>
+          <li>The shift was not the same along the walk. Walk 2 had drifted from walk 1 by up to about 3 m and 2 to 4 degrees. So one rigid shift cannot join the walks.</li>
+        </ul>
+
+        <h2 id="graph">Step 2. Put both walks into one frame</h2>
+        <ul class="ticks">
+          <li>A pose graph: each walk's own motion from keyframe to keyframe, plus the matches.</li>
+          <li>Matches between the walks: 219, all used.</li>
+          <li>Loops inside one walk: brick walls look the same in many places and gave false loops. We kept only loops with at least 200 matched points: 116 of 250 in walk 1, 112 of 345 in walk 2.</li>
+          <li>The solve uses a robust loss (Huber), so a few bad matches pull less.</li>
+          <li>We held walk 1 fixed: its shape looked right to us. When both walks could move, the solve bent walk 1.</li>
+          <li>After the solve, the matches between the walks agree to 6.8 cm (median). The loops inside walk 2 agree to 3.3 cm (median). This is agreement between the walks, not accuracy: there is no ground truth.</li>
+        </ul>
+
+        <h2 id="build">Step 3. Build one map from the photos of both walks</h2>
+        <ul class="ticks">
+          <li>Keyframes: 4,374. All 1,132 from walk 1, and 3,242 from walk 2. We left out 163 keyframes of walk 2 that disagreed with walk 1.</li>
+          <li>Depth for each keyframe: our depth model <a href="depth.html">nrs-large</a>, checked against 32-path SGM (a classical stereo method).
+            <ul>
+              <li>Both agree: keep nrs-large (78.8 % of pixels).</li>
+              <li>SGM finds nothing, within 5 m: keep nrs-large (6.7 %, mostly plain room walls).</li>
+              <li>They disagree (10.5 %), or SGM finds nothing beyond 5 m (4.0 %): no depth.</li>
+            </ul></li>
+          <li>Training: 77,740 steps in 37 minutes on one NVIDIA RTX 5090. The map has 4 million splats (a file of about 420 MB; the copy for the web is 69 MB).</li>
+          <li>One of the map builder's automatic checks (K1) flagged the last step. We looked at it and accepted the map.</li>
+        </ul>
+
+        <h2 id="result">Result</h2>
+        <p>We compared the joint map with the map of each walk alone. The test photos are 438 keyframes that the joint map never trained on: 114 from walk 1, 324 from walk 2. The map of a walk alone may have trained on some of them, which helps it.</p>
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Test photos</th><th>Joint map</th><th>The walk's own map</th></tr></thead>
+          <tbody>
+            <tr><td class="wrapcell">Walk 2 (324), sky left out</td><td><span class="pass">17.42 dB</span></td><td>16.40 dB</td></tr>
+            <tr><td class="wrapcell">Walk 1 (114), sky left out</td><td>17.13 dB</td><td>17.42 dB</td></tr>
+            <tr><td class="wrapcell">Walk 2 (324), whole photo</td><td>14.83 dB</td><td>14.73 dB</td></tr>
+            <tr><td class="wrapcell">Walk 1 (114), whole photo</td><td>14.38 dB</td><td>15.78 dB</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">PSNR of the picture drawn from the map against the real photo, in grey levels; higher is better. On walk 2's photos the joint map is better by 1.0 dB without the sky, and by 0.1 dB on the whole photo. On walk 1's photos it is worse by 0.3 dB without the sky, and by 1.4 dB with the sky.</p>
+
+        <h2 id="failed">What did not work</h2>
+        <ul class="ticks">
+          <li><strong>Joining by shape.</strong> We tried to line up the two point clouds by their shape. Walk 1 saw the house from outside and walk 2 mostly from inside, so the shapes do not overlap enough. We joined the walks by their photos instead.</li>
+          <li><strong>The usual match filter for loops inside one walk</strong> (the ratio test) removed almost all of them: the brick repeats. We chose candidates by position instead.</li>
+          <li><strong>Moving both walks</strong> in the solve bent walk 1. We held walk 1 fixed.</li>
+          <li><strong>Removing loose splats.</strong> We removed splats far from every measured point. This also removed real surfaces, and the score fell by 2.3 to 2.6 dB. We did not use it.</li>
+          <li><strong>Pasting the two maps together</strong> (our first quick join) kept the noise of both maps. The joint build replaced it.</li>
+        </ul>
+
+        <h2 id="limits">Limits</h2>
+        <div class="disclose">
+          <ul>
+            <li>Only walk 2 went inside the rooms. Only walk 1 saw the right side of the house.</li>
+            <li>This is a building site. It changed between the two days, so some objects can look doubled.</li>
+            <li>Loose blobs remain in the sky. We did not count them.</li>
+            <li>No ground truth. The 6.8 cm is agreement between the walks.</li>
+            <li>One site, two walks. We have not tried this on other places yet.</li>
+          </ul>
+        </div>
+
+        <h2 id="tools">Tools</h2>
+        <p>The poses of each walk come from <a href="xclean.html">xclean</a>. The maps come from our map builder, <a href="https://github.com/necessityrobotics/xclean-maps">xclean-maps</a>. Both are open source. The steps that join two walks (photo matching, the pose graph and the depth check) are our own scripts. They are not released yet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- gen:footer -->
+<footer class="foot v4-foot">
+  <div class="wrap">
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p class="fd-legal">Private limited company, registered in India.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>
