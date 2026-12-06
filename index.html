@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="css/v12.css">
 <link rel="stylesheet" href="css/accent.css">
 <link rel="stylesheet" href="css/fund.css">
+<link rel="stylesheet" href="css/robot.css">
 </head>
 <body class="v12">
 <a class="skip" href="#places">Skip to the places</a>
@@ -65,6 +66,7 @@
         </div>
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
+      <a class="nr-a" href="robot.html">Test robot</a>
       <div class="nr-dd" data-dd="research">
         <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-research">
@@ -157,7 +159,7 @@
       <div class="h4-goal">
         <h2 class="h4-goal-t" id="h4-about-h">Our goal: pass the physical Turing test.</h2>
         <p class="h4-goal-s">A robot passes it when you cannot tell its work from a person's. We built first what every robot needs: to know where it is, and how far away things are.</p>
-        <p class="h4-goal-n">We are an early startup. No working robot is built yet.</p>
+        <p class="h4-goal-n">We are an early startup. No working robot is built yet. Our test robot drives on its own, but does no task.</p>
       </div>
 
       <div class="h4-status fd-plan" aria-labelledby="h4-status-h">
@@ -189,6 +191,44 @@
 
       <p class="h4-about-who">Founded by Sumedh Bouddh and Karan Davande in India. If you would like to help fund our first robot, we would be glad to talk.</p>
       <p class="fd-co-cta"><a class="more" href="about.html">More about us</a> <a class="more" href="investors.html">For investors</a> <a class="more" href="about.html#join">Join us</a></p>
+    </div>
+  </section>
+
+  <!-- ============ LOW 0, the test robot (December 2026): its 3-D model, one drive, four numbers ============ -->
+  <section class="h4-sec rb-home" id="robot" aria-labelledby="rb-home-h">
+    <div class="wrap">
+      <p class="eyebrow">Test robot &middot; December 2026</p>
+      <h2 class="h4-h2" id="rb-home-h"><span>LOW 0 drives</span> <span>on its own.</span></h2>
+      <p class="h4-lead">LOW 0, &ldquo;Laptop On Wheels, version 0&rdquo;, is our first test robot. It carries a laptop and our stereo camera. Our depth model, nrs-edge, runs on the laptop and finds the free floor. The robot drives into it, stops before obstacles and turns. It does no task yet.</p>
+      <div class="rb-home-g">
+        <figure class="fd-hw-fig fd-hw-3d">
+          <div class="fd-arm3d" id="low03d" data-model="data/hw/low0_model.json" data-lines="data/hw/low0_made.f32" data-bought="data/hw/low0_bought.f32">
+            <p class="fd-arm3d-note">The 3-D model of LOW 0 loads here.</p>
+            <div class="fd-arm3d-views" role="group" aria-label="View of the 3-D model">
+              <button type="button" data-view="angle" aria-pressed="true">Angle</button>
+              <button type="button" data-view="side" aria-pressed="false">Side</button>
+              <button type="button" data-view="top" aria-pressed="false">Top</button>
+            </div>
+          </div>
+          <figcaption>Its 3-D model. <span class="when-fine">Drag to turn it.</span><span class="when-touch">Drag sideways to turn it.</span> The chassis is from our CAD file; we measured the other parts from photos.</figcaption>
+        </figure>
+        <figure class="rb-fig">
+          <video controls muted playsinline preload="metadata" poster="img/robot/quad_run5_poster.jpg" width="1000" height="718" aria-label="Video, 18 seconds at 4 times speed, no sound: LOW 0 drives on its own in our office, in four views">
+            <source src="img/robot/quad_run5.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Video, 18 s at 4&times; speed, no sound.</b> One drive on its own, in our office. Top left: an action camera. Top right: its path, which xclean worked out afterwards from the recording. Bottom: its camera and the depth from nrs-edge.</figcaption>
+        </figure>
+      </div>
+      <ul class="rb-nums rb-nums--4">
+        <li><b>100 s</b><span>longest drive on its own, no key pressed</span></li>
+        <li><b>10 runs</b><span>on one evening, in our office and in a home</span></li>
+        <li><b>48 ms</b><span>nrs-edge depth for one stereo pair on the robot&rsquo;s laptop</span></li>
+        <li><b>2 falls</b><span>both on a turn close to an obstacle; cause not found yet</span></li>
+      </ul>
+      <div class="rb-home-cta">
+        <a class="btn btn--acc" href="robot.html">See the robot and its drives <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="explore.html?map=robot_run5">Walk into the 3-D place of this drive <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
   </section>
 
@@ -416,7 +456,7 @@
 <!-- gen:footer -->
 <footer class="foot v4-foot">
   <div class="wrap">
-    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="#places">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="#places">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
     <p class="fd-legal">Private limited company, registered in India.</p>
   </div>
 </footer>
@@ -427,5 +467,6 @@
 <script type="module" src="js/home4.js"></script>
 <script type="module" src="js/depth.js"></script>
 <script type="module" src="/_concepts4/F/home.js"></script>
+<script type="module" src="js/low0.js"></script>
 </body>
 </html>

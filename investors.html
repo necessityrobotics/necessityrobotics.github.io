@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="css/v12.css">
 <link rel="stylesheet" href="css/accent.css">
 <link rel="stylesheet" href="css/fund.css">
+<link rel="stylesheet" href="css/robot.css">
 </head>
 <body class="ab v12">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +53,7 @@
         </div>
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
+      <a class="nr-a" href="robot.html">Test robot</a>
       <div class="nr-dd" data-dd="research">
         <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-research">
@@ -94,7 +96,7 @@
           <p><b>We raise about ₹4–5 crore (about US$475,000–600,000) for 18 months in one round, paid in full at the start.</b> That is about ₹22–28 lakh a month. Two founders, both full-time, in India: Sumedh Bouddh (software) and Karan Davande (hardware).</p>
           <p><b>What it builds:</b> our first robot, with four wheels and an arm, running the software that we have already released. The robot will do one task for a buyer from start to end: go to the work, find the objects, pick them up, place them, and try again when a pick fails. We choose the task with the buyers who will pay for it. Three milestones in 18 months, each with a pass mark that we publish before the test.</p>
           <p>That software is built to tell a robot where it is, and how far away things are. It is open source. xclean is tested on <!-- gen:val:board.routes -->72<!-- /gen:val:board.routes --> recorded routes. Our depth models are tested on public sets of real photos that they never saw. In our first live test on a moving camera, xclean tracked a 7-minute walk with no loss, on a laptop: see <a href="#live">First live test</a>.</p>
-          <p>We have not built a working robot yet. Our hardware so far is one early arm prototype, and one four-wheel test platform from 2025 that drives but does no task.</p>
+          <p>We have not built a working robot yet. Our hardware so far: one early arm prototype; LOW 0, a small test robot that drove on its own in December 2026 but does no task (<a href="robot.html">see it</a>); and our first test platform from 2025.</p>
         </div>
         
         <p class="ab-mail"><a class="btn btn--ion" href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a> <a class="btn" href="explore.html">Walk into a 3-D place we built</a></p>
@@ -142,7 +144,7 @@
           <li><b>Three 3-D maps of the walk:</b> the same recording and camera path, with depth from 32-path SGM, nrs-large and nrs-edge. You can compare them.</li>
         </ul>
         <p class="fd-links"><a href="xclean.html#live">The full test: every result, the laptop and the three 3-D maps</a></p>
-        <p>What this test is not: a person carried the camera, indoors. No robot moved it, and we did not write a pass mark before the test. Milestone 1 of the round is the first run on a robot.</p>
+        <p>What this test is not: a person carried the camera, indoors. No robot moved it, and we did not write a pass mark before the test. In December 2026, xclean also tracked the recordings of our test robot, <a href="robot.html">LOW 0</a>. It did this afterwards, not live. Milestone 1 of the round is the first live run on a robot.</p>
 
         <h2 id="problem">The open problem</h2>
         <p>Robots work well where the place is built around them. They still fail on mixed, messy objects in places built for people. The numbers below are from published results; the labs and companies named are not ours.</p>
@@ -175,7 +177,7 @@
         <p class="fd-note">Sources: the Mirage, Octo, LIBERO-Plus and UMI papers, and one published study of wrist cameras. We checked each number at its source in November 2026. The design of the robot is our plan; no part of it is bought yet. We expect our data to pool with public data because we follow these rules; we will measure it.</p>
 
         <h2 id="hardware">Hardware so far</h2>
-        <p>One arm prototype, and one four-wheel test platform from 2025. Both are early steps, not a working robot.</p>
+        <p>One arm prototype, one test robot (LOW 0, December 2026) and our first test platform from 2025. All are early steps, not a working robot.</p>
         <h3 class="fd-h3" id="arm">The arm prototype</h3>
         <div class="fd-hw">
           <figure class="fd-hw-fig">
@@ -209,6 +211,15 @@
           <li><b>Done:</b> designed in CAD, 3-D printed and assembled. It has five RobStride actuators: model 03 at the base and the shoulder, model 02 at the next two joints, and model 00 at the last joint. Each actuator holds its motor, a planetary gearbox, two encoders and its drive electronics. One joint turns under power.</li>
           <li><b>Not done:</b> it cannot do a task. It has no gripper.</li>
         </ul>
+        <h3 class="fd-h3" id="low0">December 2026: LOW 0, our test robot</h3>
+        <p>LOW 0 means &ldquo;Laptop On Wheels, version 0&rdquo;: a small four-wheel base with our own 3-D printed chassis. It carries a laptop and our stereo camera. On 5 December 2026 it drove on its own in our office and in a home: ten runs, up to 100 s on its own with no key pressed. nrs-edge, our small depth model, ran on its laptop at 48 ms for one stereo pair and found the free floor. A person drove it by hand for 4.2 of 10.3 minutes of driving. xclean tracked the recordings afterwards, not live. It fell over twice. It has no arm and does no task.</p>
+        <figure class="rb-fig rb-inv">
+          <video controls muted playsinline preload="metadata" poster="img/robot/quad_run5_poster.jpg" width="1000" height="718" aria-label="Video, 18 seconds at 4 times speed, no sound: LOW 0 drives on its own in our office, in four views">
+            <source src="img/robot/quad_run5.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Video, 18 s at 4&times; speed, no sound.</b> Run 5: LOW 0 drives on its own. Top left: an action camera. Top right: its path, which xclean worked out afterwards from the recording. Bottom: its camera and the depth from nrs-edge.</figcaption>
+        </figure>
+        <p class="fd-links"><a href="robot.html">The robot, its 3-D model, its drives, its two falls and the 3-D places we built from its recordings</a></p>
         <h3 class="fd-h3" id="platform">2025: our first four-wheel test platform</h3>
         <p>Our work started with this platform: a plywood base with four wheels, a Raspberry Pi and two webcams as a stereo pair. We built it for our first tests of stereo depth and SLAM. It is not the robot of our first round.</p>
         <div class="fd-hw fd-hw--car">
@@ -239,7 +250,7 @@
         </ul>
         <p id="who-pays"><b>Who pays, and which task.</b> In India a robot rarely pays for itself on wages alone. It sells where people are short, where the work is unsafe, or where the law asks for change. Our desk study of published figures found tasks that fit one arm on wheels: picking what the bulk sorters miss in mixed waste at recovery plants; taking apart electronic waste for formal recyclers, where the work is unsafe and the rules ask for records (India makes 1.42 million tonnes of electronic waste a year, about 31 % of it untreated); and loading and unloading machines for car-parts makers (61 % of 450 suppliers report a critical shortage of workers). Bulk waste sorting is already sold in India (Ishitva, EverestLabs); we do not compete with it. We choose the task with the buyers in milestone 1.</p>
         <p id="why-us"><b>Why us.</b> We built and tested the perception that a robot needs on one PC, and we released it. We write the pass mark before each test and publish every loss. We control every software layer that will run on the robot. And we work in India, where real work is close and a small round goes far.</p>
-        <p><b>Safety at the test sites.</b> We test only with the permission of the site owner. A person with a stop switch watches every run. We blur faces and number plates before we publish any video. At a buyer's site we record only with the buyer's written consent, and we publish no worker's face or name.</p>
+        <p><b>Safety at the test sites.</b> We test only with the permission of the site owner. A person with a stop switch watches every run. At test sites and at buyer sites, we blur faces and number plates before we publish a video. At a buyer's site we record only with the buyer's written consent, and we publish no worker's face or name.</p>
         <p><b>One round from investors, paid in full at the start.</b> Then the work does not stop between the milestones. You can follow the work in public: each milestone has its pass marks first, and we publish each result.</p>
         <p>After the first robot: robot hands, more robot bodies and our own hardware, in time. Our plan and the reason for each step are on <a href="about.html#plan">About</a>.</p>
 
@@ -261,20 +272,20 @@
         <h2 id="limits">Not done yet</h2>
         <p>We state our limits ourselves. The full record is on the <a href="results.html">Results</a> page, the <a href="depth.html">nrs-large</a> page and the <a href="nrs-edge.html">nrs-edge</a> page.</p>
         <ul class="ab-list">
-          <li><b>No working robot is built yet, and we have no customer yet.</b> Our arm prototype turns one joint under power. It has no gripper and cannot do a task. No clip shows a joint that moves to a commanded position. Our test platform from 2025 drives, but it has no arm and does no task. Our first round will pay for the first robot and its three milestones.</li>
+          <li><b>No working robot is built yet, and we have no customer yet.</b> Our arm prototype turns one joint under power. It has no gripper and cannot do a task. No clip shows a joint that moves to a commanded position. Our test robot LOW 0 drives on its own, but it fell over twice, has no arm and does no task. Our test platform from 2025 drives, but it has no arm and does no task. Our first round will pay for the first robot and its three milestones.</li>
           <li><b>The models that find objects and guide the arm do not exist yet.</b> We will train them for the first robot.</li>
           <li><b>The task is not chosen yet.</b> We have not yet talked with buyers. Milestone 1 includes at least 10 buyer talks and one letter of intent.</li>
           <li><b>The design of the first robot is a plan.</b> No base, gripper, wrist camera or robot computer is bought yet. We have no recorded pick and no letter of intent from a buyer.</li>
-          <li><b>xclean has run live on a moving camera only once.</b> A person carried the camera indoors, on 28 November 2026. It has not run on a robot. On the laptop it skipped 38.7 % of the images. Our other tests on moving routes are real-time replays of recordings. Milestone 1 will be its first run on a robot.</li>
+          <li><b>xclean has run live on a moving camera only once.</b> A person carried the camera indoors, on 28 November 2026. It has not run live on a robot; it tracked the recordings of our test robot afterwards. On the laptop it skipped 38.7 % of the images. Our other tests on moving routes are real-time replays of recordings. Milestone 1 will be its first run on a robot.</li>
           <li><b>xclean is not more accurate than the two published systems we compared it with,</b> ORB-SLAM3 and OKVIS2-X. On the routes that we kept out of development, it was worse more often than better. Every route and every loss is on the <a href="results.html">Results</a> page.</li>
           <li><b>nrs-large is slow:</b> <!-- gen:val:model.s_per_view -->0.28<!-- /gen:val:model.s_per_view --> s per photo pair on one RTX 5090. We use it after a recording, not live. On one other public set it scored worse than the published result for the same design.</li>
-          <li><b>nrs-edge is less exact than nrs-large.</b> We set three pass marks before the test: it passed one and failed two. Its speed on a robot's computer is not measured yet. The live depth of the robot will depend on it.</li>
+          <li><b>nrs-edge is less exact than nrs-large.</b> We set three pass marks before the test: it passed one and failed two. On the laptop of our test robot it took 48 ms for one stereo pair (median, PyTorch). On a small embedded board (Jetson Orin Nano class) its speed is not measured yet. The live depth of the robot will depend on it.</li>
         </ul>
 
         <h2 id="programmes">For grant programmes and hubs</h2>
         <ul class="ab-list">
           <li><b>Who applies:</b> Necessity Robotics, a private limited company registered in India, with two founders. Both founders work on it full-time.</li>
-          <li><b>What exists:</b> released and tested software (above), one arm prototype and one four-wheel test platform.</li>
+          <li><b>What exists:</b> released and tested software (above), one arm prototype, one test robot that drives on its own (LOW 0) and one four-wheel test platform.</li>
           <li><b>What a grant builds:</b> the parts of milestone 1 that fit its size: the bought gripper, the robot's computer, the arm and gripper pass marks, and the unedited video. A proof-of-concept grant does not pay for a whole milestone; the round does.</li>
           <li><b>Use of grant money:</b> parts, tests and engineers, as each programme allows. We report each pass mark before the next tranche.</li>
           <li><b>How we report:</b> each milestone has its own pass marks. We publish them before the test. We publish the result of each milestone, the failures too.</li>
@@ -293,7 +304,7 @@
 <!-- gen:footer -->
 <footer class="foot v4-foot">
   <div class="wrap">
-    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
     <p class="fd-legal">Private limited company, registered in India.</p>
   </div>
 </footer>

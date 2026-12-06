@@ -1,0 +1,53 @@
+/* LOW 0, the test robot: robot.html, the home block (#robot) and the short investors block. Black, one calm accent. */
+.v12 .rb-fig { margin: 0; border: 1px solid rgba(255, 255, 255, .16); background: #050505; }
+.v12 .rb-fig img, .v12 .rb-fig video { display: block; width: 100%; height: auto; }
+.v12 .rb-fig figcaption { margin: 0; padding: 10px 14px 12px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; line-height: 1.45; color: var(--fg-3, #9a9a9a); }
+.v12 .rb-fig figcaption b { color: var(--fg, #f2f2f2); font-weight: 600; }
+
+/* numbers */
+.v12 .rb-nums { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .14); }
+.v12 .rb-nums li { background: #000; padding: 14px 16px 15px; margin: 0; }
+.v12 .rb-nums b { display: block; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; font-weight: 500; color: var(--fg, #f2f2f2); letter-spacing: -.01em; }
+.v12 .rb-nums span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--fg-3, #9a9a9a); }
+.v12 .rb-nums--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .v12 .rb-nums, .v12 .rb-nums--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* one drive: its video, then the 3-D place it made */
+.v12 .rb-run { margin: 26px 0 34px; }
+.v12 .rb-run-h { margin: 0 0 4px; font-size: 19px; font-weight: 600; }
+.v12 .rb-run-k { margin: 0 0 12px; font: 500 12.5px/1.3 var(--mono, ui-monospace, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3, #9a9a9a); }
+.v12 .rb-run-k .rb-hand { color: var(--acc); }
+.v12 .rb-run-g { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.v12 .rb-run-g--solo { grid-template-columns: minmax(0, 1fr); max-width: 780px; }
+.v12 .rb-place { display: block; margin: 0; border: 1px solid rgba(255, 255, 255, .16); background: #050505; color: inherit; text-decoration: none; }
+.v12 .rb-place-pic { position: relative; }
+.v12 .rb-place-pic img { display: block; width: 100%; height: auto; }
+.v12 .rb-place .v4-chip { position: absolute; right: 10px; bottom: 10px; }
+.v12 .rb-place-t { padding: 10px 14px 12px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; line-height: 1.45; color: var(--fg-3, #9a9a9a); }
+.v12 .rb-place-t b { display: block; color: var(--fg, #f2f2f2); font-weight: 600; margin-bottom: 2px; }
+.v12 .rb-place:hover .rb-place-t b, .v12 .rb-place:focus-visible .rb-place-t b { color: var(--acc); }
+.v12 .rb-none { border: 1px dashed rgba(255, 255, 255, .2); padding: 22px 16px; font-size: 14px; color: var(--fg-3, #9a9a9a); }
+@media (max-width: 900px) { .v12 .rb-run-g { grid-template-columns: minmax(0, 1fr); } }
+
+/* two pictures side by side */
+.v12 .rb-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 16px 0 18px; align-items: start; }
+@media (max-width: 760px) { .v12 .rb-two { grid-template-columns: minmax(0, 1fr); } }
+.v12 .rb-model { max-width: none; margin: 8px 0 14px; }
+.v12 .rb-model .fd-arm3d { height: clamp(320px, 48vw, 500px); }
+
+/* the steps of one control loop */
+.v12 .rb-steps { counter-reset: rb; list-style: none; margin: 14px 0 18px; padding: 0; }
+.v12 .rb-steps li { counter-increment: rb; position: relative; padding: 0 0 12px 40px; margin: 0; }
+.v12 .rb-steps li::before { content: counter(rb); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; display: grid; place-items: center; font: 500 13px/1 var(--mono, ui-monospace, monospace); color: var(--fg-2, #cfcfcf); }
+
+/* home: the robot block */
+.v12 .rb-home-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 26px 0 0; align-items: stretch; }
+.v12 .rb-home-g .fd-hw-3d { max-width: none; margin: 0; display: flex; flex-direction: column; }
+.v12 .rb-home-g .fd-hw-3d .fd-arm3d { flex: 1 1 auto; height: auto; min-height: 340px; }
+.v12 .rb-home .rb-nums { margin: 14px 0 22px; }
+.v12 .rb-home-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) { .v12 .rb-home-g { grid-template-columns: minmax(0, 1fr); } .v12 .rb-home-g .fd-hw-3d .fd-arm3d { min-height: 320px; } }
+
+/* investors: the short block */
+.v12 .rb-inv { max-width: 780px; margin: 14px 0 12px; }
+.v12 .rb-fig figcaption b, .v12 .rb-place-t b { font: 600 14px/1.45 inherit; font-family: inherit; text-transform: none; letter-spacing: 0; }

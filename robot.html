@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <title>LOW 0, our test robot · Necessity Robotics</title>
+  <meta name="description" content="LOW 0 is our first test robot: a laptop on wheels with our stereo camera. On 5 December 2026 it drove on its own in an office and in a home, with our depth model nrs-edge on its laptop. Its drives, its two falls and the 3-D places we built from its recordings. It does no task yet.">
+  <link rel="canonical" href="https://necessityrobotics.github.io/robot.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Necessity Robotics">
+  <meta property="og:title" content="LOW 0, our test robot · Necessity Robotics">
+  <meta property="og:description" content="LOW 0 is our first test robot: a laptop on wheels with our stereo camera. On 5 December 2026 it drove on its own in an office and in a home, with our depth model nrs-edge on its laptop. Its drives, its two falls and the 3-D places we built from its recordings. It does no task yet.">
+  <meta property="og:url" content="https://necessityrobotics.github.io/robot.html">
+  <meta property="og:image" content="https://necessityrobotics.github.io/img/robot/share_low0.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LOW 0, our test robot: a laptop and a stereo camera on a small red four-wheel base, in our office.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e0cf' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f2f5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/v4.css">
+  <link rel="stylesheet" href="css/pages4.css">
+  <link rel="stylesheet" href="css/x.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","@sparkjsdev/spark":"./vendor/spark/spark.module.js"}}</script>
+  <script type="module" src="js/v4/common.js"></script>
+  <script type="module" src="js/x.js"></script>
+  <script type="module" src="js/site.js"></script>
+<script>document.documentElement.dataset.acc = 'trio';(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},s=q.get('still'),k=null;try{k=sessionStorage.getItem('nr-still');}catch(e){}var t=matchMedia('(hover: none), (pointer: coarse)').matches,ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);var et=c.effectiveType||'',slow=c.saveData===true||/(^|-)2g$/.test(et)||(t&&(et==='3g'||(c.downlink>0&&c.downlink<1)));var weak=t&&((n.deviceMemory>0&&n.deviceMemory<=3)||(!ios&&n.hardwareConcurrency>0&&n.hardwareConcurrency<=4));if(s==='1'){d.classList.add('nr-still');d.classList.remove('f-drift');}}catch(e){}})();</script>
+<link rel="stylesheet" href="css/recolour.css">
+<link rel="stylesheet" href="css/v12.css">
+<link rel="stylesheet" href="css/accent.css">
+<link rel="stylesheet" href="css/fund.css">
+<link rel="stylesheet" href="css/robot.css">
+</head>
+<body class="ab v12">
+<a class="skip" href="#main">Skip to content</a>
+<!-- gen:header -->
+<header class="v4-head nr-head">
+  <div class="wrap v4-head-in">
+    <a class="wordmark v4-wordmark" href="./" aria-label="Necessity Robotics, home">Necessity <i>Robotics</i></a>
+    <nav class="v4-nav nr-nav" id="v4-nav" aria-label="Main">
+      <div class="nr-dd" data-dd="products">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-products">Open source<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel nr-dd-panel--2 fd-dd3" id="nr-dd-products">
+          <p class="nr-dd-h">Open source</p>
+          <a class="nr-dd-item nr-dd-item--path" href="xclean.html"><span class="nr-dd-k">Live SLAM</span><span class="nr-dd-n">xclean</span><span class="nr-dd-t">Tells a robot where it is, from a stereo camera.</span><span class="nr-dd-s">Open source &middot; Apache-2.0</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="depth.html"><span class="nr-dd-k">Depth model &middot; large</span><span class="nr-dd-n">nrs-large</span><span class="nr-dd-t">How far away each point is, from two camera photos. Our larger, more exact model.</span><span class="nr-dd-s">57 million parameters &middot; Free download</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="nrs-edge.html"><span class="nr-dd-k">Depth model &middot; small</span><span class="nr-dd-n">nrs-edge</span><span class="nr-dd-t">How far away each point is, in a small model for the computer inside a robot.</span><span class="nr-dd-s">6 million parameters &middot; Free download</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="maps.html">3-D places</a>
+      <a class="nr-a" href="robot.html" aria-current="page">Test robot</a>
+      <div class="nr-dd" data-dd="research">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-research">
+          <p class="nr-dd-h">Research</p>
+          <a class="nr-dd-item" href="results.html"><span class="nr-dd-n">Results</span><span class="nr-dd-t">Every route and every loss, in one table.</span></a>
+          <a class="nr-dd-item" href="paper.html"><span class="nr-dd-n">Paper</span><span class="nr-dd-t">The method and the test protocol.</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="about.html">About</a>
+      <a class="nr-a" href="investors.html">Investors</a>
+      <a class="nr-a" href="about.html#join">Join us</a>
+      <a class="nr-a nr-a--contact" href="about.html#contact">Contact</a>
+    </nav>
+    <a class="nr-cta" href="about.html#contact">Contact</a>
+    <button class="v4-menu-btn" type="button" aria-expanded="false" aria-controls="v4-nav"><span class="v4-menu-ico" aria-hidden="true"></span><span class="v4-menu-txt">Menu</span></button>
+  </div>
+</header>
+<!-- /gen:header -->
+
+<main id="main" tabindex="-1">
+  <header class="phead phead--poster ab-head" data-head-over>
+    <div class="phead-bg" aria-hidden="true"><img src="img/robot/robot_corridor.jpg" alt="" width="1600" height="1364" decoding="async" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="eyebrow">Test robot &middot; December 2026</p>
+      <h1>LOW 0, our first test robot, drives on its own.</h1>
+      <p class="lead">LOW 0 means &ldquo;Laptop On Wheels, version 0&rdquo;. It is a small test robot that carries a laptop and our stereo camera. On 5 December 2026 it drove on its own in our office and in a home. Our depth model, nrs-edge, ran on the laptop and found the free floor. It does no task yet. It is a test robot, not a product.</p>
+      <p class="phead-cap"><b>Behind this text</b> LOW 0 in a corridor of our office, filmed by an action camera.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap doc ab-doc">
+      <aside class="toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        <a href="#evening">The evening in numbers</a><a href="#robot">The robot</a><a href="#how">How it drives</a><a href="#drives">Its drives</a><a href="#falls">Its two falls</a><a href="#timeline">Every run</a><a href="#limits">What it is not</a><a href="#next">Next</a>
+      </aside>
+      <div class="prose">
+        <h2 id="evening">The evening in numbers</h2>
+        <p>Ten runs on one evening, in two places: our office and a home. Every number below is from the robot&rsquo;s own log or from xclean, our SLAM software. xclean tracked the recordings afterwards, not live.</p>
+        <ul class="rb-nums">
+          <li><b>100 s</b><span>its longest drive on its own, no key pressed (run 2)</span></li>
+          <li><b>6.2 min</b><span>on its own in all runs; 4.2 min driven by hand</span></li>
+          <li><b>26 m</b><span>its longest path in one run (run 8, hand driving included); 103 m in all runs with a path</span></li>
+          <li><b>48 ms</b><span>nrs-edge depth for one stereo pair on the robot&rsquo;s laptop (median of 12,000 pairs)</span></li>
+          <li><b>0.50 m</b><span>it stops this far before an obstacle, then turns and looks again</span></li>
+          <li><b>2 falls</b><span>both when it turned in place close to an obstacle</span></li>
+        </ul>
+
+        <h2 id="robot">The robot</h2>
+        <p>We designed the chassis and printed it in 3-D. The other parts are bought or cut from plywood.</p>
+        <figure class="fd-hw-fig fd-hw-3d rb-model">
+          <div class="fd-arm3d" id="low03d" data-model="data/hw/low0_model.json" data-lines="data/hw/low0_made.f32" data-bought="data/hw/low0_bought.f32">
+            <p class="fd-arm3d-note">The 3-D model of LOW 0 loads here.</p>
+            <div class="fd-arm3d-views" role="group" aria-label="View of the 3-D model">
+              <button type="button" data-view="angle" aria-pressed="true">Angle</button>
+              <button type="button" data-view="side" aria-pressed="false">Side</button>
+              <button type="button" data-view="top" aria-pressed="false">Top</button>
+            </div>
+          </div>
+          <figcaption>A 3-D model of LOW 0. <span class="when-fine">Drag to turn it.</span><span class="when-touch">Drag sideways to turn it.</span> Light lines: the chassis from our CAD file, and the wheels and the deck that we made. Grey lines: the bought parts, drawn as plain shapes of their measured size. Only the chassis comes from CAD. We measured the other parts from photos, so their sizes are approximate.</figcaption>
+        </figure>
+        <div class="rb-two">
+          <figure class="rb-fig">
+            <img src="img/robot/robot_close.jpg" alt="LOW 0 from the side: a laptop with a battery pack on a small red four-wheel base. The screen shows the free floor in green and obstacles in red" width="1600" height="900" loading="lazy" decoding="async">
+            <figcaption>The laptop screen shows what the robot sees: free floor in green, obstacles in red.</figcaption>
+          </figure>
+          <figure class="rb-fig">
+            <img src="img/robot/robot_corridor.jpg" alt="LOW 0 drives along an office corridor with a teal rug" width="1600" height="1364" loading="lazy" decoding="async">
+            <figcaption>LOW 0 in a corridor of our office.</figcaption>
+          </figure>
+        </div>
+        <ul class="ab-list">
+          <li><b>Chassis:</b> our design, 3-D printed, 125 &times; 195 mm, with a shelf at the front.</li>
+          <li><b>Wheels:</b> four plywood discs, about 85 mm across and 30 mm wide, each on its own motor. A Raspberry Pi on the robot drives the motors. It gets the wheel speeds from the laptop over a network cable.</li>
+          <li><b>Laptop:</b> it sits on a deck in the middle of the robot, with the lid open. It has an NVIDIA GeForce RTX 3050 Laptop GPU (6 GB). It runs the depth model, makes every decision and records every frame.</li>
+          <li><b>Camera:</b> our OAK-D-Lite stereo camera, on a jar at the front, in front of the laptop lid. The robot&rsquo;s own estimate puts it about 25 cm above the floor.</li>
+          <li><b>Power:</b> a battery pack and a power bank, on the laptop keyboard.</li>
+          <li><b>Keyboard:</b> a separate keyboard with a long cable to the laptop. A person holds it beside the robot to start, pause, stop or drive the robot by hand.</li>
+        </ul>
+
+        <h2 id="how">How it drives</h2>
+        <ol class="rb-steps">
+          <li>The camera sends two grey images of 640 &times; 400 pixels, 30 times a second.</li>
+          <li>nrs-edge, our small depth model, works out how far away each point is. On the robot&rsquo;s laptop it took 48 ms for one stereo pair (median of 12,000 pairs in ten runs; the median of each run: 46 to 74 ms). It ran in PyTorch on the laptop GPU, not in TensorRT.</li>
+          <li>From the depth, the robot finds the floor and measures the free floor ahead.</li>
+          <li>When the way is free, it drives forward. It stops 0.50 m before an obstacle, turns in place, looks again and goes on.</li>
+          <li>It records every image and every IMU sample. Afterwards, xclean works out its path from the recording, and our map builder turns the same recording into a 3-D place, with depth from nrs-large.</li>
+        </ol>
+        <p><b>Safety.</b> A person walked with the robot in every run. That person held a keyboard with a cable to the laptop: the long white cable in the videos. One key pauses the robot and one key stops it. The arrow keys drive it by hand. The Raspberry Pi stops the motors by itself when no command arrives for 0.5 s.</p>
+        <p class="fd-note">xclean did not run live on the robot in these runs. It tracked the recordings afterwards. The first live run of xclean on a robot is milestone 1 of our first round.</p>
+
+        <h2 id="drives">Its drives</h2>
+        <p>Each video has four views. <b>Top left:</b> an action camera or a phone films the robot. <b>Top right:</b> the robot&rsquo;s path from xclean. <b>Bottom:</b> the robot&rsquo;s own camera, and the depth from nrs-edge, computed again from the recording for the video. <b>The bar at the bottom:</b> what the robot decided at that moment, from its log. The long white cable is the cable of the keyboard that a person held beside the robot. Next to each video: the 3-D place that our map builder made from the same run. Walk into it.</p>
+        <div class="rb-run" id="run5">
+          <h3 class="rb-run-h">Run 5: 74 s on its own, in our office</h3>
+          <p class="rb-run-k">Office &middot; 73.7 s on its own without a stop &middot; whole run: path 21.8 m, hand driving included &middot; no tracking loss</p>
+          <div class="rb-run-g">
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_run5_poster.jpg" width="1000" height="718" aria-label="Video, 18 seconds at 4 times speed, no sound: the robot drives on its own in an office, seen from an action camera, with its path, its camera view and its depth">
+              <source src="img/robot/quad_run5.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 18 s at 4&times; speed, no sound.</b> No key was pressed in this part. People in the room are seen from behind.</figcaption>
+          </figure>
+          <a class="rb-place" href="explore.html?map=robot_run5">
+            <div class="rb-place-pic"><img src="img/places/robot_run5.jpg" alt="Picture of the 3-D place: Our office floor, from the test robot&rsquo;s recording (run 5)" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Walk in <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b>The 3-D place of this run</b>Built afterwards from this run&rsquo;s own recording.</div>
+          </a>
+          </div>
+        </div><div class="rb-run" id="run2">
+          <h3 class="rb-run-h">Run 2: 100 s on its own, the longest drive of the evening</h3>
+          <p class="rb-run-k">Office &middot; 100.6 s on its own &middot; no hand driving &middot; path 18.8 m &middot; all 3,759 frames tracked</p>
+          <div class="rb-run-g">
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_run2_poster.jpg" width="1000" height="718" aria-label="Video, 25 seconds at 4 times speed, no sound: the longest drive of the evening, in four views">
+              <source src="img/robot/quad_run2.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 25 s at 4&times; speed, no sound.</b> No pause and no driving by hand.</figcaption>
+          </figure>
+          <a class="rb-place" href="explore.html?map=robot_run2">
+            <div class="rb-place-pic"><img src="img/places/robot_run2.jpg" alt="Picture of the 3-D place: Our office floor, from the test robot&rsquo;s recording (run 2)" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Walk in <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b>The 3-D place of this run</b>Built afterwards from this run&rsquo;s own recording.</div>
+          </a>
+          </div>
+        </div><div class="rb-run" id="run8">
+          <h3 class="rb-run-h">Run 8: 52 s on its own, through three rooms of a home</h3>
+          <p class="rb-run-k">Home &middot; on its own 51.8 s &middot; whole run: path 26.1 m, hand driving included</p>
+          <div class="rb-run-g">
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_run8_poster.jpg" width="1000" height="718" aria-label="Video, 17 seconds at 3 times speed, no sound: the robot drives on its own through two doorways of a home; path, camera view and depth">
+              <source src="img/robot/quad_run8.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 17 s at 3&times; speed, no sound.</b> No outside camera filmed this part. The robot drives through two doorways, stops for obstacles and turns.</figcaption>
+          </figure>
+          <a class="rb-place" href="explore.html?map=robot_run8">
+            <div class="rb-place-pic"><img src="img/places/robot_run8.jpg" alt="Picture of the 3-D place: A home, from the test robot&rsquo;s recording (run 8)" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Walk in <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b>The 3-D place of this run</b>Built afterwards from the recording of the whole run.</div>
+          </a>
+          </div>
+        </div><div class="rb-run" id="run4">
+          <h3 class="rb-run-h">Run 4: 41 s on its own, in a second room</h3>
+          <p class="rb-run-k">Office &middot; 40.5 s on its own without a stop &middot; whole run: path 13.3 m, hand driving included</p>
+          <div class="rb-run-g">
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_run4_poster.jpg" width="1000" height="718" aria-label="Video, 14 seconds at 3 times speed, no sound: the robot drives on its own past a rug and a cabinet">
+              <source src="img/robot/quad_run4.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 14 s at 3&times; speed, no sound.</b> The robot passes a rug and a cabinet, stops for obstacles and turns.</figcaption>
+          </figure>
+          <a class="rb-place" href="explore.html?map=robot_run4">
+            <div class="rb-place-pic"><img src="img/places/robot_run4.jpg" alt="Picture of the 3-D place: Our office floor, from the test robot&rsquo;s recording (run 4)" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Walk in <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b>The 3-D place of this run</b>Built afterwards from this run&rsquo;s own recording.</div>
+          </a>
+          </div>
+        </div><div class="rb-run" id="run9">
+          <h3 class="rb-run-h">Run 9: 19 s on its own, filmed by a phone</h3>
+          <p class="rb-run-k">Home &middot; 19.2 s on its own &middot; whole run: path 3.8 m, hand driving included</p>
+          <div class="rb-run-g">
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_run9_poster.jpg" width="1000" height="718" aria-label="Video, 19 seconds at 2 times speed, no sound: filmed by a phone, the robot looks for free floor, turns in short steps and drives on; at the end it is driven by hand">
+              <source src="img/robot/quad_run9.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 19 s at 2&times; speed, no sound.</b> The robot looks for free floor, turns in short steps, finds it and drives on. At the end it pauses, then a person drives it by hand for about 5 s; the bar shows which. We aligned the phone video to the run by the sound of the motors.</figcaption>
+          </figure>
+          <a class="rb-place" href="explore.html?map=robot_run9">
+            <div class="rb-place-pic"><img src="img/places/robot_run9.jpg" alt="Picture of the 3-D place: A room in a home, from the test robot&rsquo;s recording (run 9)" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Walk in <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b>The 3-D place of this run</b>Built afterwards from this run&rsquo;s own recording.</div>
+          </a>
+          </div>
+        </div><div class="rb-run" id="run8end">
+          <h3 class="rb-run-h">Run 8, the last 25 s: driven by hand</h3>
+          <p class="rb-run-k"><span class="rb-hand">Driven by hand with the arrow keys</span> &middot; filmed by a phone</p>
+          <div class="rb-run-g rb-run-g--solo">
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_run8end_poster.jpg" width="1000" height="718" aria-label="Video, 13 seconds at 2 times speed, no sound: filmed by a phone, the robot is driven by hand; the four views stay in step">
+              <source src="img/robot/quad_run8end.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 13 s at 2&times; speed, no sound.</b> This part is <b>not</b> on its own: a person drives the robot with the arrow keys. We show it because a phone filmed it, so you can see the robot and its own views at the same time.</figcaption>
+          </figure>
+          
+          </div>
+        </div>
+
+        <h2 id="falls">Its two falls</h2>
+        <p>LOW 0 fell over twice. Both times it saw an obstacle close ahead, stopped, and turned in place. We have not found the cause yet.</p>
+        <div class="rb-run" id="fall1">
+          <h3 class="rb-run-h">Fall 1 (run 3, office): it stops, turns, and tips over</h3>
+          <p class="rb-run-k">IMU: a knock of about 8 g and 49&deg; of tilt</p>
+          <div class="rb-run-g">
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_tip3_poster.jpg" width="1000" height="792" aria-label="Video, 30 seconds, no sound: the robot stops for an obstacle, turns in place and tips over; then the fall again at quarter speed, with a graph of its tilt">
+              <source src="img/robot/quad_tip3.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 30 s, no sound:</b> 14 s at real speed, then the fall again at 0.25&times;. The robot saw an obstacle only 0.25 m ahead (it is set to stop at 0.50 m), stopped, turned in place and tipped over. The graph is the tilt from its IMU. The action camera fell at the same moment.</figcaption>
+          </figure>
+          <a class="rb-place" href="explore.html?map=robot_run3">
+            <div class="rb-place-pic"><img src="img/places/robot_run3.jpg" alt="Picture of the 3-D place: Our office floor, from the test robot&rsquo;s recording (run 3)" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Walk in <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b>The 3-D place of this run</b>Built afterwards from the recording of this run.</div>
+          </a>
+          </div>
+          <p><b>One finding to fix:</b> in the 3 s before the fall, the free floor ahead jumped between about 0.5 m and 2 m from one frame to the next.</p>
+        </div>
+        <div class="rb-run" id="fall2">
+          <h3 class="rb-run-h">Fall 2 (run 7, home): the robot&rsquo;s own view as it falls</h3>
+          <p class="rb-run-k">The robot ended on its side, at 93&deg;</p>
+          <div class="rb-run-g rb-run-g--solo">
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_tip7_poster.jpg" width="1000" height="432" aria-label="Video, 14 seconds, no sound: the robot camera view as the robot stops, starts to turn and falls on its side">
+              <source src="img/robot/quad_tip7.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 14 s, no sound:</b> real speed, then 0.25&times;. The robot saw an obstacle 0.40 m ahead, stopped, started to turn, and fell on its side. This run has no outside view and no path: the camera reconnected during the run.</figcaption>
+          </figure>
+          </div>
+        </div>
+
+        <h2 id="timeline">Every run, from the robot&rsquo;s own log</h2>
+        <figure class="rb-fig">
+          <img src="img/robot/timeline.png" alt="Timeline of all runs of 5 December 2026: time on its own, time driven by hand, time paused, and the two falls" width="1400" height="480" loading="lazy" decoding="async">
+          <figcaption>All runs of 5 December 2026: 6.2 min on its own, 4.2 min driven by hand, 6.2 min paused. The two falls are marked.</figcaption>
+        </figure>
+        <p>The camera link failed four times on USB 3 that evening. Two of these were stalls of about 8 s while the robot drove (run 7 and the run at 22:08). Run 8 used USB 2 and had no drop in 175 s.</p>
+
+        <h2 id="limits">What it is not</h2>
+        <ul class="ab-list">
+          <li><b>It does no task.</b> It has no arm. It only drives and avoids obstacles.</li>
+          <li><b>It fell over twice.</b> We have not found the cause yet.</li>
+          <li><b>xclean did not run live on it.</b> xclean tracked the recordings afterwards.</li>
+          <li><b>A person drove it by hand for part of the evening:</b> 4.2 min of 10.3 min of driving. The captions say which parts.</li>
+          <li><b>One evening, two places, no pass mark written before the test.</b> These are first tests, not a measured result.</li>
+          <li><b>Its camera is low,</b> about 25 cm above the floor. Its 3-D places show the floor and the lower part of each room.</li>
+        </ul>
+
+        <h2 id="next">Next</h2>
+        <p>LOW 0 is a step to our first robot: four wheels and an arm, for one paid task. In milestone 1 of our first round, xclean and nrs-edge run live on that robot&rsquo;s own computer, with pass marks that we publish before the test.</p>
+        <p class="ab-mail"><a class="btn btn--ion" href="investors.html#round">What the round builds</a> <a class="btn" href="nrs-edge.html">nrs-edge</a> <a class="btn" href="xclean.html">xclean</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- gen:footer -->
+<footer class="foot v4-foot">
+  <div class="wrap">
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p class="fd-legal">Private limited company, registered in India.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+<script type="module" src="js/low0.js"></script>
+</body>
+</html>

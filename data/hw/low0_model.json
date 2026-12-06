@@ -1,0 +1,22 @@
+{
+ "name": "LOW 0 (Laptop On Wheels v0)",
+ "units": "mm",
+ "size": [
+  360.0,
+  391.4,
+  326.5
+ ],
+ "segments": {
+  "made": 3557,
+  "bought": 652
+ },
+ "chassis_mm": [
+  125.0,
+  194.5,
+  65.0
+ ],
+ "wheel_d": 85.0,
+ "wheel_w": 30.0,
+ "camera_height_mm": 205,
+ "note": "Chassis from the owner's design file; all other parts are measured sizes from photos."
+}

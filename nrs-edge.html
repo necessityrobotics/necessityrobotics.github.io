@@ -51,6 +51,7 @@
         </div>
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
+      <a class="nr-a" href="robot.html">Test robot</a>
       <div class="nr-dd" data-dd="research">
         <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-research">
@@ -99,7 +100,7 @@
       <ul class="dm-specs" aria-label="The model in numbers">
         <li><b>6 million</b><span><dfn class="ml" tabindex="0" data-def="The numbers inside the network that training adjusts, one small step at a time.">parameters</dfn>. nrs-large has 57 million.</span></li>
         <li><b>1 of 3</b><span>pass marks passed. We set the three pass marks before the test.</span></li>
-        <li><b>3.18 ms</b><span>for one 640&times;400 pair on a desktop RTX 5090. Not measured on a robot's computer yet.</span></li>
+        <li><b>3.18 ms</b><span>for one 640&times;400 pair on a desktop RTX 5090 (TensorRT FP16). On the laptop of our test robot: 48 ms (PyTorch). Not measured on a small embedded board yet.</span></li>
         <li><b>One command</b><span><code style="white-space: nowrap">pip install nrs-edge</code></span></li>
       </ul>
     </div>
@@ -115,7 +116,7 @@
       <div class="dm-next-card dm-next-card--out">
         <p class="dm-next-l">Released 25 November 2026</p>
         <p><b>nrs-edge 0.1.0</b>: a small network, designed for the small computer inside a robot. It has 6 million parameters; nrs-large has 57 million. nrs-large was its teacher: it made the labels of the real training photos (<dfn class="ml" tabindex="0" data-def="A big model labels data; a small model learns to copy its answers.">knowledge distillation</dfn>). Free to download under Apache-2.0, also for commercial use.</p>
-        <p>It is less exact than nrs-large. We set three pass marks before the test: it passed one and failed two. Its speed on a robot's computer is not measured yet.</p>
+        <p>It is less exact than nrs-large. We set three pass marks before the test: it passed one and failed two. On the laptop of our test robot, <a href="robot.html">LOW 0</a> (NVIDIA GeForce RTX 3050 Laptop GPU, 640 &times; 400 images), it took 48 ms for one stereo pair, in PyTorch: the median of 12,000 pairs in ten runs. On a small embedded board (Jetson Orin Nano class) its speed is not measured yet.</p>
         <p>Install it with one command:<br><code style="white-space: nowrap">pip install nrs-edge</code></p>
       </div>
     </div>
@@ -136,7 +137,7 @@
           <div><dt>Size</dt><dd>6.04 M parameters. Files: safetensors (PyTorch) and ONNX (FP32 and FP16, 640&times;480 and 640&times;400).</dd></div>
           <div><dt>Training</dt><dd>No weights of another group and no ImageNet weights. 256,471 computer-made pairs with true labels, and 95,316 real pairs with labels from nrs-large (the teacher). 13 data sources; each one is listed with its licence in the <a href="https://github.com/necessityrobotics/nrs-edge/blob/main/ATTRIBUTION.md" rel="noopener">attribution file</a>. Four training stages, after a short pre-stage for the feature network.</dd></div>
           <div><dt>Evaluation</dt><dd>Our harness; the same test sets as nrs-large. Three pass marks fixed before the test (pre-registered): &ldquo;Near&rdquo; passed; &ldquo;Floor&rdquo; failed (2 of 4 sets, 3 are needed); &ldquo;Stretch&rdquo; not reached (ETH3D 5.09 against 4.11, KITTI 2015 5.57 against 4.01). Each candidate was scored one time. The model card lists every scoring, also the 3 failed attempts.</dd></div>
-          <div><dt>Speed</dt><dd>Not measured on a robot's computer. Our aim is a Jetson Orin Nano class board; this is an aim, not a result. On a desktop RTX 5090: 3.18 ms for one 640&times;400 pair (median, TensorRT FP16). A desktop number is not a number for a robot's computer.</dd></div>
+          <div><dt>Speed</dt><dd>On the laptop of our test robot, <a href="robot.html">LOW 0</a> (RTX 3050 Laptop GPU, PyTorch): 48 ms for one 640&times;400 pair (median). Not measured on a small embedded board. Our aim is a Jetson Orin Nano class board; this is an aim, not a result. On a desktop RTX 5090: 3.18 ms for one 640&times;400 pair (median, TensorRT FP16). A desktop number is not a number for a robot's computer.</dd></div>
           <div><dt>Install</dt><dd><code>pip install nrs-edge</code>, then <code>nrs-edge check</code>. The check downloads the weights (about 24 MB, no login), runs three example pairs and must print PASS. This path uses ONNX Runtime and needs no PyTorch. The package is on <a href="https://pypi.org/project/nrs-edge/" rel="noopener">PyPI</a>; in Python: <code>import nrs_edge</code>.</dd></div>
           <div><dt>Platforms</dt><dd>Windows (x86-64) and Linux (x86-64 and ARM64). The Linux install and both run paths are tested automatically on the CPU, on every change. For NVIDIA Jetson there is a <a href="https://github.com/necessityrobotics/nrs-edge/blob/main/docs/LINUX_JETSON.md" rel="noopener">guide</a> and a script that builds the TensorRT engine on the board; they have not run on a Jetson yet. Linux with a GPU is not tested.</dd></div>
           <div><dt>Limits</dt><dd>Weak on glass, mirrors and screens, and on near objects with a large disparity. A disparity above 192 px is always wrong. It answers every pixel and gives no confidence value. It needs a rectified pair. The full list is in the model card.</dd></div>
@@ -165,7 +166,7 @@
 <!-- gen:footer -->
 <footer class="foot v4-foot">
   <div class="wrap">
-    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
     <p class="fd-legal">Private limited company, registered in India.</p>
   </div>
 </footer>
