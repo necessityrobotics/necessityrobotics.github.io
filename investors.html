@@ -86,7 +86,7 @@
     <div class="wrap">
       <p class="eyebrow">For investors</p>
       <h1>An early startup, open to its first funders.</h1>
-      <p class="lead">We released our software as a proof of concept: it shows what our team can build, and that we can build more. Our first round would pay for the first robot that runs it, and for one paid task that the robot does from start to end.</p>
+      <p class="lead">We released our software as a proof of concept: it shows what our team can build, and that we can build more. It is behind the state of the art in accuracy, and not yet tested for reliability or repeatability on a robot. Our first round would pay for the first robot that runs it, and for one paid task that the robot does from start to end.</p>
       <p class="phead-cap"><b>Behind this text</b> A park path in India, recorded with our own OAK-D-Lite camera. It is a 3-D place that we built, not a photo.</p>
     </div>
   </header>
@@ -117,6 +117,9 @@
         <p>The company number (CIN), and the email and phone number of each founder, are on our <a href="about.html#who">About</a> page.</p>
 
         <h2 id="built">What we have built</h2>
+        <div class="fd-ask">
+          <p><b>All our work so far is a proof of concept.</b> It shows that our team can build these parts. Our software is behind the best published systems in accuracy. Our robot has not been tested for reliability or repeatability. To reach the state of the art, we need funding for both hardware and software.</p>
+        </div>
         <p>A live SLAM system, two depth models and a map builder, in four open-source packages: xclean, nrs-large, nrs-edge and xclean-maps. All four were released in November 2026. All are free under Apache-2.0, also for commercial use. We developed and trained them on one desktop PC with one graphics card.</p>
         <ul class="ab-list">
           <li><b>xclean: live SLAM.</b> It is built to tell a robot where it is, from a stereo camera. It uses no satellite signal (GPS). <!-- gen:val:board.speed_ms -->20.4<!-- /gen:val:board.speed_ms --> ms from the arrival of an image to its position (median, on one desktop PC with an NVIDIA RTX 5090). Tested on <!-- gen:val:board.runs -->216<!-- /gen:val:board.runs --> real-time replays of <!-- gen:val:board.routes -->72<!-- /gen:val:board.routes --> recorded routes: an indoor drone, cars, a rover, a farm robot and our own camera. Live on a moving camera: once, carried by hand (<a href="#live">below</a>).

@@ -153,7 +153,7 @@ function onEvent(type, d) {
     sizes();
     return;
   }
-  if (type === 'offpath') { $('xp-backpath').hidden = !d.show; return; }
+  if (type === 'offpath') { $('xp-backpath').hidden = !d.show; return; }   // kept for safety: the path view no longer leaves the path (12-07)
   if (type === 'end') { said(`This is the end of the camera’s path. Turn around, or ${TAP} the map to jump.`, 6000); return; }
   if (type === 'tier' || type === 'progress') engRefresh();
 }

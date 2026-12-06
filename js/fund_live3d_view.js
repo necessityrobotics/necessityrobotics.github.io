@@ -102,7 +102,7 @@ export async function mount(frame, first, { say, slider }) {
   slider.addEventListener('input', () => goTo(+slider.value));
   goTo(start);
   await show(first);
-  // touch screens: buttons (OrbitControls r186: rotateLeft(+) turns right, rotateUp(+) looks down, dollyOut(>1) goes closer)
+  // touch screens: buttons (OrbitControls r186: rotateLeft(+) turns right, rotateUp(+) looks down); no zoom
   frame.querySelector(':scope > .tpad')?.remove();
   touchPad(frame, [
     ['l', 'Turn left', (n) => controls.rotateLeft(-0.03 * n)],

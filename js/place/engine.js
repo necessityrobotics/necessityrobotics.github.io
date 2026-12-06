@@ -5,7 +5,8 @@
 // playback. The visitor's position is "at" = metres along the camera's path. The stage draws a frame only when something
 // asks for one (viewer/scene.js Stage: on demand), so a place that nobody touches draws nothing at all.
 //
-//   position   C(at) + off * left(at)        the camera's own position on its path, plus metres sideways (soft leash)
+//   position   C(at) + off * left(at)        the camera's own position on its path (off: only a glide back to 0 now;
+//                                            owner 12-07: the path view never leaves the path)
 //   view       heading = camera heading(at) + look.yaw ; pitch = rest + look.pitch ; roll = 0 (always level)
 //   walk       stepBy(metres): an eased 300 ms move along the path          ride(on): a glide at the recorded speed
 //   above      a view of the whole path from above; a tap on the path glides down to that point

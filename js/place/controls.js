@@ -1,6 +1,7 @@
 // Necessity Robotics v4, lane ENGINE: the visitor's input. Two sets:
-//   attachFull(E)   the 3-D view (explore.html): drag / swipe = look (full circle), arrow keys, W / S, A / D, wheel and
-//                   pinch (move freely on a soft leash), a tap on the camera's path = go there; touch-action: none on the
+//   attachFull(E)   the 3-D view (explore.html): drag / swipe = look (full circle), arrow keys, W / S, a tap on the
+//                   camera's path = go there. No wheel, no pinch, no sideways step: the view stays ON the camera's path
+//                   (owner 12-07; leaving it is the free view, free.js); touch-action: none on the
 //                   canvas only (css), so the page chrome keeps its own gestures.
 //   attachFrame(E)  the home frame: look only. Sideways swipe = look, vertical swipe = the page scrolls
 //                   (touch-action: pan-y; the arc rule of js/world/input.js: a swipe that starts sideways and then turns
@@ -102,7 +103,7 @@ export function attachFull(E) {
   L.on(c, 'dblclick', recentre);
   // the mouse wheel does nothing here (owner 12-07: "remove any function of scroll button"); the page keeps it
 
-  // ---- keyboard: Left / Right turn; Up / W and Down / S walk along the path; A / D step sideways; hold Up / W to ride
+  // ---- keyboard: Left / Right turn; Up / W and Down / S walk along the path; hold Up / W to ride
   const stopHold = () => { clearTimeout(hold); hold = 0; holdKey = ''; if (holdRide) { holdRide = false; E.ride(false); } };
   L.on(window, 'keydown', e => {
     if (!E.live || E.keysOff || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
@@ -125,8 +126,7 @@ export function attachFull(E) {
       e.preventDefault();
       if (S.riding) { E.ride(false); return; }
       if (!e.repeat || !S.tw) E.walk(-1);
-    } else if (k === 'a' || k === 'd') { e.preventDefault(); E.moveBy(0, k === 'd' ? 0.6 : -0.6); }
-    else if (k === 'PageUp' || k === 'PageDown') { e.preventDefault(); E.lookBy(0, (k === 'PageUp' ? 8 : -8) * DEG); }
+    } else if (k === 'PageUp' || k === 'PageDown') { e.preventDefault(); E.lookBy(0, (k === 'PageUp' ? 8 : -8) * DEG); }
   });
   L.on(window, 'keyup', e => {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
