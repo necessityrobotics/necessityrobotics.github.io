@@ -387,6 +387,43 @@ for (const b of document.querySelectorAll('#xp-freeui [data-fl]')) b.addEventLis
   document.querySelectorAll('#xp-freeui [data-fl], #xp-layer button').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.fl || x.dataset.v) === b.dataset.fl)));
 });
 for (const b of document.querySelectorAll('#xp-freeui [data-fv]')) b.addEventListener('click', () => view.freeFit(b.dataset.fv === 'fit' ? null : b.dataset.fv));
+
+// ------------------------------------------------------------------ touch buttons for the gestures (phones and tablets)
+// A tap does one step; holding the button repeats it. Look left / right does not stop the ride.
+function holdButton(b, once, tick) {
+  let t = null, t0 = null, held = false;
+  const stopIt = () => { clearTimeout(t0); clearInterval(t); t = t0 = null; };
+  // a tap is one big step; only a press longer than 280 ms repeats (every 45 ms)
+  b.addEventListener('pointerdown', e => { if (e.button) return; held = false; stopIt(); t0 = setTimeout(() => { held = true; tick(); t = setInterval(tick, 45); }, 280); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) b.addEventListener(ev, stopIt);
+  b.addEventListener('click', () => { if (!held) once(); held = false; });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
+for (const b of document.querySelectorAll('#xp-lookpad [data-lk]')) {
+  const s = +b.dataset.lk;
+  holdButton(b, () => view?.lookBy(s * 15 * DEG, 0), () => view?.lookBy(s * 3 * DEG, 0));
+}
+{
+  const ORB = 0.0055, modeB = $('xp-fp-mode');            // ORB: the free view's radians per pixel (free.js ORBIT)
+  modeB.addEventListener('click', () => {
+    const move = modeB.getAttribute('aria-pressed') !== 'true';
+    modeB.setAttribute('aria-pressed', String(move));
+    for (const b of document.querySelectorAll('#xp-fpad [data-fp]')) {
+      const k = b.dataset.fp; if (k === 'in' || k === 'out') continue;
+      const w = { l: 'left', r: 'right', u: 'up', d: 'down' }[k];
+      b.setAttribute('aria-label', (move ? 'Move ' : 'Turn ') + w);
+    }
+  });
+  const act = (k, big) => {
+    const E = view?.engine; if (!E) return;
+    const move = modeB.getAttribute('aria-pressed') === 'true', n = big ? 4 : 1;
+    if (k === 'in' || k === 'out') { E.freeZoom(Math.pow(k === 'in' ? 0.95 : 1.053, n), E.W / 2, E.H / 2); return; }
+    const dx = k === 'l' ? -1 : k === 'r' ? 1 : 0, dy = k === 'u' ? 1 : k === 'd' ? -1 : 0;
+    if (move) E.freePan(-dx * 14 * n, dy * 14 * n);
+    else E.freeOrbit(dx * 2.5 * DEG / ORB * n, dy * 1.5 * DEG / ORB * n);
+  };
+  for (const b of document.querySelectorAll('#xp-fpad [data-fp]')) holdButton(b, () => act(b.dataset.fp, true), () => act(b.dataset.fp, false));
+}
 $('xp-again').addEventListener('click', () => view.again());
 
 // ------------------------------------------------------------------ For engineers (closed by default; nothing of the old viewer panel is lost)

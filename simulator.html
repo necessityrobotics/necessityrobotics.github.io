@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <title>LOW 0 simulator: drive our test robot in our 3-D places · Necessity Robotics</title>
+  <meta name="description" content="Drive LOW 0, our test robot, in nine real 3-D places in your browser: our office, a street, a lane, a long road, a park and a building site. A physics engine moves its wheels, motors and parts. Some values are our estimates; the page says which.">
+  <link rel="canonical" href="https://necessityrobotics.github.io/simulator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Necessity Robotics">
+  <meta property="og:title" content="LOW 0 simulator: drive our test robot in our 3-D places · Necessity Robotics">
+  <meta property="og:description" content="Drive LOW 0, our test robot, in nine real 3-D places in your browser: our office, a street, a lane, a long road, a park and a building site. A physics engine moves its wheels, motors and parts. Some values are our estimates; the page says which.">
+  <meta property="og:url" content="https://necessityrobotics.github.io/simulator.html">
+  <meta property="og:image" content="https://necessityrobotics.github.io/img/sim/share_sim.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The LOW 0 simulator: the test robot on a street, in a 3-D place built from a camera recording.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e0cf' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f2f5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/v4.css">
+  <link rel="stylesheet" href="css/pages4.css">
+  <link rel="stylesheet" href="css/x.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","@sparkjsdev/spark":"./vendor/spark/spark.module.js"}}</script>
+  <script type="module" src="js/v4/common.js"></script>
+  <script type="module" src="js/x.js"></script>
+  <script type="module" src="js/site.js"></script>
+<script>document.documentElement.dataset.acc = 'trio';(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},s=q.get('still'),k=null;try{k=sessionStorage.getItem('nr-still');}catch(e){}var t=matchMedia('(hover: none), (pointer: coarse)').matches,ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);var et=c.effectiveType||'',slow=c.saveData===true||/(^|-)2g$/.test(et)||(t&&(et==='3g'||(c.downlink>0&&c.downlink<1)));var weak=t&&((n.deviceMemory>0&&n.deviceMemory<=3)||(!ios&&n.hardwareConcurrency>0&&n.hardwareConcurrency<=4));if(s==='1'){d.classList.add('nr-still');d.classList.remove('f-drift');}}catch(e){}})();</script>
+<link rel="stylesheet" href="css/recolour.css">
+<link rel="stylesheet" href="css/v12.css">
+<link rel="stylesheet" href="css/accent.css">
+<link rel="stylesheet" href="css/fund.css">
+<link rel="stylesheet" href="css/robot.css">
+<link rel="stylesheet" href="css/simpage.css">
+</head>
+<body class="ab v12">
+<a class="skip" href="#main">Skip to content</a>
+<!-- gen:header -->
+<header class="v4-head nr-head">
+  <div class="wrap v4-head-in">
+    <a class="wordmark v4-wordmark" href="./" aria-label="Necessity Robotics, home">Necessity <i>Robotics</i></a>
+    <nav class="v4-nav nr-nav" id="v4-nav" aria-label="Main">
+      <div class="nr-dd" data-dd="products">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-products">Open source<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel nr-dd-panel--2 fd-dd3" id="nr-dd-products">
+          <p class="nr-dd-h">Open source</p>
+          <a class="nr-dd-item nr-dd-item--path" href="xclean.html"><span class="nr-dd-k">Live SLAM</span><span class="nr-dd-n">xclean</span><span class="nr-dd-t">Tells a robot where it is, from a stereo camera.</span><span class="nr-dd-s">Open source &middot; Apache-2.0</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="depth.html"><span class="nr-dd-k">Depth model &middot; large</span><span class="nr-dd-n">nrs-large</span><span class="nr-dd-t">How far away each point is, from two camera photos. Our larger, more exact model.</span><span class="nr-dd-s">57 million parameters &middot; Free download</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="nrs-edge.html"><span class="nr-dd-k">Depth model &middot; small</span><span class="nr-dd-n">nrs-edge</span><span class="nr-dd-t">How far away each point is, in a small model for the computer inside a robot.</span><span class="nr-dd-s">6 million parameters &middot; Free download</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="maps.html">3-D places</a>
+      <div class="nr-dd" data-dd="robot">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-robot">
+          <p class="nr-dd-h">Test robot</p>
+          <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
+          <a class="nr-dd-item" href="simulator.html" aria-current="page"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
+        </div>
+      </div>
+      <div class="nr-dd" data-dd="research">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-research">
+          <p class="nr-dd-h">Research</p>
+          <a class="nr-dd-item" href="results.html"><span class="nr-dd-n">Results</span><span class="nr-dd-t">Every route and every loss, in one table.</span></a>
+          <a class="nr-dd-item" href="paper.html"><span class="nr-dd-n">Paper</span><span class="nr-dd-t">The method and the test protocol.</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="about.html">About</a>
+      <a class="nr-a" href="investors.html">Investors</a>
+      <a class="nr-a" href="about.html#join">Join us</a>
+      <a class="nr-a nr-a--contact" href="about.html#contact">Contact</a>
+    </nav>
+    <a class="nr-cta" href="about.html#contact">Contact</a>
+    <button class="v4-menu-btn" type="button" aria-expanded="false" aria-controls="v4-nav"><span class="v4-menu-ico" aria-hidden="true"></span><span class="v4-menu-txt">Menu</span></button>
+  </div>
+</header>
+<!-- /gen:header -->
+
+<main id="main" tabindex="-1">
+  <header class="phead phead--poster ab-head" data-head-over>
+    <div class="phead-bg" aria-hidden="true"><img src="img/sim/sim_street.jpg" alt="" width="1600" height="900" decoding="async" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="eyebrow">Test robot &middot; Simulator</p>
+      <h1 aria-label="Drive LOW zero in our 3-D places.">Drive LOW 0 in our 3-D places.</h1>
+      <p class="lead">This simulator puts LOW 0 (&ldquo;Laptop On Wheels, version 0&rdquo;), our test robot, into nine real places that we recorded with our camera. It runs in your browser. A physics engine moves the wheels, the motors and every part of the robot. Drive it yourself, or let it drive on its own.</p>
+      <p class="sim-go"><a class="btn btn--acc" href="sim.html?map=robot_run2">Open the simulator <span aria-hidden="true">&rarr;</span></a> <a class="btn" href="#places">Pick a place</a></p>
+      <p class="phead-cap"><b>Behind this text</b> The simulated LOW 0 on a street, in the 3-D place of one of our rides.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap doc ab-doc">
+      <aside class="toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        <a href="#places">Pick a place</a><a href="#do">What you can do</a><a href="#real">What is real</a><a href="#tests">How we tested it</a><a href="#limits">What it is not</a><a href="#phone">On a phone</a>
+      </aside>
+      <div class="prose">
+        <h2 id="places">Pick a place</h2>
+        <p>Every place is a real 3-D recording. Four are from our office; three of these LOW 0 recorded itself. On the three roads, the robot can drive the whole route.</p>
+        <div class="sim-grid">
+          <a class="rb-place sim-card" href="sim.html?map=robot_run2">
+            <div class="rb-place-pic"><img src="img/places/robot_run2.jpg" alt="Picture of the 3-D place: Robot run 2" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Office</span> Robot run 2</b>Recorded by LOW 0 itself.</div>
+          </a>
+          <a class="rb-place sim-card" href="sim.html?map=robot_run5">
+            <div class="rb-place-pic"><img src="img/places/robot_run5.jpg" alt="Picture of the 3-D place: Robot run 5" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Office</span> Robot run 5</b>Recorded by LOW 0 itself.</div>
+          </a>
+          <a class="rb-place sim-card" href="sim.html?map=robot_run4">
+            <div class="rb-place-pic"><img src="img/places/robot_run4.jpg" alt="Picture of the 3-D place: Robot run 4, a second room" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Office</span> Robot run 4, a second room</b>Recorded by LOW 0 itself.</div>
+          </a>
+          <a class="rb-place sim-card" href="sim.html?map=oak_164105">
+            <div class="rb-place-pic"><img src="img/places/oak_164105.jpg" alt="Picture of the 3-D place: A walk through the office" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Office</span> A walk through the office</b>Recorded on a walk with the camera.</div>
+          </a>
+          <a class="rb-place sim-card" href="sim.html?map=oak_161834">
+            <div class="rb-place-pic"><img src="img/places/oak_161834.jpg" alt="Picture of the 3-D place: A ride down a street" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Street</span> A ride down a street</b>The whole route. The 3-D place loads ahead of the robot as it drives.</div>
+          </a>
+          <a class="rb-place sim-card" href="sim.html?map=oak_164424">
+            <div class="rb-place-pic"><img src="img/places/oak_164424.jpg" alt="Picture of the 3-D place: A lane under trees" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Lane</span> A lane under trees</b>The whole route, 472 m.</div>
+          </a>
+          <a class="rb-place sim-card" href="sim.html?map=oak_164002">
+            <div class="rb-place-pic"><img src="img/places/oak_164002.jpg" alt="Picture of the 3-D place: A long straight road" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Road</span> A long straight road</b>The whole route, 654 m.</div>
+          </a>
+          <a class="rb-place sim-card" href="sim.html?map=oak_161206">
+            <div class="rb-place-pic"><img src="img/places/oak_161206.jpg" alt="Picture of the 3-D place: A park path" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Park</span> A park path</b>Recorded on a walk with the camera.</div>
+          </a>
+          <a class="rb-place sim-card" href="sim.html?map=oak_143315">
+            <div class="rb-place-pic"><img src="img/places/oak_143315.jpg" alt="Picture of the 3-D place: A building site" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Drive here <span aria-hidden="true">&rarr;</span></span></div>
+            <div class="rb-place-t"><b><span class="sim-k">Building site</span> A building site</b>Rough ground and rubble. LOW 0 can tip over here.</div>
+          </a>
+        </div>
+
+        <h2 id="do">What you can do</h2>
+        <ul class="ab-list">
+          <li><b>Drive it.</b> <span class="when-fine">Use W A S D or the arrow keys.</span><span class="when-touch">Use the stick on the screen.</span> See it from behind, through its camera or from above.</li>
+          <li><b>Let it drive on its own.</b> It roams and keeps clear of what its camera sees. It also goes to a flag, or patrols several flags.</li>
+          <li><b>Play the mission.</b> Drive to five lights against the clock, or let LOW 0 drive them. The page keeps the best times.</li>
+          <li><b>Put things in its way.</b> A box, a crate, a ball, a cone, a cable, a ramp, a wall or a walking person. Grab, push or throw them.</li>
+          <li><b>Test it.</b> Pull its cable, cover its camera, change the floor grip, the gravity, the load or the motors, and watch what happens.</li>
+          <li><b>Tip it over.</b> If it falls, the simulator says so. Start again, or stand it up where it fell.</li>
+        </ul>
+
+        <h2 id="real">What is real and what is estimated</h2>
+        <div class="sim-two">
+          <div><h3>From the robot</h3>
+            <ul class="ab-list">
+              <li>Sizes and layout: the chassis from our CAD file, the other parts measured from photos.</li>
+              <li>Wheel size, camera height and field of view.</li>
+              <li>The 0.50 m stop distance and the 0.5 s motor watchdog of its program.</li>
+              <li>48 ms for each depth frame, as nrs-edge took on its laptop.</li>
+              <li>The places: real 3-D recordings from our camera.</li>
+            </ul></div>
+          <div><h3>Our estimates</h3>
+            <ul class="ab-list">
+              <li>The mass of each part.</li>
+              <li>The motors: we used the seller&rsquo;s sheet for a 100 rpm geared motor. We do not know the exact motor version.</li>
+              <li>The soft start and the grip of the plywood wheels.</li>
+              <li>The driving program. We wrote it for this page. It is not the robot&rsquo;s own software, and its camera view comes from the map, not from nrs-edge.</li>
+            </ul></div>
+        </div>
+        <p>Physics: Rapier, an open-source physics engine (Apache-2.0), at 240 steps a second. Each part of the robot has its own mass, so its balance comes from its real layout: the laptop sits far back over an 87 mm wheelbase.</p>
+
+        <h2 id="tests">How we tested it</h2>
+        <p>These are tests of the simulator, not of the real robot.</p>
+        <ul class="rb-nums">
+          <li><b>9 places</b><span>each driven on its own and in missions</span></li>
+          <li><b>654 m</b><span>the whole long road, driven on its own: no fall</span></li>
+          <li><b>472 m</b><span>the whole lane, driven on its own: no fall</span></li>
+        </ul>
+        <p>On rough ground the simulated robot can still tip over: on the building site, some missions ended in a fall at one pile of rubble. We kept this. The real LOW 0 also fell over twice.</p>
+
+        <h2 id="limits">What it is not</h2>
+        <ul class="ab-list">
+          <li><b>It is not a measurement of the real robot.</b> In the simulator, LOW 0 can drive at up to 0.45 m/s. On 5 December the real robot drove at about 0.15 m/s.</li>
+          <li><b>The floor is smoothed.</b> The maps are noisy, so things lower than 3.5 cm count as floor, and taller things become simple blocks. A step or slope that the map does not show can tip the robot.</li>
+          <li><b>It has no arm and does no task,</b> like the real LOW 0.</li>
+        </ul>
+
+        <h2 id="phone">On a phone</h2>
+        <p>The simulator works on phones and tablets. The 3-D view fills the screen. The tools and the robot&rsquo;s view open from two buttons at the foot. A phone loads a lighter version of each place.</p>
+        <p class="ab-mail"><a class="btn btn--acc" href="sim.html?map=robot_run2">Open the simulator <span aria-hidden="true">&rarr;</span></a> <a class="btn" href="robot.html">The real LOW 0</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- gen:footer -->
+<footer class="foot v4-foot">
+  <div class="wrap">
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="simulator.html">Simulator</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p class="fd-legal">Private limited company, registered in India.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>

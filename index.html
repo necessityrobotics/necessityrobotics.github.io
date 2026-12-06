@@ -66,7 +66,14 @@
         </div>
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
-      <a class="nr-a" href="robot.html">Test robot</a>
+      <div class="nr-dd" data-dd="robot">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-robot">
+          <p class="nr-dd-h">Test robot</p>
+          <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
+          <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
+        </div>
+      </div>
       <div class="nr-dd" data-dd="research">
         <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-research">
@@ -198,7 +205,7 @@
   <section class="h4-sec rb-home" id="robot" aria-labelledby="rb-home-h">
     <div class="wrap">
       <p class="eyebrow">Test robot &middot; December 2026</p>
-      <h2 class="h4-h2" id="rb-home-h"><span>LOW 0 drives</span> <span>on its own.</span></h2>
+      <h2 class="h4-h2" id="rb-home-h" aria-label="LOW zero drives on its own."><span>LOW 0 drives</span> <span>on its own.</span></h2>
       <p class="h4-lead">LOW 0, &ldquo;Laptop On Wheels, version 0&rdquo;, is our first test robot. It carries a laptop and our stereo camera. Our depth model, nrs-edge, runs on the laptop and finds the free floor. The robot drives into it, stops before obstacles and turns. It does no task yet.</p>
       <div class="rb-home-g">
         <figure class="fd-hw-fig fd-hw-3d">
@@ -228,6 +235,7 @@
       <div class="rb-home-cta">
         <a class="btn btn--acc" href="robot.html">See the robot and its drives <span aria-hidden="true">&rarr;</span></a>
         <a class="btn" href="explore.html?map=robot_run5">Walk into the 3-D place of this drive <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="simulator.html">Drive it in the simulator <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -456,7 +464,7 @@
 <!-- gen:footer -->
 <footer class="foot v4-foot">
   <div class="wrap">
-    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="#places">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="#places">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="simulator.html">Simulator</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
     <p class="fd-legal">Private limited company, registered in India.</p>
   </div>
 </footer>

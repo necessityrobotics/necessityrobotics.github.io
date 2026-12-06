@@ -58,7 +58,14 @@
         </div>
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
-      <a class="nr-a" href="robot.html">Test robot</a>
+      <div class="nr-dd" data-dd="robot">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-robot">
+          <p class="nr-dd-h">Test robot</p>
+          <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
+          <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
+        </div>
+      </div>
       <div class="nr-dd" data-dd="research">
         <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-research">
@@ -209,7 +216,7 @@
           </tbody>
         </table></div>
         <p class="fd-note">On this walk, both ML depths make a closer map than 32-path SGM on both PSNR measures. nrs-large is the best on all three measures. nrs-edge is close to nrs-large on PSNR, but its SSIM is the lowest of the three. One walk, indoors: on the eight places of our <a href="depth.html#maps">depth page</a>, nrs-large made the better map on 3 of 8 for the map alone. Seed points: the points with depth that start each map.</p>
-        <p>What this test is not: a person carried the camera, indoors. No robot moved it, and we did not write a pass mark before the test. In December 2026, xclean also tracked the recordings of our test robot, <a href="robot.html">LOW 0</a>. It did this afterwards, not live. The first live run on a robot is still to come.</p>
+        <p>What this test is not: a person carried the camera, indoors. No robot moved it, and we did not write a pass mark before the test. In December 2026, xclean also tracked the recordings of our test robot, <a href="robot.html">LOW 0</a> (&ldquo;Laptop On Wheels, version 0&rdquo;). It did this afterwards, not live. The first live run on a robot is still to come.</p>
 
         <h2 id="install">Install and run</h2>
         <p><span data-code-when="pending" hidden>Install and run instructions will be published with the code.</span><span data-code-when="public">Install it with pip: <code>pip install "xstereo-slam[gpu]"</code>, then run <code>xclean doctor</code>. The package name on <a href="https://pypi.org/project/xstereo-slam/" rel="noopener">PyPI</a> is <code>xstereo-slam</code>; the command is <code>xclean</code>. This command takes the newest versions of NumPy, SciPy, Numba and OpenCV, so it does not repeat our published numbers digit for digit; the README gives the command for the exact tested versions. For the source: <a href="https://github.com/necessityrobotics/xclean/archive/refs/tags/v0.3.1.zip">download xclean 0.3.1</a> (zip, about 1.4 MB), or clone it: <code>git clone https://github.com/necessityrobotics/xclean</code>. Install and run instructions are in its README. Any stereo rig, live: <a href="https://github.com/necessityrobotics/xclean/blob/main/docs/ANY_STEREO_LIVE.md">the guide</a>.</span> What you will need: a calibrated stereo camera or a recorded sequence (for live mode: a calibrated stereo rig; the OAK-D-Lite is the only camera we tested live); Windows 11 (64-bit) or Linux (x86-64 or ARM64); an NVIDIA GPU of the Turing generation (RTX 20 series) or newer, with a driver that supports CUDA 13 (R580 or newer); and Python 3.10 to 3.13 with pip, or conda and git. No CUDA Toolkit is needed: the pip packages or the conda environment carry the CUDA kernel compiler. On an NVIDIA Jetson, use JetPack 7 (Jetson Thor, or Orin on JetPack 7.2) or JetPack 6 (Jetson Orin, CUDA 12.6) with a Python venv<span data-code-when="pending" hidden>.</span><span data-code-when="public">: see the <a href="https://github.com/necessityrobotics/xclean/blob/main/docs/LINUX_JETSON.md">Linux and Jetson guide</a>.</span></p>
@@ -252,7 +259,7 @@
 <!-- gen:footer -->
 <footer class="foot v4-foot">
   <div class="wrap">
-    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="simulator.html">Simulator</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
     <p class="fd-legal">Private limited company, registered in India.</p>
   </div>
 </footer>

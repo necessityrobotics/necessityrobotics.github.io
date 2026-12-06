@@ -1,0 +1,1 @@
+@dimforge/rapier3d-compat 0.21.0 (npm), sha512-tCl1HPGwOhn5aCQbgqWbOH+Nx/5fnr3IPAnzQuR7zIhC/raqi2yxC6LhvZqjdI2El5hQgY5RDAwDrAjAi2FdPA== , Apache-2.0, https://github.com/dimforge/rapier

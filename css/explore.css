@@ -646,3 +646,40 @@ html.xp-bare body.xp { grid-template-rows: minmax(0, 1fr); }
 .xp-free-l .btn:first-child { border-radius: 10px 0 0 10px; }
 .xp-free-l .btn:last-child { border-radius: 0 10px 10px 0; }
 .xp-free-l .btn[aria-pressed="true"] { border-color: var(--ion); color: var(--fg); }
+
+/* Prototype 12-07: touch buttons for every 3-D gesture (phones and tablets). Computers keep the mouse and keys. */
+.xp-lookpad, .xp-fpad { display: none; }
+html.is-touch body.xp[data-state="live"]:not([data-free]):not([data-above]) .xp-lookpad { display: block; }
+.xp-lk { position: absolute; top: 46%; z-index: 5; width: 44px; height: 64px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-3); border-radius: 12px;
+  background: rgba(0, 0, 0, .55); color: var(--fg); backdrop-filter: blur(4px); touch-action: none; -webkit-user-select: none; user-select: none; }
+.xp-lk[data-lk="1"] { left: 8px; } .xp-lk[data-lk="-1"] { right: 8px; }
+.xp-lk svg, .xp-fp svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.xp-lk:active, .xp-fp:active { background: rgba(232, 224, 207, .25); }
+html.is-touch .xp-fpad { display: grid; grid-template-columns: repeat(3, 48px) 12px repeat(1, 48px); grid-template-rows: 48px 48px; gap: 6px;
+  position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom)); transform: translateX(-50%); pointer-events: auto; }
+/* short screens (a phone held sideways): a smaller pad in the lower right corner */
+@media (max-height: 540px) {
+  html.is-touch .xp-fpad { grid-template-columns: repeat(3, 36px) 6px 36px; grid-template-rows: 36px 36px; gap: 4px; left: auto; right: 10px; transform: none; bottom: calc(44px + env(safe-area-inset-bottom)); }
+  .xp-fp svg { width: 18px; height: 18px; }
+  .xp-fp-mode { font-size: 10px; }
+}
+.xp-fp, .xp-fp-mode { display: grid; place-items: center; padding: 0; border: 1px solid var(--line-3); border-radius: 12px; background: rgba(0, 0, 0, .72); color: var(--fg);
+  backdrop-filter: blur(4px); touch-action: none; -webkit-user-select: none; user-select: none; }
+.xp-fp[data-fp="l"] { grid-column: 1; grid-row: 2; } .xp-fp[data-fp="u"] { grid-column: 2; grid-row: 1; } .xp-fp[data-fp="d"] { grid-column: 2; grid-row: 2; }
+.xp-fp[data-fp="r"] { grid-column: 3; grid-row: 2; } .xp-fp[data-fp="in"] { grid-column: 5; grid-row: 1; } .xp-fp[data-fp="out"] { grid-column: 5; grid-row: 2; }
+.xp-fp-mode { grid-column: 1; grid-row: 1; font: 600 11px/1.1 var(--sans); }
+.xp-fp-mode .xp-fp-m, .xp-fp-mode[aria-pressed="true"] .xp-fp-t { display: none; }
+.xp-fp-mode[aria-pressed="true"] .xp-fp-m { display: inline; }
+.xp-fp-mode[aria-pressed="true"] { background: var(--ion); color: var(--ink); border-color: var(--ion); }
+/* the phone bar: the second button of "You are here" says what it does (a phone shortens both labels) */
+@media (hover: none) and (max-width: 759px), (pointer: coarse) and (max-width: 759px) { html body.v12 .xp-above.xp-free::after { content: "Explore"; content: "Explore" / ""; } }
+.xp[data-free] .xp-lookpad, .xp[data-above] .xp-lookpad { display: none !important; }
+/* phones: the free view's top bar gets small; the button pad below replaces the list of gestures */
+@media (max-width: 759px) {
+  html.is-touch .xp-free-t .when-touch { display: none; }
+  html.is-touch .xp-free-t { padding: 6px 10px; font-size: 12px; }
+  html.is-touch .xp-free-t i { font-size: 11.5px; }
+  html.is-touch .xp-freeui { gap: 6px; }
+  html.is-touch .xp-free-b { gap: 5px; }
+  html.is-touch .xp-free-b .btn { min-height: 34px; padding: 0 10px; font-size: 12.5px; }
+}

@@ -503,7 +503,8 @@ export class PlaceEngine {
   }
   /** Step in the direction the view faces (the arrow keys, the pad): n steps forward (+) or back (-). */
   walk(n) { this.stepBy(n * this.step * this.S.facing); }
-  /** Move freely by `fwd` metres along the view and `right` metres sideways; the path holds the visitor on a soft leash. */
+  /** Move by `fwd` metres along the view and `right` metres sideways, but only ALONG the camera's path: the visitor stays
+   *  on the path (owner 12-07: "should stay in camera path"; leaving it is what "Explore manually" is for). */
   moveBy(fwd, right = 0) {
     const S = this.S;
     if (S.above.on) { S.above.zoom = clamp(S.above.zoom * Math.exp(-fwd * 0.08), 0.35, 2.2); this.stage.invalidate(); return; }
@@ -511,7 +512,7 @@ export class PlaceEngine {
     const ds = fwd * Math.cos(phi) + right * Math.sin(phi), dl = fwd * Math.sin(phi) - right * Math.cos(phi);
     S.tw = null;
     S.at = clamp(S.at + ds, 0, this.total);
-    S.offRaw = clamp(S.offRaw + dl, -this.leash * 2.2, this.leash * 2.2);
+    void dl;                                             // no sideways move off the path
     S.walked += Math.abs(ds);
     this._firstStep(ds);
     this.stage.invalidate();

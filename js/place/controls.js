@@ -58,7 +58,7 @@ export function attachFull(E) {
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pinch && ptrs.size === 2) {
       const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
-      E.moveBy((d - pinch.last) * 0.012 * E.step);
+      // a pinch does nothing (owner 12-07: no wheel on a computer, "similar for phone"); two fingers only stop the look
       pinch.last = d;
       return;
     }
@@ -100,11 +100,7 @@ export function attachFull(E) {
   L.on(c, 'pointerleave', () => leavePath(E));
   const recentre = () => { if (S.above.on) return; S.tyaw = Math.round(S.tyaw / (2 * Math.PI)) * 2 * Math.PI; S.tpitch = 0; E.onRecentre?.(); E.stage.invalidate(); };
   L.on(c, 'dblclick', recentre);
-  L.on(c, 'wheel', e => {
-    if (!E.live) return;
-    e.preventDefault();
-    E.moveBy(clamp(-e.deltaY, -240, 240) * 0.0035 * E.step);
-  }, { passive: false });
+  // the mouse wheel does nothing here (owner 12-07: "remove any function of scroll button"); the page keeps it
 
   // ---- keyboard: Left / Right turn; Up / W and Down / S walk along the path; A / D step sideways; hold Up / W to ride
   const stopHold = () => { clearTimeout(hold); hold = 0; holdKey = ''; if (holdRide) { holdRide = false; E.ride(false); } };

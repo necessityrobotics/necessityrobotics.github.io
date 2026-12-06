@@ -37,3 +37,7 @@
 .acc-sw:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .acc-bar .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) { .acc-bar { right: 8px; bottom: 8px; padding: 6px 8px; } .acc-bar-n { display: none; } }
+
+/* "LOW 0": full-height (lining) figures, so the zero never reads as the letter O in the serif headings (owner 12-07) */
+html { font-variant-numeric: lining-nums; }
+h1, h2, h3, h4, .wordmark, .eyebrow, .nr-dd-n, .sm-title h1, .sm-tipped h2 { font-variant-numeric: lining-nums slashed-zero; }

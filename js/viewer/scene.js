@@ -29,12 +29,12 @@ function vsyncOf(frames) {
 }
 
 export class Stage {
-  constructor(canvas, { clear = 0x04060a, context = null, maxDpr = 2, maxPixels = 4.2e6, onContext = null } = {}) {
+  constructor(canvas, { clear = 0x04060a, context = null, maxDpr = 2, maxPixels = 4.2e6, onContext = null, antialias = false } = {}) {
     this.canvas = canvas;
     this.maxDpr = maxDpr;
     this.maxPixels = maxPixels;
     // throws when WebGL2 is unavailable (three r186 is WebGL2-only); main.js catches it and shows the fallback
-    this.renderer = new THREE.WebGLRenderer({ canvas, context: context || undefined, antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, context: context || undefined, antialias, alpha: false, stencil: false, powerPreference: 'high-performance' });
     this.renderer.setClearColor(clear, 1);
     this.gl = this.renderer.getContext();
     this.maxScale = Math.min(window.devicePixelRatio || 1, maxDpr);

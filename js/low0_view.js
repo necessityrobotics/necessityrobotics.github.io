@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { touchPad } from './touchpad.js';
 
 const VIEWS = { angle: [Math.PI - 0.62, 0.36], side: [Math.PI / 2, 0], top: [Math.PI, Math.PI / 2] };       // [turn, tilt] in radians
 
@@ -140,6 +141,13 @@ async function start(el) {
     press(null);
     ask();
   });
+  touchPad(el, [
+    ['l', 'Turn left', (n) => { turn -= 0.035 * n; press(null); ask(); }],
+    ['r', 'Turn right', (n) => { turn += 0.035 * n; press(null); ask(); }],
+    null,
+    ['u', 'Tilt up', (n) => { tilt = Math.max(-1.5, tilt - 0.03 * n); press(null); ask(); }],
+    ['d', 'Tilt down', (n) => { tilt = Math.min(1.5, tilt + 0.03 * n); press(null); ask(); }],
+  ]);
   el.dataset.ready = '1';
   window.__low03d = { get view() { return [turn, tilt]; }, segments: model.segments, set(t, p) { turn = t; tilt = p; draw(); } };   // for tests
 }

@@ -51,7 +51,14 @@
         </div>
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
-      <a class="nr-a" href="robot.html">Test robot</a>
+      <div class="nr-dd" data-dd="robot">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-robot">
+          <p class="nr-dd-h">Test robot</p>
+          <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
+          <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
+        </div>
+      </div>
       <div class="nr-dd" data-dd="research">
         <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-research">
@@ -116,7 +123,7 @@
       <div class="dm-next-card dm-next-card--out">
         <p class="dm-next-l">Released 25 November 2026</p>
         <p><b>nrs-edge 0.1.0</b>: a small network, designed for the small computer inside a robot. It has 6 million parameters; nrs-large has 57 million. nrs-large was its teacher: it made the labels of the real training photos (<dfn class="ml" tabindex="0" data-def="A big model labels data; a small model learns to copy its answers.">knowledge distillation</dfn>). Free to download under Apache-2.0, also for commercial use.</p>
-        <p>It is less exact than nrs-large. We set three pass marks before the test: it passed one and failed two. On the laptop of our test robot, <a href="robot.html">LOW 0</a> (NVIDIA GeForce RTX 3050 Laptop GPU, 640 &times; 400 images), it took 48 ms for one stereo pair, in PyTorch: the median of 12,000 pairs in ten runs. On a small embedded board (Jetson Orin Nano class) its speed is not measured yet.</p>
+        <p>It is less exact than nrs-large. We set three pass marks before the test: it passed one and failed two. On the laptop of our test robot, <a href="robot.html">LOW 0</a> (&ldquo;Laptop On Wheels, version 0&rdquo;; NVIDIA GeForce RTX 3050 Laptop GPU, 640 &times; 400 images), it took 48 ms for one stereo pair, in PyTorch: the median of 12,000 pairs in ten runs. On a small embedded board (Jetson Orin Nano class) its speed is not measured yet.</p>
         <p>Install it with one command:<br><code style="white-space: nowrap">pip install nrs-edge</code></p>
       </div>
     </div>
@@ -166,7 +173,7 @@
 <!-- gen:footer -->
 <footer class="foot v4-foot">
   <div class="wrap">
-    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="simulator.html">Simulator</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
     <p class="fd-legal">Private limited company, registered in India.</p>
   </div>
 </footer>

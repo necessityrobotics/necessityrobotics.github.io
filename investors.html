@@ -53,7 +53,14 @@
         </div>
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
-      <a class="nr-a" href="robot.html">Test robot</a>
+      <div class="nr-dd" data-dd="robot">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-robot">
+          <p class="nr-dd-h">Test robot</p>
+          <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
+          <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
+        </div>
+      </div>
       <div class="nr-dd" data-dd="research">
         <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-research">
@@ -211,7 +218,7 @@
           <li><b>Done:</b> designed in CAD, 3-D printed and assembled. It has five RobStride actuators: model 03 at the base and the shoulder, model 02 at the next two joints, and model 00 at the last joint. Each actuator holds its motor, a planetary gearbox, two encoders and its drive electronics. One joint turns under power.</li>
           <li><b>Not done:</b> it cannot do a task. It has no gripper.</li>
         </ul>
-        <h3 class="fd-h3" id="low0">December 2026: LOW 0, our test robot</h3>
+        <h3 class="fd-h3" id="low0" aria-label="December 2026: LOW zero, our test robot">December 2026: LOW 0, our test robot</h3>
         <p>LOW 0 means &ldquo;Laptop On Wheels, version 0&rdquo;: a small four-wheel base with our own 3-D printed chassis. It carries a laptop and our stereo camera. On 5 December 2026 it drove on its own in our office and in a home: ten runs, up to 100 s on its own with no key pressed. nrs-edge, our small depth model, ran on its laptop at 48 ms for one stereo pair and found the free floor. A person drove it by hand for 4.2 of 10.3 minutes of driving. xclean tracked the recordings afterwards, not live. It fell over twice. It has no arm and does no task.</p>
         <figure class="rb-fig rb-inv">
           <video controls muted playsinline preload="metadata" poster="img/robot/quad_run5_poster.jpg" width="1000" height="718" aria-label="Video, 18 seconds at 4 times speed, no sound: LOW 0 drives on its own in our office, in four views">
@@ -304,7 +311,7 @@
 <!-- gen:footer -->
 <footer class="foot v4-foot">
   <div class="wrap">
-    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="simulator.html">Simulator</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
     <p class="fd-legal">Private limited company, registered in India.</p>
   </div>
 </footer>

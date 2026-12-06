@@ -2,6 +2,7 @@
 // route and photo pickers, from data/depth.json;  2. the 3-D pair: the same place built with each depth, one view.
 // Nothing moves by itself (R1). The 3-D pair loads only on "Open both in 3-D" (two 3-D files; a phone shows one at a time).
 // The home page uses part 1 too (index.html #ai: a stage with data-route and no pickers).
+import { touchPad } from './touchpad.js';
 const $ = (s, r = document) => r.querySelector(s);
 const pct = n => Math.max(0, Math.min(100, n));
 
@@ -129,6 +130,26 @@ async function pair() {
     return h;
   }
   function destroy() { H.forEach(h => h?.destroy()); H = [null, null]; root.removeAttribute('data-live'); }
+  // touch screens: buttons to turn and to step along the path (the lead view moves; the other one follows)
+  const pads = frames.map((f, i) => {
+    const p = touchPad(f, [
+      ['l', 'Turn left', n => H[i]?.lookBy(0.035 * n, 0)],
+      ['r', 'Turn right', n => H[i]?.lookBy(-0.035 * n, 0)],
+      null,
+      ['u', 'Step forward', n => stepFacing(i, 1, n)],
+      ['d', 'Step back', n => stepFacing(i, -1, n)],
+    ], 'Move the view');
+    p.hidden = true;
+    return p;
+  });
+  // a step goes the way the view faces (as the arrow keys do): tap = one path step, hold = 0.12 m each time
+  function stepFacing(i, sign, n) {
+    const e = state(H[i]);
+    if (e) e.stepBy(sign * (n === 4 ? e.step : 0.12) * e.S.facing);
+  }
+  const padSync = () => pads.forEach((p, i) => { p.hidden = !root.dataset.live || frames[i].dataset.state !== 'live'; });
+  new MutationObserver(padSync).observe(root, { attributes: true, attributeFilter: ['data-live'] });
+  frames.forEach(f => new MutationObserver(padSync).observe(f, { attributes: true, attributeFilter: ['data-state'] }));
   async function open() {
     mod = mod || await import('./place/mount.js');
     destroy();

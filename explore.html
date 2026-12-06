@@ -144,6 +144,11 @@
 
   <!-- off the path, or above it: one button back -->
   <button class="xp-center xp-live" id="xp-backpath" type="button" hidden>Back to the camera&rsquo;s path</button>
+  <!-- touch: look left / right with buttons (a tap turns 15 degrees; hold to keep turning). Also while it rides. -->
+  <div class="xp-lookpad" id="xp-lookpad" role="group" aria-label="Look around">
+    <button class="xp-lk" type="button" data-lk="1" aria-label="Look left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="xp-lk" type="button" data-lk="-1" aria-label="Look right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
   <!-- "Explore manually": the free view (orbit, pan, zoom anywhere); one bar with the controls and the way back -->
   <div class="xp-freeui xp-live" id="xp-freeui" hidden>
     <p class="xp-free-t"><b>Exploring freely.</b>
@@ -156,6 +161,16 @@
       <button class="btn" type="button" data-fv="iso">3/4 view</button>
       <span class="xp-free-l" role="group" aria-label="What to show"><button class="btn" type="button" data-fl="splats" aria-pressed="true">Splats</button><button class="btn" type="button" data-fl="points" aria-pressed="false">Points</button><button class="btn" type="button" data-fl="both" aria-pressed="false">Both</button></span>
       <button class="btn btn--ion" type="button" id="xp-free-back">Back to the path</button>
+    </div>
+    <!-- touch: buttons for every gesture of the free view (hold a button to keep going) -->
+    <div class="xp-fpad" id="xp-fpad" role="group" aria-label="Turn, move and zoom">
+      <button class="xp-fp-mode" type="button" id="xp-fp-mode" aria-pressed="false" aria-label="Move instead of turn"><span class="xp-fp-t">Turn</span><span class="xp-fp-m">Move</span></button>
+      <button class="xp-fp" type="button" data-fp="l" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button class="xp-fp" type="button" data-fp="u" aria-label="Turn up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button class="xp-fp" type="button" data-fp="d" aria-label="Turn down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="xp-fp" type="button" data-fp="r" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="xp-fp xp-fp-z" type="button" data-fp="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+      <button class="xp-fp xp-fp-z" type="button" data-fp="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
     </div>
   </div>
   <div class="xp-aboveui xp-live" id="xp-aboveui" hidden>

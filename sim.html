@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOW 0 simulator · Necessity Robotics</title>
+<meta name="description" content="Drive our test robot LOW 0 in a real 3-D place built from real recordings. Rigid-body physics in your browser: add boxes, balls, ramps, walls and a walking person, pull its cable, cover its camera, race it.">
+<link rel="canonical" href="https://necessityrobotics.github.io/sim.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e0cf' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f2f5fa'/%3E%3C/svg%3E">
+<script type="importmap">
+{"imports":{
+  "three":"./vendor/three/three.module.js",
+  "three/addons/":"./vendor/three/addons/",
+  "@sparkjsdev/spark":"./vendor/spark/spark.module.js"
+}}
+</script>
+<link rel="stylesheet" href="css/sim.css">
+</head>
+<body class="sm" data-state="loading">
+<canvas id="sm-canvas" class="sm-canvas" tabindex="0" aria-label="The simulator view. Drag to turn the view; the wheel zooms."></canvas>
+
+<header class="sm-top">
+  <a class="sm-back" href="simulator.html"><span aria-hidden="true">&larr;</span> Back</a>
+  <div class="sm-title">
+    <h1 aria-label="LOW zero simulator">LOW 0 <i>simulator</i></h1>
+    <p id="sm-name">Loading the place</p>
+  </div>
+  <label class="sm-place"><span>Place</span><select id="sm-place" aria-label="Place"></select></label>
+  <div class="sm-views" role="group" aria-label="View">
+    <button type="button" data-view="tpp" aria-pressed="true">Behind</button>
+    <button type="button" data-view="fpp" aria-pressed="false">Its camera</button>
+    <button type="button" data-view="top" aria-pressed="false">Above</button>
+  </div>
+</header>
+
+<aside class="sm-dock" id="sm-dock" aria-label="Tools">
+  <section>
+    <h2>Drive</h2>
+    <button type="button" data-mode="roam"><b>Roam</b><span>drives about, keeps clear</span></button>
+    <button type="button" data-mode="goto"><b>Go to a flag</b><span>click the floor</span></button>
+    <button type="button" data-mode="patrol"><b>Patrol</b><span>click several flags</span></button>
+    <button type="button" data-mode="manual"><b>You drive</b><span class="when-fine">W A S D · Shift = full</span><span class="when-touch">the stick</span></button>
+  </section>
+  <section>
+    <h2>Put down</h2>
+    <div class="sm-grid">
+      <button type="button" data-tool="box">Box <small>0.4 kg</small></button>
+      <button type="button" data-tool="crate">Crate <small>15 kg</small></button>
+      <button type="button" data-tool="ball">Ball <small>0.43 kg</small></button>
+      <button type="button" data-tool="cone">Cone <small>0.5 kg</small></button>
+      <button type="button" data-tool="cable">Cable <small>2 cm</small></button>
+      <button type="button" data-tool="ramp">Ramp <small>8 cm</small></button>
+      <button type="button" data-tool="wall">Wall <small>drag</small></button>
+      <button type="button" data-tool="person">Person <small>2 clicks</small></button>
+    </div>
+  </section>
+  <section>
+    <h2>Hand</h2>
+    <div class="sm-grid">
+      <button type="button" data-tool="look">Look <small>Esc</small></button>
+      <button type="button" data-tool="grab">Grab <small>lift, drag</small></button>
+      <button type="button" data-tool="push">Push <small>click</small></button>
+      <button type="button" data-tool="throw">Throw <small>a ball</small></button>
+      <button type="button" data-tool="remove">Remove</button>
+      <button type="button" id="sm-clear">Clear all</button>
+    </div>
+  </section>
+  <section>
+    <h2>Tests</h2>
+    <div class="sm-grid">
+      <button type="button" id="sm-cable" aria-pressed="false"><span>Pull the cable</span></button>
+      <button type="button" id="sm-cover" aria-pressed="false"><span>Cover the camera</span></button>
+      <button type="button" id="sm-slow" aria-pressed="false">Slow motion</button>
+      <button type="button" id="sm-pause" aria-pressed="false"><span>Pause</span></button>
+      <button type="button" id="sm-reset">Back to start</button>
+    </div>
+  </section>
+</aside>
+
+<aside class="sm-side" id="sm-side" aria-label="What the robot knows">
+  <figure class="sm-fig">
+    <canvas id="sm-map" width="440" height="300" aria-label="Map around the robot"></canvas>
+    <figcaption>Map: what the recording saw (light = obstacle, brown = a step, a drop or a steep slope), its plan, flags, things you put down. LOW 0 points up.</figcaption>
+  </figure>
+  <figure class="sm-fig">
+    <canvas id="sm-depth" width="410" height="200" aria-label="The robot's camera view, sorted into floor and obstacles"></canvas>
+    <figcaption>Its camera, sorted as the robot's screen shows it: <b class="k-floor">free floor</b>, <b class="k-obst">obstacle</b>. Simulated, 48 ms late.</figcaption>
+  </figure>
+  <dl class="sm-tel">
+    <dt>Speed</dt><dd id="t-speed">–</dd>
+    <dt>Turning</dt><dd id="t-turn">–</dd>
+    <dt>Motors L / R</dt><dd id="t-duty">–</dd>
+    <dt>Motor torque</dt><dd id="t-torque">–</dd>
+    <dt>Pitch / roll</dt><dd id="t-tilt">–</dd>
+    <dt>Nearest ahead</dt><dd id="t-front">–</dd>
+    <dt>Mass</dt><dd id="t-mass">–</dd>
+    <dt>Bumps</dt><dd id="t-bumps">0</dd>
+    <dt>Time</dt><dd id="t-time">0</dd>
+    <dt>Frames/s</dt><dd id="t-fps">–</dd>
+  </dl>
+  <label class="sm-check"><input type="checkbox" id="sm-sensing" checked> Show what the camera sees</label>
+  <label class="sm-check"><input type="checkbox" id="sm-obst"> Show the obstacle map</label>
+  <details class="sm-phys">
+    <summary>Physics</summary>
+    <div class="sm-row"><label for="sm-floor">Floor grip</label><output id="sm-floor-v"></output><input type="range" id="sm-floor" min="0.05" max="1.2" step="0.01" value="0.45"></div>
+    <div class="sm-chips"><button type="button" data-floor="0.45">Tiles</button><button type="button" data-floor="0.8">Concrete</button><button type="button" data-floor="0.95">Carpet</button><button type="button" data-floor="0.12">Wet floor</button></div>
+    <div class="sm-row"><label for="sm-grav">Gravity</label><output id="sm-grav-v"></output><input type="range" id="sm-grav" min="1" max="15" step="0.01" value="9.81"></div>
+    <div class="sm-chips"><button type="button" data-grav="9.81">Earth</button><button type="button" data-grav="3.72">Mars</button><button type="button" data-grav="1.62">Moon</button></div>
+    <div class="sm-row"><label for="sm-payload">Load on the deck</label><output id="sm-payload-v"></output><input type="range" id="sm-payload" min="0" max="5" step="0.1" value="0"></div>
+    <div class="sm-row"><label for="sm-stall">Motor stall torque*</label><output id="sm-stall-v"></output><input type="range" id="sm-stall" min="0.10" max="3" step="0.02" value="2.24"></div>
+    <div class="sm-row"><label for="sm-rpm">Motor top speed*</label><output id="sm-rpm-v"></output><input type="range" id="sm-rpm" min="40" max="400" step="1" value="133"></div>
+    <div class="sm-row"><label for="sm-ramp">Soft start*</label><output id="sm-ramp-v"></output><input type="range" id="sm-ramp" min="0.3" max="20" step="0.1" value="2.5"></div>
+    <div class="sm-row"><label for="sm-stop">Stop distance</label><output id="sm-stop-v"></output><input type="range" id="sm-stop" min="0.15" max="1.5" step="0.01" value="0.50"></div>
+    <div class="sm-row"><label for="sm-vmax">Top speed when driving itself</label><output id="sm-vmax-v"></output><input type="range" id="sm-vmax" min="0.1" max="1.2" step="0.01" value="0.45"></div>
+    <p class="sm-note">LOW 0 here: <span id="sm-mass-note"></span></p>
+    <p class="sm-note"><b>From the robot:</b> sizes and layout (our CAD file and photos), wheel size, the camera's height and field of view, the 0.50 m stop distance, the 0.5 s motor watchdog, 48 ms per depth frame. <b>Our estimates (*):</b> the part masses, the motors, the soft start, the grip of the plywood wheels.</p>
+    <p class="sm-note">Physics: Rapier (open source, Apache-2.0), 240 steps a second. Each part of the robot has its own mass, so its balance comes from its real layout: the laptop sits far back over an 87 mm wheelbase.</p>
+  </details>
+</aside>
+
+<div class="sm-status" role="status">
+  <p id="sm-status-t">Loading</p>
+  <button type="button" id="sm-upright" hidden>Stand it up</button>
+</div>
+<div class="sm-mission" id="sm-mission" data-on="0">
+  <b>Mission: the five lights</b>
+  <span id="sm-mission-t"></span>
+  <button type="button" id="sm-m-you">You drive</button>
+  <button type="button" id="sm-m-bot">LOW 0 drives</button>
+  <button type="button" id="sm-m-end">End</button>
+</div>
+<p class="sm-bump" id="sm-bump" aria-live="polite"></p>
+<p class="sm-toast" id="sm-toast" hidden role="status"></p>
+<div class="sm-tipped" id="sm-tipped" hidden role="alertdialog" aria-modal="true" aria-labelledby="sm-tipped-h" aria-describedby="sm-tipped-p">
+  <h2 id="sm-tipped-h">Tipped over</h2>
+  <p id="sm-tipped-p">LOW 0 leaned too far and could not stand up again.</p>
+  <p class="sm-tipped-s" id="sm-tipped-s"></p>
+  <div class="sm-tipped-b"><button type="button" id="sm-tip-again">Start again</button><button type="button" id="sm-tip-here">Stand it up here</button></div>
+</div>
+<nav class="sm-pbar" aria-label="Panels">
+  <button type="button" id="sm-p-tools" aria-expanded="false" aria-controls="sm-dock">Tools</button>
+  <button type="button" id="sm-p-know" aria-expanded="false" aria-controls="sm-side">Robot's view</button>
+</nav>
+<div class="sm-joy" id="sm-joy" hidden aria-label="Drive stick"><i></i></div>
+<p class="sm-honest">LOW 0 (&ldquo;Laptop On Wheels, version 0&rdquo;) is our test robot. This is a simulation in your browser. The place is a real 3-D recording. The driving program is written for this page. It is not the robot's own software. Maps made on a walk are noisy. The floor is smoothed, and things lower than 3.5 cm count as floor. A step or slope that the map does not show can tip the robot.</p>
+
+<div class="sm-load" id="sm-load"><p id="sm-load-t">Loading…</p></div>
+
+<script type="module" src="js/sim/main.js"></script>
+</body>
+</html>

@@ -53,7 +53,14 @@
         </div>
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
-      <a class="nr-a" href="robot.html" aria-current="page">Test robot</a>
+      <div class="nr-dd" data-dd="robot">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-robot">
+          <p class="nr-dd-h">Test robot</p>
+          <a class="nr-dd-item" href="robot.html" aria-current="page"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
+          <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
+        </div>
+      </div>
       <div class="nr-dd" data-dd="research">
         <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-research">
@@ -78,7 +85,7 @@
     <div class="phead-bg" aria-hidden="true"><img src="img/robot/robot_corridor.jpg" alt="" width="1600" height="1364" decoding="async" fetchpriority="high"></div>
     <div class="wrap">
       <p class="eyebrow">Test robot &middot; December 2026</p>
-      <h1>LOW 0, our first test robot, drives on its own.</h1>
+      <h1 aria-label="LOW zero, our first test robot, drives on its own.">LOW 0, our first test robot, drives on its own.</h1>
       <p class="lead">LOW 0 means &ldquo;Laptop On Wheels, version 0&rdquo;. It is a small test robot that carries a laptop and our stereo camera. On 5 December 2026 it drove on its own in our office and in a home. Our depth model, nrs-edge, ran on the laptop and found the free floor. It does no task yet. It is a test robot, not a product.</p>
       <p class="phead-cap"><b>Behind this text</b> LOW 0 in a corridor of our office, filmed by an action camera.</p>
     </div>
@@ -88,7 +95,7 @@
     <div class="wrap doc ab-doc">
       <aside class="toc" aria-label="On this page">
         <span class="label">On this page</span>
-        <a href="#evening">The evening in numbers</a><a href="#robot">The robot</a><a href="#how">How it drives</a><a href="#drives">Its drives</a><a href="#falls">Its two falls</a><a href="#timeline">Every run</a><a href="#limits">What it is not</a><a href="#next">Next</a>
+        <a href="#evening">The evening in numbers</a><a href="#robot">The robot</a><a href="#how">How it drives</a><a href="#drives">Its drives</a><a href="#falls">Its two falls</a><a href="#timeline">Every run</a><a href="#sim">Drive it yourself</a><a href="#limits">What it is not</a><a href="#next">Next</a>
       </aside>
       <div class="prose">
         <h2 id="evening">The evening in numbers</h2>
@@ -182,10 +189,10 @@
           <p class="rb-run-k">Home &middot; on its own 51.8 s &middot; whole run: path 26.1 m, hand driving included</p>
           <div class="rb-run-g">
           <figure class="rb-fig">
-            <video controls muted playsinline preload="metadata" poster="img/robot/quad_run8_poster.jpg" width="1000" height="718" aria-label="Video, 17 seconds at 3 times speed, no sound: the robot drives on its own through two doorways of a home; path, camera view and depth">
+            <video controls muted playsinline preload="metadata" poster="img/robot/quad_run8_poster.jpg" width="1000" height="718" aria-label="Video, 17 seconds at 3 times speed, no sound: filmed by a phone, the robot drives on its own through two doorways of a home; phone, path, camera view and depth">
               <source src="img/robot/quad_run8.mp4" type="video/mp4">
             </video>
-            <figcaption><b>Video, 17 s at 3&times; speed, no sound.</b> No outside camera filmed this part. The robot drives through two doorways, stops for obstacles and turns.</figcaption>
+            <figcaption><b>Video, 17 s at 3&times; speed, no sound.</b> A phone filmed this part; for a while it is held sideways. The robot drives through two doorways, stops for obstacles and turns. We aligned the phone video to the run by the sound of the motors.</figcaption>
           </figure>
           <a class="rb-place" href="explore.html?map=robot_run8">
             <div class="rb-place-pic"><img src="img/places/robot_run8.jpg" alt="Picture of the 3-D place: A home, from the test robot&rsquo;s recording (run 8)" width="1280" height="800" loading="lazy" decoding="async"><span class="v4-chip v4-chip--go">Walk in <span aria-hidden="true">&rarr;</span></span></div>
@@ -275,6 +282,10 @@
         </figure>
         <p>The camera link failed four times on USB 3 that evening. Two of these were stalls of about 8 s while the robot drove (run 7 and the run at 22:08). Run 8 used USB 2 and had no drop in 175 s.</p>
 
+        <h2 id="sim">Drive it yourself</h2>
+        <p>Our simulator puts LOW 0 into nine of our 3-D places, in your browser. Drive it, give it a mission, or put boxes in its way. Its sizes come from this robot; its motors and part masses are our estimates.</p>
+        <p class="ab-mail"><a class="btn btn--acc" href="simulator.html">Open the simulator page <span aria-hidden="true">&rarr;</span></a></p>
+
         <h2 id="limits">What it is not</h2>
         <ul class="ab-list">
           <li><b>It does no task.</b> It has no arm. It only drives and avoids obstacles.</li>
@@ -296,7 +307,7 @@
 <!-- gen:footer -->
 <footer class="foot v4-foot">
   <div class="wrap">
-    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="simulator.html">Simulator</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
     <p class="fd-legal">Private limited company, registered in India.</p>
   </div>
 </footer>

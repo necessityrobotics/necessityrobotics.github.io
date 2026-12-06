@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
 import { asset } from './config.js';
+import { touchPad } from './touchpad.js';
 
 const MAP_ID = 'office_20261128';
 const folder = (k) => 'live_' + k;
@@ -41,15 +42,19 @@ export async function mount(frame, first, { say, slider }) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.12;
   controls.rotateSpeed = 0.5;
-  controls.minDistance = 0.05;
-  controls.maxDistance = 12;
+  // the view stays on the walk's path (owner 12-07): it turns in place around a point just ahead; no pan;
+  // no zoom: no wheel, no pinch, no zoom buttons
+  controls.enablePan = false;
+  controls.enableZoom = false;
+  controls.minDistance = 0.01;
+  controls.maxDistance = 0.05;
   function goTo(i) {
     const { p, q } = pose(i);
     camera.position.copy(p);
     camera.quaternion.copy(q);
     camera.fov = fovy;
     camera.updateProjectionMatrix();
-    controls.target.copy(new THREE.Vector3(0, 0, -1.2).applyQuaternion(q).add(p));
+    controls.target.copy(new THREE.Vector3(0, 0, -0.02).applyQuaternion(q).add(p));
     controls.update();
     kick = 0;
   }
@@ -78,6 +83,7 @@ export async function mount(frame, first, { say, slider }) {
     kick = 0;
   }
 
+  // no zoom on the path (owner 12-07): no wheel, no pinch; the view only turns in place
   frame.appendChild(canvas);
   const size = () => {
     const w = frame.clientWidth, h = frame.clientHeight;
@@ -96,6 +102,14 @@ export async function mount(frame, first, { say, slider }) {
   slider.addEventListener('input', () => goTo(+slider.value));
   goTo(start);
   await show(first);
+  // touch screens: buttons (OrbitControls r186: rotateLeft(+) turns right, rotateUp(+) looks down, dollyOut(>1) goes closer)
+  frame.querySelector(':scope > .tpad')?.remove();
+  touchPad(frame, [
+    ['l', 'Turn left', (n) => controls.rotateLeft(-0.03 * n)],
+    ['r', 'Turn right', (n) => controls.rotateLeft(0.03 * n)],
+    ['u', 'Look up', (n) => controls.rotateUp(-0.025 * n)],
+    ['d', 'Look down', (n) => controls.rotateUp(0.025 * n)],
+  ], 'Move the view');
 
   renderer.setAnimationLoop(() => {
     // after a load or a switch: move the camera a hair for one frame and back, so that Spark sorts for this view

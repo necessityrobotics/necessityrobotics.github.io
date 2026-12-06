@@ -1,0 +1,186 @@
+/* LOW 0 simulator. The site's dark look: warm black, bone text, one calm accent (bone), sage = paths, lilac = maps. */
+:root {
+  --bg: #0b0a09; --panel: rgba(16, 14, 12, .82); --line: rgba(232, 224, 207, .14); --fg: #e8e0cf; --fg-2: #b5ad9e; --fg-3: #847d71;
+  --acc: #e8e0cf; --path: #a7bb98; --ai: #b9a6dc; --red: #b8322a;
+  --display: "Sitka Display", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 13px/1.4 var(--sans); overflow: hidden; }
+.sm-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: grab; }
+body[data-tool="box"] .sm-canvas, body[data-tool="crate"] .sm-canvas, body[data-tool="ball"] .sm-canvas, body[data-tool="cone"] .sm-canvas,
+body[data-tool="cable"] .sm-canvas, body[data-tool="ramp"] .sm-canvas, body[data-tool="wall"] .sm-canvas, body[data-tool="person"] .sm-canvas,
+body[data-tool="throw"] .sm-canvas, body[data-tool="push"] .sm-canvas, body[data-tool="remove"] .sm-canvas { cursor: crosshair; }
+body[data-tool="grab"] .sm-canvas { cursor: pointer; }
+body.is-grab .sm-canvas { cursor: grabbing; }
+body[data-mode="goto"][data-tool="look"] .sm-canvas, body[data-mode="patrol"][data-tool="look"] .sm-canvas { cursor: crosshair; }
+
+button { font: inherit; color: var(--fg); background: rgba(232, 224, 207, .04); border: 1px solid var(--line); border-radius: 2px; padding: 6px 9px; cursor: pointer; text-align: left; }
+button:hover { border-color: rgba(232, 224, 207, .4); }
+button[aria-pressed="true"] { background: var(--acc); color: #14120f; border-color: var(--acc); }
+button[aria-pressed="true"] small, button[aria-pressed="true"] span { color: #3a342c; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+small { color: var(--fg-3); font-size: 11px; margin-left: 3px; }
+
+.sm-top { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 18px; padding: 12px 16px; pointer-events: none;
+  background: linear-gradient(rgba(11, 10, 9, .85), rgba(11, 10, 9, 0)); }
+.sm-top > * { pointer-events: auto; }
+.sm-back { color: var(--fg-2); text-decoration: none; font-size: 13px; white-space: nowrap; }
+.sm-back:hover { color: var(--fg); }
+.sm-title h1 { margin: 0; font: 500 22px/1.1 var(--display); letter-spacing: -.01em; }
+.sm-title h1 i { color: var(--fg-2); }
+.sm-title p { margin: 2px 0 0; color: var(--fg-3); font-size: 12px; max-width: 46ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-place { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--fg-3); font: 11px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+.sm-place select { font: 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--fg); background: #15130f; border: 1px solid var(--line); padding: 6px 8px; border-radius: 2px; max-width: 260px; }
+.sm-views { display: flex; gap: 0; }
+.sm-views button { border-radius: 0; margin-left: -1px; padding: 7px 12px; }
+
+.sm-dock { position: fixed; left: 12px; top: 78px; bottom: 60px; width: 214px; overflow: auto; display: flex; flex-direction: column; gap: 12px;
+  padding: 12px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px); scrollbar-width: thin; }
+.sm-dock h2, .sm-phys summary { margin: 0 0 6px; font: 10px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-3); font-weight: 400; }
+.sm-dock section > button { display: block; width: 100%; margin-bottom: 4px; }
+.sm-dock section > button b { display: block; font-weight: 600; }
+.sm-dock section > button span { display: block; color: var(--fg-3); font-size: 11px; }
+.sm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.sm-grid button { padding: 6px 7px; font-size: 12px; }
+.sm-grid small { display: block; margin: 0; }
+html:not(.is-touch) .when-touch { display: none; } html.is-touch .when-fine { display: none; }
+
+.sm-side { position: fixed; right: 12px; top: 78px; bottom: 60px; width: 236px; overflow: auto; padding: 12px; background: var(--panel); border: 1px solid var(--line);
+  backdrop-filter: blur(6px); scrollbar-width: thin; }
+.sm-fig { margin: 0 0 12px; }
+.sm-fig canvas { display: block; width: 100%; height: auto; background: #0b0a09; border: 1px solid var(--line); image-rendering: pixelated; }
+.sm-fig figcaption { color: var(--fg-3); font-size: 11px; margin-top: 4px; }
+.k-floor { color: #9cb889; font-weight: 500; } .k-obst { color: #d47e68; font-weight: 500; }
+.sm-tel { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 10px; font-size: 12px; }
+.sm-tel dt { color: var(--fg-3); } .sm-tel dd { margin: 0; text-align: right; font: 12px var(--mono); font-variant-numeric: tabular-nums; }
+.sm-check { display: flex; gap: 6px; align-items: center; color: var(--fg-2); font-size: 12px; margin: 4px 0; }
+.sm-phys { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+.sm-phys summary { cursor: pointer; margin: 0; }
+.sm-row { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; margin: 10px 0 0; font-size: 12px; color: var(--fg-2); }
+.sm-row output { font: 11px var(--mono); color: var(--fg); }
+.sm-row input { grid-column: 1 / -1; width: 100%; accent-color: #e8e0cf; }
+.sm-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.sm-chips button { padding: 3px 7px; font-size: 11px; }
+.sm-note { color: var(--fg-3); font-size: 11px; margin: 10px 0 0; }
+.sm-note b { color: var(--fg-2); font-weight: 600; }
+
+.sm-status { position: fixed; left: 238px; right: 260px; bottom: 14px; display: flex; justify-content: center; gap: 10px; align-items: center; pointer-events: none; }
+.sm-status p { margin: 0; padding: 7px 12px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; max-width: 70ch; }
+.sm-status button { pointer-events: auto; background: var(--acc); color: #14120f; }
+.sm-mission { position: fixed; left: 50%; top: 66px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 6px 8px 6px 12px;
+  background: var(--panel); border: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
+.sm-mission b { font: 500 14px var(--display); }
+.sm-mission span { color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.sm-mission[data-on="1"] #sm-m-you, .sm-mission[data-on="1"] #sm-m-bot { display: none; }
+.sm-mission[data-on="0"] #sm-m-end { display: none; }
+.sm-mission[data-on="1"] { border-color: rgba(232, 224, 207, .5); }
+.sm-toast { position: fixed; left: 50%; top: 112px; transform: translateX(-50%); margin: 0; padding: 8px 14px; background: var(--acc); color: #14120f; font-size: 13px; max-width: min(80vw, 60ch); text-align: center; }
+.sm-bump { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); margin: 0; font: 12px var(--mono); letter-spacing: .1em; color: #d47e68; opacity: 0; pointer-events: none; }
+.sm-bump.on { animation: bump .9s ease-out; }
+@keyframes bump { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -80%); } }
+.sm-honest { position: fixed; right: 12px; bottom: 14px; width: 236px; margin: 0; color: var(--fg-3); font-size: 10.5px; line-height: 1.35; }
+.sm-joy { position: fixed; left: 50%; bottom: 70px; margin-left: -60px; width: 120px; height: 120px; border-radius: 50%; border: 1px solid rgba(232, 224, 207, .4);
+  background: rgba(11, 10, 9, .4); touch-action: none; }
+.sm-joy i { position: absolute; left: 40px; top: 40px; width: 40px; height: 40px; border-radius: 50%; background: var(--acc); opacity: .85; }
+.sm-load { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 5; }
+.sm-load p { font: 14px var(--sans); color: var(--fg-2); }
+.sm-load[hidden] { display: none; }
+
+/* phones and tablets: tools in a strip at the foot, the side panel folds */
+@media (max-width: 900px) {
+  .sm-top { flex-wrap: wrap; gap: 8px 12px; padding: 8px 10px; }
+  .sm-title p { display: none; }
+  .sm-place { margin-left: 0; order: 3; } .sm-place span { display: none; }
+  .sm-views { order: 4; margin-left: auto; }
+  .sm-dock { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 150px; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 8px; gap: 8px; }
+  .sm-dock section { min-width: 200px; overflow-y: auto; }
+  .sm-side { top: auto; bottom: 158px; right: 6px; width: 150px; max-height: 40vh; padding: 6px; }
+  .sm-side .sm-tel, .sm-side .sm-check, .sm-side .sm-phys, .sm-side figcaption { display: none; }
+  .sm-status { left: 8px; right: 164px; bottom: 160px; justify-content: flex-start; }
+  .sm-honest { left: 8px; right: 164px; bottom: 236px; width: auto; font-size: 10px; padding: 5px 8px; background: var(--panel); border: 1px solid var(--line); color: var(--fg-2); }
+  .sm-top { background: rgba(11, 10, 9, .9); }
+  .sm-views button { padding: 6px 9px; }
+  /* the mission bar sits under the header (its height is set by main.js), so it never covers the status line */
+  .sm-mission { top: calc(var(--top-h, 110px) + 6px); bottom: auto; left: 8px; right: 8px; transform: none; flex-wrap: wrap; white-space: normal; gap: 4px 8px; }
+  .sm-mission b { font-size: 12px; }
+  .sm-status { bottom: 160px; }
+  .sm-toast { top: calc(var(--top-h, 110px) + 80px); }
+  body { overflow: hidden; }
+  .sm-joy { left: 12px; margin-left: 0; bottom: 250px; }
+  body[data-mode="manual"] .sm-honest { display: none; }
+}
+
+/* LOW 0 tips over: the picture slows and turns grey, then the "Tipped over" card asks for a new start */
+body.is-tip .sm-canvas { filter: grayscale(var(--tip, 0)) brightness(calc(1 - var(--tip, 0) * .3)) contrast(calc(1 + var(--tip, 0) * .08)); }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 3; opacity: var(--tip, 0);
+  background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0) 35%, rgba(6, 5, 4, .75) 100%); }
+.sm-tipped { position: fixed; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; padding: 24px; text-align: center;
+  background: radial-gradient(ellipse at 50% 50%, rgba(8, 7, 6, .5), rgba(8, 7, 6, .82)); backdrop-filter: blur(1.5px); animation: sm-tip-bg .6s ease-out both; }
+.sm-tipped > * { max-width: min(92vw, 520px); animation: sm-tip-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+.sm-tipped > :not(h2) { animation-delay: .25s; }
+.sm-tipped[hidden] { display: none; }
+.sm-tipped h2 { margin: 0; font: italic 500 clamp(44px, 9vw, 84px)/1 var(--display); letter-spacing: -.01em; color: var(--fg);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .7); }
+.sm-tipped h2::after { content: ""; display: block; width: 72px; height: 2px; margin: 16px auto 0; background: var(--red); }
+.sm-tipped p { margin: 14px auto 0; max-width: 44ch; color: var(--fg-2); font-size: 14px; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.sm-tipped .sm-tipped-s { margin-top: 6px; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); }
+.sm-tipped-b { display: flex; gap: 10px; justify-content: center; margin-top: 22px; }
+.sm-tipped-b button { padding: 9px 16px; font-size: 14px; background: rgba(11, 10, 9, .7); }
+.sm-tipped-b button:first-child { background: var(--acc); color: #14120f; border-color: var(--acc); }
+@keyframes sm-tip-in { from { opacity: 0; transform: scale(1.08); letter-spacing: .08em; } to { opacity: 1; transform: none; } }
+@keyframes sm-tip-bg { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sm-tipped, .sm-tipped > * { animation: none; } }
+
+/* phones: the 3-D view fills the screen. Two buttons at the foot open the tools (a sheet from below) and the
+   robot's view (its map and camera, top right). The mission bar shows with the tools, or while a mission runs. */
+.sm-pbar { display: none; }
+@media (max-width: 700px), (max-height: 500px), (max-width: 1100px) and (orientation: portrait), (max-width: 1100px) and (pointer: coarse) {
+  .sm-top { padding: 6px 8px; gap: 6px 8px; }
+  .sm-back { font-size: 0; } .sm-back span { font-size: 18px; padding: 4px 6px 4px 2px; }
+  .sm-title h1 { font-size: 17px; white-space: nowrap; }
+  .sm-place { order: 0; margin-left: auto; min-width: 0; flex: 1 1 auto; justify-content: flex-end; }
+  .sm-place select { max-width: 100%; width: 100%; font-size: 12px; padding: 5px 6px; }
+  .sm-views { order: 5; flex: 1 0 100%; margin: 0; }
+  .sm-views button { flex: 1; text-align: center; padding: 5px 4px; font-size: 12px; }
+
+  .sm-pbar { display: flex; justify-content: space-between; position: fixed; left: 8px; right: 8px; bottom: 10px; pointer-events: none; z-index: 2; }
+  .sm-pbar button { pointer-events: auto; padding: 8px 14px; font-size: 13px; background: rgba(11, 10, 9, .78); backdrop-filter: blur(6px); }
+  .sm-pbar button[aria-expanded="true"] { background: var(--acc); color: #14120f; border-color: var(--acc); }
+
+  .sm-dock { display: none; left: 0; right: 0; bottom: 0; top: auto; width: auto; height: 50vh; flex-direction: column; overflow-x: hidden; overflow-y: auto;
+    padding: 12px 12px 60px; gap: 12px; border-width: 1px 0 0; background: rgba(16, 14, 12, .94); }
+  body.p-tools .sm-dock { display: flex; }
+  .sm-dock section { min-width: 0; overflow: visible; }
+  .sm-dock section:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .sm-dock section:first-child h2 { grid-column: 1 / -1; }
+  .sm-dock section > button { margin: 0; }
+  .sm-grid { grid-template-columns: repeat(4, 1fr); }
+  .sm-grid button { font-size: 11.5px; padding: 6px 5px; }
+  .sm-dock .sm-honest { position: static; width: auto; margin: 0; padding: 0; border: 0; background: none; font-size: 11px; color: var(--fg-3); display: block; }
+  body[data-mode="manual"] .sm-dock .sm-honest { display: block; }
+
+  .sm-side { display: none; top: calc(var(--top-h, 80px) + 6px); bottom: auto; right: 6px; width: 46vw; max-width: 220px; max-height: none; padding: 5px; }
+  body.p-know .sm-side { display: block; }
+  .sm-side .sm-fig { margin: 0 0 5px; }
+
+  .sm-mission { display: none; }
+  body.p-tools .sm-mission { display: flex; top: auto; bottom: calc(50vh + 6px); left: 8px; right: 8px; flex-wrap: nowrap; }
+  .sm-mission[data-on="1"] { display: flex; top: calc(var(--top-h, 80px) + 6px); bottom: auto; left: 8px; right: auto; max-width: calc(100% - 16px); padding: 4px 6px 4px 10px; }
+  body.p-know .sm-mission[data-on="1"] { right: calc(min(46vw, 220px) + 12px); }
+  .sm-mission[data-on="0"] span { display: none; }
+  .sm-mission button { padding: 5px 9px; }
+
+  .sm-status { left: 96px; right: 136px; bottom: 10px; justify-content: center; }
+  .sm-status p { padding: 5px 8px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .sm-status button { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); }
+  body.p-tools .sm-status { display: none; }
+  .sm-toast { top: calc(var(--top-h, 80px) + 52px); font-size: 12px; }
+  .sm-joy { left: 16px; bottom: 64px; }
+  body.p-tools .sm-joy { display: none; }
+}
+
+/* "LOW 0": full-height (lining) figures, so the zero never reads as the letter O in the serif headings (owner 12-07) */
+html { font-variant-numeric: lining-nums; }
+h1, h2, h3, h4, .wordmark, .eyebrow, .nr-dd-n, .sm-title h1, .sm-tipped h2 { font-variant-numeric: lining-nums slashed-zero; }
