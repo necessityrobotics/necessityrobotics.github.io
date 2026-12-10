@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://necessityrobotics.github.io/sitemap.xml
