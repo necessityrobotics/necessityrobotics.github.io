@@ -1,0 +1,19 @@
+{
+ "name": "LOW 1 (Laptop On Wheels, version 1)",
+ "units": "mm",
+ "size": [
+  360.0,
+  433.5,
+  377.2
+ ],
+ "segments": {
+  "made": 4733,
+  "bought": 796
+ },
+ "wheel_d": 115.0,
+ "wheel_w": 40.0,
+ "track_mm": 276,
+ "wheelbase_mm": 150,
+ "camera_height_mm": 339,
+ "note": "Deck, motor mounts and camera holder from the owner's design file. Wheels, lower plate and bought parts measured from photos. Wheel diameter and the deck height are estimates."
+}

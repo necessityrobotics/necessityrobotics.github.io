@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <title>LOW 1, our second test robot · Necessity Robotics</title>
+  <meta name="description" content="LOW 1 is our second test robot: a laptop on wheels with our stereo camera. On 9 December 2026 it drove on its own in a home, with nrs-edge and, for the first time, xclean live on the robot.">
+  <link rel="canonical" href="https://necessityrobotics.github.io/low1.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Necessity Robotics">
+  <meta property="og:title" content="LOW 1, our second test robot · Necessity Robotics">
+  <meta property="og:description" content="LOW 1 is our second test robot: a laptop on wheels with our stereo camera. On 9 December 2026 it drove on its own in a home, with nrs-edge and, for the first time, xclean live on the robot.">
+  <meta property="og:url" content="https://necessityrobotics.github.io/low1.html">
+  <meta property="og:image" content="https://necessityrobotics.github.io/img/robot/share_low1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LOW 1, our second test robot: a laptop and a stereo camera on a red two-level base on four wheels.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e0cf' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f2f5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/v4.css">
+  <link rel="stylesheet" href="css/pages4.css">
+  <link rel="stylesheet" href="css/x.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","@sparkjsdev/spark":"./vendor/spark/spark.module.js"}}</script>
+  <script type="module" src="js/v4/common.js"></script>
+  <script type="module" src="js/x.js"></script>
+  <script type="module" src="js/site.js"></script>
+<script>document.documentElement.dataset.acc = 'trio';(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},s=q.get('still'),k=null;try{k=sessionStorage.getItem('nr-still');}catch(e){}var t=matchMedia('(hover: none), (pointer: coarse)').matches,ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);var et=c.effectiveType||'',slow=c.saveData===true||/(^|-)2g$/.test(et)||(t&&(et==='3g'||(c.downlink>0&&c.downlink<1)));var weak=t&&((n.deviceMemory>0&&n.deviceMemory<=3)||(!ios&&n.hardwareConcurrency>0&&n.hardwareConcurrency<=4));if(s==='1'){d.classList.add('nr-still');d.classList.remove('f-drift');}}catch(e){}})();</script>
+<link rel="stylesheet" href="css/recolour.css">
+<link rel="stylesheet" href="css/v12.css">
+<link rel="stylesheet" href="css/accent.css">
+<link rel="stylesheet" href="css/fund.css">
+<link rel="stylesheet" href="css/robot.css">
+</head>
+<body class="ab v12">
+<a class="skip" href="#main">Skip to content</a>
+<!-- gen:header -->
+<header class="v4-head nr-head">
+  <div class="wrap v4-head-in">
+    <a class="wordmark v4-wordmark" href="./" aria-label="Necessity Robotics, home">Necessity <i>Robotics</i></a>
+    <nav class="v4-nav nr-nav" id="v4-nav" aria-label="Main">
+      <div class="nr-dd" data-dd="products">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-products">Open source<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel nr-dd-panel--2 fd-dd3" id="nr-dd-products">
+          <p class="nr-dd-h">Open source</p>
+          <a class="nr-dd-item nr-dd-item--path" href="xclean.html"><span class="nr-dd-k">Live SLAM</span><span class="nr-dd-n">xclean</span><span class="nr-dd-t">Tells a robot where it is, from a stereo camera.</span><span class="nr-dd-s">Open source &middot; Apache-2.0</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="depth.html"><span class="nr-dd-k">Depth model &middot; large</span><span class="nr-dd-n">nrs-large</span><span class="nr-dd-t">How far away each point is, from two camera photos. Our larger, more exact model.</span><span class="nr-dd-s">57 million parameters &middot; Free download</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="nrs-edge.html"><span class="nr-dd-k">Depth model &middot; small</span><span class="nr-dd-n">nrs-edge</span><span class="nr-dd-t">How far away each point is, in a small model for the computer inside a robot.</span><span class="nr-dd-s">6 million parameters &middot; Free download</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="maps.html">3-D places</a>
+      <div class="nr-dd" data-dd="robot">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-robot">
+          <p class="nr-dd-h">Test robot</p>
+          <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
+          <a class="nr-dd-item" href="low1.html" aria-current="page"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home.</span></a>
+          <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
+        </div>
+      </div>
+      <div class="nr-dd" data-dd="research">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-research">
+          <p class="nr-dd-h">Research</p>
+          <a class="nr-dd-item" href="results.html"><span class="nr-dd-n">Results</span><span class="nr-dd-t">Every route and every loss, in one table.</span></a>
+          <a class="nr-dd-item" href="paper.html"><span class="nr-dd-n">Paper</span><span class="nr-dd-t">The method and the test protocol.</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="about.html">About</a>
+      <a class="nr-a" href="investors.html">Investors</a>
+      <a class="nr-a" href="about.html#join">Join us</a>
+      <a class="nr-a nr-a--contact" href="about.html#contact">Contact</a>
+    </nav>
+    <a class="nr-cta" href="about.html#contact">Contact</a>
+    <button class="v4-menu-btn" type="button" aria-expanded="false" aria-controls="v4-nav"><span class="v4-menu-ico" aria-hidden="true"></span><span class="v4-menu-txt">Menu</span></button>
+  </div>
+</header>
+<!-- /gen:header -->
+
+<main id="main" tabindex="-1">
+  <header class="phead phead--poster ab-head" data-head-over>
+    <div class="phead-bg" aria-hidden="true"><img src="img/robot/low1_hero.jpg" alt="" width="1600" height="900" decoding="async" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="eyebrow">Test robot &middot; 9 December 2026</p>
+      <h1 aria-label="LOW one, our second test robot, drives on its own in a home.">LOW 1, our second test robot, drives on its own in a home.</h1>
+      <p class="lead">LOW 1 means &ldquo;Laptop On Wheels, version 1&rdquo;. It carries a laptop and our stereo camera on larger wheels and a taller camera post than LOW 0. On 9 December 2026 it drove on its own in a home in India. For the first time, xclean, our SLAM software, ran live on one of our robots: it tracked the whole run. It does no task yet. It is a test robot, not a product.</p>
+      <p class="phead-cap"><b>Behind this text</b> LOW 1 just before its run on 9 December 2026, filmed by a phone. Its laptop shows the robot&rsquo;s own control page.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap doc ab-doc">
+      <aside class="toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        <a href="#numbers">The run in numbers</a><a href="#robot">The robot</a><a href="#drive">Its drive on its own</a><a href="#hand">Driven by hand</a><a href="#place">Its path</a><a href="#new">New since LOW 0</a><a href="#limits">What it is not</a><a href="#next">Next</a>
+      </aside>
+      <div class="prose">
+        <h2 id="numbers">The run in numbers</h2>
+        <p>One run of 9 minutes, in a home, on 9 December 2026. Every number below is from the robot&rsquo;s own log or from xclean, live on the robot.</p>
+        <ul class="rb-nums">
+          <li><b>37 s</b><span>on its own, 6.7 m, until it bumped a chair</span></li>
+          <li><b>100 %</b><span>xclean tracking, live on the robot, for the whole run of 9 minutes (0 frames lost)</span></li>
+          <li><b>0.10 s</b><span>from a camera frame to its xclean position (median; 0.15 s for 95 % of frames)</span></li>
+          <li><b>62 ms</b><span>nrs-edge depth for one stereo pair on the robot&rsquo;s laptop (median)</span></li>
+          <li><b>32.5 m</b><span>the whole run; about 24 m of it driven by hand from a phone</span></li>
+          <li><b>0.34 m</b><span>camera height above the floor, measured by the robot</span></li>
+        </ul>
+
+        <h2 id="robot">The robot</h2>
+        <p>Two 3-D models of LOW 1. Both use the same parts list. The upper deck, the motor mounts and the camera holder come from our CAD file. We measured the other parts from photos, so their sizes are approximate.</p>
+        <figure class="fd-hw-fig fd-hw-3d rb-model">
+          <div class="fd-arm3d" id="low1solid" data-parts="data/hw/low1_parts.json" data-chassis="sim_assets/low1_chassis.bin" style="background:radial-gradient(ellipse at 50% 70%, #2a2824 0%, #0b0b0b 70%)">
+            <p class="fd-arm3d-note">The 3-D model of LOW 1 loads here.</p>
+            <div class="fd-arm3d-views" role="group" aria-label="View of the 3-D model">
+              <button type="button" data-view="angle" aria-pressed="true">Angle</button>
+              <button type="button" data-view="side" aria-pressed="false">Side</button>
+              <button type="button" data-view="front" aria-pressed="false">Front</button>
+              <button type="button" data-view="back" aria-pressed="false">Back</button>
+              <button type="button" data-view="top" aria-pressed="false">Top</button>
+            </div>
+          </div>
+          <figcaption><b>Solid model,</b> in the style of our simulator. <span class="when-fine">Drag to turn it.</span><span class="when-touch">Drag sideways to turn it.</span> Red: our deck, motor mounts and camera holder from CAD. Other parts: plain shapes of the size that we measured from photos.</figcaption>
+        </figure>
+        <figure class="fd-hw-fig fd-hw-3d rb-model">
+          <div class="fd-arm3d" id="low13d" data-model="data/hw/low1_model.json" data-lines="data/hw/low1_made.f32" data-bought="data/hw/low1_bought.f32">
+            <p class="fd-arm3d-note">The line model of LOW 1 loads here.</p>
+            <div class="fd-arm3d-views" role="group" aria-label="View of the line model">
+              <button type="button" data-view="angle" aria-pressed="true">Angle</button>
+              <button type="button" data-view="side" aria-pressed="false">Side</button>
+              <button type="button" data-view="top" aria-pressed="false">Top</button>
+            </div>
+          </div>
+          <figcaption><b>Line model,</b> like the model of LOW 0. Light lines: the CAD parts, the wheels, the lower plate and the camera post. Grey lines: the bought parts.</figcaption>
+        </figure>
+        <div class="rb-two">
+          <figure class="rb-fig">
+            <img src="img/robot/low1_front.jpg" alt="LOW 1 from the front: the depth camera on a red post in front of the laptop lid, four wheels with black tyres" width="1600" height="1200" loading="lazy" decoding="async">
+            <figcaption>From the front: the camera on its post, in front of the laptop lid.</figcaption>
+          </figure>
+          <figure class="rb-fig">
+            <img src="img/robot/low1_angle.jpg" alt="LOW 1 from the side and front: a laptop on a red two-level base on four white wheels, a blue battery pack and a green power bank on the keyboard" width="1600" height="1200" loading="lazy" decoding="async">
+            <figcaption>Two red plates on four wheels. The laptop sits on the upper plate.</figcaption>
+          </figure>
+        </div>
+        <ul class="ab-list">
+          <li><b>Base:</b> two red plates. The lower plate holds the four wheels, their motors and the Raspberry Pi. The upper deck, our CAD design, holds the laptop and the camera post. The deck is 230 &times; 230 mm.</li>
+          <li><b>Wheels:</b> four white wheels with black tyres, each on its own motor, about 115 mm across (measured from a photo). The Raspberry Pi drives the motors. It gets the wheel speeds from the laptop over a network cable.</li>
+          <li><b>Laptop:</b> the same laptop as LOW 0, with an NVIDIA GeForce RTX 3050 Laptop GPU (6 GB). It runs nrs-edge and xclean, makes every decision and records every frame.</li>
+          <li><b>Camera:</b> our OAK-D-Lite stereo camera on a red post at the front, 0.34 m above the floor (LOW 0: about 0.25 m). A second, small camera on the Pi looks back.</li>
+          <li><b>Control:</b> a control page in a phone&rsquo;s browser. It shows the robot&rsquo;s state and its camera, and it can start, stop or drive the robot. LOW 0 used a keyboard on a long cable.</li>
+          <li><b>Speed:</b> up to about 0.25 m/s; it turns on the spot at about 60 degrees per second. We measured both from xclean&rsquo;s positions.</li>
+        </ul>
+
+        <h2 id="drive">Its drive on its own</h2>
+        <div class="rb-run" id="auto">
+          <h3 class="rb-run-h">37 s on its own, then a chair</h3>
+          <p class="rb-run-k">A home &middot; 6.7 m on its own &middot; xclean live, no tracking loss</p>
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/low1_auto_poster.jpg" width="1280" height="350" aria-label="Video, 29 seconds at 2 times speed, no sound: the robot's camera, the depth from nrs-edge and the path from xclean while LOW 1 drives on its own, then bumps a chair and stops">
+              <source src="img/robot/low1_auto.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 29 s at 2&times; speed, no sound.</b> Left: the robot&rsquo;s camera. Middle: the depth from nrs-edge, computed again from the recording for this video. Right: the path from xclean, as the robot computed it live. The bar: what the robot decided at that moment, from its log. At 0.45 m from a chair it found no way ahead, turned on the spot and bumped the chair. Its tilt check saw the bump and stopped the motors.</figcaption>
+          </figure>
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/low1_phone_auto_poster.jpg" width="1280" height="720" aria-label="Video, 40 seconds at 2 times speed, no sound, filmed by a phone: LOW 1 drives on its own, then the phone's control page shows DRIVE, HOLD and PAUSED">
+              <source src="img/robot/low1_phone_auto.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 40 s at 2&times; speed, no sound, filmed by a phone.</b> First LOW 1 drives on its own. Then the control page on the phone: DRIVE, then HOLD after the bump, then PAUSED.</figcaption>
+          </figure>
+        </div>
+
+        <h2 id="hand">Driven by hand</h2>
+        <div class="rb-run" id="manual">
+          <h3 class="rb-run-h">About 24 m from a phone</h3>
+          <p class="rb-run-k">The arrow buttons of the control page &middot; xclean kept tracking</p>
+          <figure class="rb-fig">
+            <video controls muted playsinline preload="metadata" poster="img/robot/low1_phone_hand_poster.jpg" width="1280" height="720" aria-label="Video, 18 seconds at 2 times speed, no sound: a person drives LOW 1 with the arrow buttons of a control page on a phone">
+              <source src="img/robot/low1_phone_hand.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>Video, 18 s at 2&times; speed, no sound.</b> A person drives LOW 1 with the control page on a phone.</figcaption>
+          </figure>
+        </div>
+
+        <h2 id="place">Its path through the home</h2>
+        <figure class="rb-fig">
+          <img src="img/robot/low1_floorplan.png" alt="Floor plan of the run: grey floor, teal walls and furniture, the path in green where the robot drove on its own and in orange where a person drove it" width="864" height="734" loading="lazy" decoding="async" style="max-width:620px">
+          <figcaption>The floor plan of the run, from its own depth and xclean&rsquo;s live positions, 1 m grid. Green: on its own. Orange: driven by hand. Depth is reliable to about 2-3 m indoors, so the outer edge is partly noise.</figcaption>
+        </figure>
+
+        <h2 id="new">New since LOW 0</h2>
+        <ul class="ab-list">
+          <li><b>xclean ran live on the robot.</b> On LOW 0, xclean tracked the recordings afterwards.</li>
+          <li><b>A taller camera:</b> 0.34 m above the floor, not 0.25 m.</li>
+          <li><b>Larger wheels</b> and a two-level base.</li>
+          <li><b>A control page on a phone,</b> not a keyboard on a cable.</li>
+          <li><b>A tilt check:</b> a sudden tilt of the camera stops the motors.</li>
+        </ul>
+
+        <h2 id="limits">What it is not</h2>
+        <ul class="ab-list">
+          <li><b>It does no task.</b> It has no arm. It only drives and avoids obstacles.</li>
+          <li><b>It bumped a chair</b> when it turned on the spot close to it.</li>
+          <li><b>It drove on its own for only 37 s.</b> A person drove it for the rest of the run.</li>
+          <li><b>The laptop dropped half of the camera frames,</b> because it was overloaded. xclean still tracked the whole run.</li>
+          <li><b>One run, one place, no pass mark written before the test.</b> We did not test it for reliability or repeatability.</li>
+          <li><b>Some sizes are estimates.</b> We did not measure the robot with a tape. The wheel size comes from a photo.</li>
+        </ul>
+
+        <h2 id="next">Next</h2>
+        <p>LOW 1 is a step to our first robot: four wheels and an arm, for one paid task. In milestone 1 of our first round, xclean and nrs-edge run live on that robot&rsquo;s own computer, with pass marks that we publish before the test.</p>
+        <p class="ab-mail"><a class="btn btn--acc" href="robot.html">LOW 0</a> <a class="btn btn--ion" href="investors.html#round">What the round builds</a> <a class="btn" href="nrs-edge.html">nrs-edge</a> <a class="btn" href="xclean.html">xclean</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- gen:footer -->
+<footer class="foot v4-foot">
+  <div class="wrap">
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="simulator.html">Simulator</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p class="fd-legal">Private limited company, registered in India.</p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+<script type="module" src="js/low1.js"></script>
+</body>
+</html>
