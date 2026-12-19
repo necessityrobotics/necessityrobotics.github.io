@@ -1,0 +1,37 @@
+/* Investor page, December 2026: the round as a timeline, and the build/buy split.
+   Same tokens as the rest of the site: hairlines, mono labels, one calm accent used rarely. */
+
+.v12 .iv-tl { list-style: none; margin: 26px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .78fr); gap: 0; counter-reset: none; }
+.v12 .iv-tl > li { position: relative; margin: 0; padding: 22px 18px 4px 0; border-top: 1px solid var(--line-3); }
+.v12 .iv-tl > li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--fg-2); }
+.v12 .iv-tl > li.iv-tl-next { border-top: 1px dashed var(--line-2); padding-right: 0; }
+.v12 .iv-tl > li.iv-tl-next::before { border-style: dashed; border-color: var(--fg-3); }
+.v12 .iv-tl-m { display: block; font: 500 10.5px/1.2 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--fg-3); margin: 0 0 6px; }
+.v12 .iv-tl-k { display: block; font-size: 13px; color: var(--fg-3); margin: 0 0 8px; }
+.v12 .iv-tl b { display: block; color: var(--fg); font-weight: 600; font-size: 18px; line-height: 1.3; margin: 0 0 8px; }
+.v12 .iv-tl-t { display: block; color: var(--fg-2); font-size: 15px; line-height: 1.5; }
+.v12 .iv-tl-next b, .v12 .iv-tl-next .iv-tl-t { color: var(--fg-3); }
+@media (max-width: 860px) {
+  .v12 .iv-tl { grid-template-columns: 1fr; margin-top: 18px; }
+  .v12 .iv-tl > li { border-top: 0; border-left: 1px solid var(--line-3); padding: 0 0 22px 20px; }
+  .v12 .iv-tl > li::before { left: -5px; top: 2px; }
+  .v12 .iv-tl > li.iv-tl-next { border-top: 0; border-left: 1px dashed var(--line-2); padding-bottom: 4px; }
+}
+
+/* Two short columns: what we build, what we buy. */
+.v12 .iv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 16px 0 10px; border-top: 1px solid var(--line-2); }
+.v12 .iv-split > div { padding: 16px 20px 6px 0; }
+.v12 .iv-split > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.v12 .iv-split h3 { margin: 0 0 10px; font: 500 10.5px/1.2 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--fg-3); }
+.v12 .iv-split ul { margin: 0; padding: 0 0 0 1.1em; }
+.v12 .iv-split li { margin: 0 0 8px; color: var(--fg-2); font-size: 16px; line-height: 1.5; }
+.v12 .iv-split li b { color: var(--fg); font-weight: 600; }
+@media (max-width: 640px) {
+  .v12 .iv-split { grid-template-columns: 1fr; }
+  .v12 .iv-split > div { padding-right: 0; }
+  .v12 .iv-split > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* Total row of the budget table. */
+.v12 .fd-t3 tr.iv-total td { color: var(--fg); font-weight: 600; border-bottom: 0; border-top: 1px solid var(--line-3); }
+.v12 .iv-money td:nth-child(2), .v12 .iv-money td:nth-child(3) { white-space: nowrap; }

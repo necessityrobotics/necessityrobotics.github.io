@@ -21,6 +21,9 @@ const P = await loadPlaces();
 const place = P.byId[Q.get('map')] || P.heroPlace;
 const atQ = Q.has('at') && Q.get('at') !== '' && Number.isFinite(+Q.get('at')) ? +Q.get('at') : null;
 let view = null, door = null, lastPose = null, rode = false, keepOn = false;
+// lengths shown to the visitor follow the catalogue (maps.json path_m): a path whose poses jitter (a robot's shaking camera)
+// sums longer than it is; the catalogue length is measured from smoothed poses. Positions and links keep the raw metres.
+const lenK = () => { const k = place?.path_m && view?.total ? place.path_m / view.total : 1; return k > 0.5 && k < 1.05 ? k : 1; };
 const PHONE = window.matchMedia('(max-width: 759px)');             // the compact layout of css/explore.css
 
 // ------------------------------------------------------------------ names, credit, the switcher (from data/places.json)
@@ -127,7 +130,7 @@ function onEvent(type, d) {
   if (type === 'first-step') {
     if (body.hasAttribute('data-riding') || !(d.moved >= 0.01)) return;
     hintDone('step');
-    if (d.moved >= 0.5) said(`You walked ${fmtLen(d.moved)} of a ${fmtLen(d.total)} path. Keep going, or ${TAP} the map to jump.`, 8000);
+    if (d.moved >= 0.5) said(`You walked ${fmtLen(d.moved * lenK())} of a ${fmtLen(d.total * lenK())} path. Keep going, or ${TAP} the map to jump.`, 8000);
     return;
   }
   if (type === 'ride') {
@@ -185,7 +188,7 @@ function onPose(d) {
     if (d.x != null && Math.abs(d.off) > 0.3) door.setXY(d.x, d.y, d.at); else door.setAt(d.at);
     if (d.heading != null) door.setHeading(d.heading); else door.setLook(d.look);
   }
-  const prog = fmtOf(d.at, d.total);
+  const prog = fmtOf(d.at * lenK(), d.total * lenK());
   if ($('xp-prog').textContent !== prog) $('xp-prog').textContent = prog;
   // the address follows the visitor (whole metres), so a reload or a shared link opens the same spot
   urlAt = d.at;
@@ -520,7 +523,7 @@ function telemetry() {
   if (!engBuilt || !view) return;
   const i = view.info();
   if (!i || !lastPose) return;
-  $('xp-t-d').textContent = `${fmtLen(lastPose.at)} of ${fmtLen(lastPose.total)}`;
+  $('xp-t-d').textContent = `${fmtLen(lastPose.at * lenK())} of ${fmtLen(lastPose.total * lenK())}`;
   $('xp-t-t').textContent = `${i.t.toFixed(1)} s`;
   $('xp-t-kf').textContent = `${fmtInt(i.kf)} of ${fmtInt(i.kfs)}`;
   $('xp-t-draw').textContent = i.points && !i.splats ? `${fmtInt(i.points)} points` : `${fmtInt(i.splats)} splats (${i.tier})`;

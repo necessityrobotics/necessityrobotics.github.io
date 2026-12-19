@@ -480,6 +480,28 @@
    "start_t": 18.230234,
    "start_t_kf": 16,
    "start_file": "keyframes/kf000547.jpg"
+  },
+  {
+   "id": "low1_outdoor_20261219",
+   "name": "A street in India, mapped by LOW 1 driven by hand (19 December 2026)",
+   "short": "LOW 1 outdoors",
+   "kind": "30 m drive · LOW 1 · India",
+   "colour": false,
+   "still": "img/places/low1_outdoor_20261219.jpg",
+   "photo": "img/places/low1_outdoor_20261219_photo.jpg",
+   "start_kf": 16,
+   "start_at_m": 7.1,
+   "limits_plain": "Made from LOW 1's own camera, about 33 cm above the road, while a person drove it by hand outdoors. The map shows the road and the lower parts of the walls; tall parts, trees and the sky are soft or missing. Camera poses come from xclean, live on the robot's laptop during the drive, not from ground truth. People, vehicles and animals were masked out with a segmentation model (RF-DETR-Seg) before the build; their shadows can remain, and the places where they stood are soft.",
+   "credit_plain": "3-D place by Necessity Robotics. Free to reuse with credit.",
+   "real": "A real street in India",
+   "this": "this street",
+   "travel": "drive",
+   "camera": "our own camera",
+   "country": "India",
+   "length": "30 m",
+   "start_t": 78.838961,
+   "start_t_kf": 16,
+   "start_file": "keyframes/kf001577.jpg"
   }
  ]
 }

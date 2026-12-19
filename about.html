@@ -56,7 +56,7 @@
         <div class="nr-dd-panel" id="nr-dd-robot">
           <p class="nr-dd-h">Test robot</p>
           <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
-          <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home.</span></a>
+          <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home and on a street.</span></a>
           <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
         </div>
       </div>
@@ -111,13 +111,13 @@
         <p>We are an early startup. Our released work is our proof of concept: it shows what we can build. Next we want to build our first robot, and we are open to our first funders: see <a href="investors.html">For investors</a>. Necessity Robotics is a private limited company, registered in India (CIN U62011CT2026PTC021346). Both founders work on it full-time.</p>
 
         <h2 id="today">What works today</h2>
-        <p>We have xclean, our live SLAM, two depth models (nrs-large and nrs-edge) and a map builder, xclean-maps. All are software, and all are free under Apache-2.0, also for commercial use. No working robot is built yet. Our test robot, <a href="robot.html">LOW 0</a> (&ldquo;Laptop On Wheels, version 0&rdquo;), drives on its own, but does no task.</p>
+        <p>We have xclean, our live SLAM, two depth models (nrs-large and nrs-edge) and a map builder, xclean-maps. All are software, and all are free under Apache-2.0, also for commercial use. No working robot is built yet. Our test robots, <a href="robot.html">LOW 0</a> and <a href="low1.html">LOW 1</a> (&ldquo;Laptop On Wheels&rdquo;), drive on their own, but do no task. On LOW 1, xclean runs live.</p>
         <div class="ab-products">
           <a class="ab-prod ab-prod--path" href="xclean.html">
             <span class="ab-prod-k">Live SLAM</span>
             <span class="ab-prod-n">xclean</span>
             <span class="ab-prod-t">Built to tell a robot where it is, from a stereo camera. It uses no satellite signal (GPS). <!-- gen:val:board.speed_ms -->20.4<!-- /gen:val:board.speed_ms --> ms from the arrival of an image to its position (median, on one desktop PC with an NVIDIA RTX 5090). Tested on <!-- gen:val:board.runs -->216<!-- /gen:val:board.runs --> real-time replays of <!-- gen:val:board.routes -->72<!-- /gen:val:board.routes --> recorded routes: an indoor drone, cars, a rover, a farm robot and our own OAK-D-Lite camera. We score only the positions it gives live. It is not more accurate than the two systems we compared it with (ORB-SLAM3 and OKVIS2-X): on the 38 routes that we kept out of development, against ORB-SLAM3 (run offline, untuned), it was better on 10 (on 3 of them the ORB-SLAM3 runs had a problem), equal on 2 and worse on 26.</span>
-            <span class="ab-prod-s">Released, open source. One pip command to install. Every route and every loss is on our Results page. Live on a laptop, on a moving camera carried by hand: see <a href="xclean.html#live">our first live test</a> and its three 3-D maps.</span>
+            <span class="ab-prod-s">Released, open source. One pip command to install. Every route and every loss is on our Results page. Live on a laptop, on a moving camera carried by hand: see <a href="xclean.html#live">our first live test</a> and its three 3-D maps. Since December 2026 also live on our test robot LOW 1.</span>
           </a>
           <a class="ab-prod ab-prod--ml" href="depth.html">
             <span class="ab-prod-k">Zero-shot ML</span>
@@ -135,7 +135,7 @@
         <h2 id="plan">Our plan, in order</h2>
         <ul class="ab-list fd-order">
           <li class="fd-now"><span class="fd-k">Now</span><b>Software.</b> What lets a robot know where it is, and how far away things are. <span class="ab-st ab-st--on">Released: xclean, nrs-large, nrs-edge, and our map builder xclean-maps.</span></li>
-          <li><span class="fd-k">Next</span><b>Our first robot, and one paid task.</b> Four wheels and an arm (a second arm later), running our software. It will do one task for a buyer from start to end: go to the work, find the objects, pick them up, place them, and try again when a pick fails. We choose the task with the buyers who will pay for it, for example picking what the bulk sorters miss in mixed waste, taking apart electronic waste, or loading and unloading machines for car-parts makers. Three milestones in 18 months, each with a pass mark that we publish before the test. We will publish the result of each milestone, the failures too. <span class="ab-st">Not built yet. Our first round will pay for the robot and its three milestones: see <a href="investors.html">For investors</a>.</span></li>
+          <li><span class="fd-k">Next</span><b>Our first bimanual robot, tested on real factory tasks.</b> Two arms of our own design that work together, on a wheeled base, running our software. We choose the tasks with possible buyers, for example loading and unloading machines for car-parts makers, taking apart electronic waste, or picking what the bulk sorters miss in mixed waste. We record demonstrations, train the models that guide both arms, and test them on parts they never saw, then in a supervised trial at a factory. Three milestones in 12 months, each with a pass mark that we publish before the test. We will publish the result of each milestone, the failures too. Deployment comes after the tests pass. <span class="ab-st">Not built yet. Our first round will pay for the robot, three engineers, our own training computer and the three milestones: see <a href="investors.html">For investors</a>.</span></li>
           <li><span class="fd-k">Later</span><b>Hands and more bodies.</b> Robot hands with the skill of a person, on wheeled robots, legged robots and humanoids. <span class="ab-st">Not started.</span></li>
           <li><span class="fd-k">Later</span><b>Our own stack.</b> Our own actuators and control boards, our own chips for the computing inside the robot, and renewable power for our work. <span class="ab-st">Not started, except a first arm prototype. The reason for each layer is below.</span></li>
         </ul>
@@ -168,11 +168,11 @@
         <h2 id="join">Join us</h2>
         <p>We are two founders, and we look for the first people of our team. If you want to build a robot from its first part, write to us.</p>
         <ul class="ab-list">
-          <li><b>Robot hardware engineers:</b> arms, actuators, motor control and electronics. Your first work: our arm prototype. After our first round: our first robot.</li>
-          <li><b>ML engineers:</b> models that let a robot see, and models that make a robot arm do useful work. Your first work: the models for the first task of our first robot.</li>
+          <li><b>Mechatronics engineers (two):</b> you have designed, built and tested a whole robot or hardware system from start to finish. Your first work: the arms and the wheeled base of our first bimanual robot.</li>
+          <li><b>Machine-learning and software engineer (one):</b> the recorded data, the models that guide both arms, and the software that runs them on the robot. Your first work: the models for the first task of our first robot.</li>
         </ul>
         <p>If your skill is not in this list, write to us too.</p>
-        <p><b>What we offer.</b> Early team members get equity. We cannot pay salaries now. We say this plainly, so that you can decide.</p>
+        <p><b>What we offer.</b> Early team members get equity. We cannot pay salaries before our first round. Our first round pays salaries for these three roles. We say this plainly, so that you can decide.</p>
         <p><b>How to start.</b> Read our code and our results first: they show how we work. Then write to us, and show us one thing that you built.</p>
         <p class="ab-mail"><a class="btn btn--ion" href="mailto:necessityrobotics@gmail.com?subject=Join%20Necessity%20Robotics">Write to us <span class="arr" aria-hidden="true">&rarr;</span></a> <a class="btn" href="https://github.com/necessityrobotics" rel="noopener">Our code on GitHub</a> <a class="btn" href="results.html">How we test</a></p>
 

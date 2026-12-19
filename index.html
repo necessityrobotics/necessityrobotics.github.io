@@ -31,6 +31,26 @@
   "@sparkjsdev/spark":"/vendor/spark/spark.module.js"
 }}
 </script>
+<script>/* speed 12-19: start the home's scripts and hero map files now, in parallel (same files, earlier) */
+(function(){try{
+var d=document,h=d.head,q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},mm=function(s){return matchMedia(s).matches;};if(q.get('pre')==='0')return;
+function L(rel,href,as){var l=d.createElement('link');l.rel=rel;l.href=href;if(as){l.as=as;l.crossOrigin='anonymous';}h.appendChild(l);}
+['/js/config.js','/js/place/mount.js','/js/touchpad.js','/_concepts4/F/place/mount.js','/_concepts4/F/dark.js','/js/place/tilt.js','/_concepts4/F/accent.js','/js/world/caps.js'].forEach(function(u){L('modulepreload',u);});
+var PHONE=mm('(max-width: 760px)'),TOUCH=mm('(hover: none), (pointer: coarse)'),MEM=n.deviceMemory,SAVE=c.saveData===true;
+var SMALL=TOUCH&&Math.min(screen.width,screen.height)<600,SLOW=/(^|-)2g$|^3g$/.test(c.effectiveType||'');
+var STILL=d.documentElement.classList.contains('nr-still');
+var LIVE=!STILL&&(!(PHONE||SMALL)||(!SAVE&&!SLOW&&(MEM==null||MEM>=4)&&q.get('phone3d')!=='0'));
+if(!LIVE)return;
+['/_concepts4/F/place/engine.js','/vendor/three/three.module.js','/vendor/three/three.core.js','/vendor/spark/spark.module.js','/js/viewer/scene.js','/js/viewer/layers.js','/js/viewer/assets.js','/js/viewer/util.js','/_concepts4/F/place/path.js','/_concepts4/F/points.js','/_concepts4/F/place/controls.js','/js/place/steps.js','/vendor/three/addons/postprocessing/Pass.js','/js/world/cache.js'].forEach(function(u){L('modulepreload',u);});
+window.__nrPre=Object.fromEntries(['data/places.json','data/maps.json','data/routes.json','js/place/ground.json'].map(function(u){return [u,fetch(u).catch(function(){return null;})];}));
+var LOCAL=/^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(location.hostname),F=q.get('assets');
+var prod=F==='prod'||(F!=='dev'&&!LOCAL),base=prod?'https://huggingface.co/datasets/Pyassahu/xclean-maps/resolve/main/maps_nrs/oak_161206/':location.origin+'/assets/maps/oak_161206/';
+var files=[base+'traj.json',base+'keyframes.json',TOUCH?location.origin+'/data/home/oak_161206_touch_200k.spz':base+'splats_lite.spz'];
+if(prod){var p=d.createElement('link');p.rel='preconnect';p.href='https://huggingface.co';p.crossOrigin='anonymous';h.appendChild(p);}
+var go=function(hit){files.forEach(function(u,i){if(!hit[i])L('preload',u,'fetch');});};
+if(typeof caches!=='undefined'&&window.isSecureContext!==false&&!SAVE){caches.open('nr-maps-v2').then(function(cc){return Promise.all(files.map(function(u){return cc.match(u).then(function(r){return !!r;});}));}).then(go,function(){go([]);});}
+else go([]);
+}catch(e){}})();</script>
 <!-- the v4 sections (8894); F's stage (C's photo + the live site's pull-back); the V12 skin (black, V11 type, one accent) -->
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/v4.css">
@@ -84,7 +104,7 @@
         <div class="nr-dd-panel" id="nr-dd-robot">
           <p class="nr-dd-h">Test robot</p>
           <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
-          <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home.</span></a>
+          <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home and on a street.</span></a>
           <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
         </div>
       </div>
@@ -131,7 +151,7 @@
           <p class="c-eyebrow">A robotics company from India</p>
           <p class="h-name"><span>Necessity</span> <span class="h-name-2">Robotics</span></p>
           <h1 class="h-h1">Building robots to pass the <span class="h-acc">physical Turing test.</span></h1>
-          <p class="h-sub fd-today"><b>Today:</b> an early startup. We released our first work as a proof of concept: open-source software that is built to tell a robot where it is, and how far away things are. It shows what our small team can build. <b>Next:</b> our first robot, to do one paid task from start to end.</p>
+          <p class="h-sub fd-today"><b>Today:</b> an early startup. We released our first work as a proof of concept: open-source software that is built to tell a robot where it is, and how far away things are. It shows what our small team can build. <span class="h-next"><b>Next:</b> our first bimanual robot, two arms of our own design, tested on tasks from real factories.</span></p>
           <div class="h-cta">
             <a class="btn btn--acc h-go" href="explore.html?map=oak_161206&amp;at=117" data-open="">Walk into the place <span aria-hidden="true">&rarr;</span></a>
             <a class="btn h-more" href="#s1">See how <span aria-hidden="true">&darr;</span></a>
@@ -194,9 +214,9 @@
         </div>
         <div class="h4-building fd-next">
           <p class="h4-status-l">Next <span>with our first funders</span></p>
-          <p class="h4-status-t">Our first robot, and one paid task.</p>
-          <p class="fd-s">Four wheels and an arm, running our software. It will do one task for a buyer from start to end: find the objects, pick them up, place them, and try again when a pick fails.</p>
-          <p class="fd-s">Milestone 1: our software and the arm run on the robot. Milestone 2: the task from start to end, measured. Milestone 3: a paid trial for a buyer.</p>
+          <p class="h4-status-t">Our first bimanual robot, tested on real factory tasks.</p>
+          <p class="fd-s">Two arms of our own design that work together, on a wheeled base, running our software. We will train it on tasks taken from real factories, and test it there.</p>
+          <p class="fd-s">Milestone 1: build the arms and record demonstrations. Milestone 2: models that do the tasks, measured. Milestone 3: a supervised trial at a factory. Deployment comes after the tests pass.</p>
           <p class="fd-s">We will publish the result of each milestone, the failures too.</p>
         </div>
         <div class="h4-building fd-later">
@@ -215,41 +235,41 @@
     </div>
   </section>
 
-  <!-- ============ LOW 0, the test robot (December 2026): its 3-D model, one drive, four numbers ============ -->
+  <!-- ============ LOW 1, the test robot, on a street (19 December 2026): one drive, its 3-D model, four numbers ============ -->
   <section class="h4-sec rb-home" id="robot" aria-labelledby="rb-home-h">
     <div class="wrap">
-      <p class="eyebrow">Test robot &middot; December 2026</p>
-      <h2 class="h4-h2" id="rb-home-h" aria-label="LOW zero drives on its own."><span>LOW 0 drives</span> <span>on its own.</span></h2>
-      <p class="h4-lead">LOW 0, &ldquo;Laptop On Wheels, version 0&rdquo;, is our first test robot. It carries a laptop and our stereo camera. Our depth model, nrs-edge, runs on the laptop and finds the free floor. The robot drives into it, stops before obstacles and turns. It does no task yet.</p>
+      <p class="eyebrow">Test robot &middot; 19 December 2026</p>
+      <h2 class="h4-h2" id="rb-home-h" aria-label="LOW one drives on a street."><span>LOW 1 drives</span> <span>on a street.</span></h2>
+      <p class="h4-lead">LOW 1, &ldquo;Laptop On Wheels, version 1&rdquo;, is our second test robot. It carries a laptop and our stereo camera. On 19 December 2026 a person drove it along a street in India. xclean, our SLAM software, ran live on its laptop for the whole drive and never lost tracking. It does no task yet.</p>
       <div class="rb-home-g">
+        <figure class="rb-fig">
+          <video controls muted playsinline preload="metadata" poster="img/robot/low1_street_poster.jpg" width="960" height="540" aria-label="Video, 41 seconds at 2 times speed, no sound, filmed by an action camera: a person drives LOW 1 along a street; a motorcycle passes">
+            <source src="img/robot/low1_street.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Video, 41 s at 2&times; speed, no sound.</b> LOW 1 on a street in India, filmed by a hand-held action camera. We steadied the footage in software and graded its colour.</figcaption>
+        </figure>
         <figure class="fd-hw-fig fd-hw-3d">
-          <div class="fd-arm3d" id="low03d" data-model="data/hw/low0_model.json" data-lines="data/hw/low0_made.f32" data-bought="data/hw/low0_bought.f32">
-            <p class="fd-arm3d-note">The 3-D model of LOW 0 loads here.</p>
+          <div class="fd-arm3d" id="low03d" data-model="data/hw/low1_model.json" data-lines="data/hw/low1_made.f32" data-bought="data/hw/low1_bought.f32">
+            <p class="fd-arm3d-note">The 3-D model of LOW 1 loads here.</p>
             <div class="fd-arm3d-views" role="group" aria-label="View of the 3-D model">
               <button type="button" data-view="angle" aria-pressed="true">Angle</button>
               <button type="button" data-view="side" aria-pressed="false">Side</button>
               <button type="button" data-view="top" aria-pressed="false">Top</button>
             </div>
           </div>
-          <figcaption>Its 3-D model. <span class="when-fine">Drag to turn it.</span><span class="when-touch">Drag sideways to turn it.</span> The chassis is from our CAD file; we measured the other parts from photos.</figcaption>
-        </figure>
-        <figure class="rb-fig">
-          <video controls muted playsinline preload="metadata" poster="img/robot/quad_run5_poster.jpg" width="1000" height="718" aria-label="Video, 18 seconds at 4 times speed, no sound: LOW 0 drives on its own in our office, in four views">
-            <source src="img/robot/quad_run5.mp4" type="video/mp4">
-          </video>
-          <figcaption><b>Video, 18 s at 4&times; speed, no sound.</b> One drive on its own, in our office. Top left: an action camera. Top right: its path, which xclean worked out afterwards from the recording. Bottom: its camera and the depth from nrs-edge.</figcaption>
+          <figcaption>Its 3-D model. <span class="when-fine">Drag to turn it.</span><span class="when-touch">Drag sideways to turn it.</span> The deck, the motor mounts and the camera holder are from our CAD file. We measured the other parts from photos.</figcaption>
         </figure>
       </div>
       <ul class="rb-nums rb-nums--4">
-        <li><b>100 s</b><span>longest drive on its own, no key pressed</span></li>
-        <li><b>10 runs</b><span>on one evening, in our office and in a home</span></li>
-        <li><b>48 ms</b><span>nrs-edge depth for one stereo pair on the robot&rsquo;s laptop</span></li>
-        <li><b>2 falls</b><span>both on a turn close to an obstacle; cause not found yet</span></li>
+        <li><b>7 min 24 s</b><span>on a street, xclean live on the robot</span></li>
+        <li><b>100 %</b><span>xclean tracking, live on the robot, never lost</span></li>
+        <li><b>37 ms</b><span>from a camera frame to its position (median)</span></li>
+        <li><b>0.81 m</b><span>its blind zone: the nearest road its camera sees</span></li>
       </ul>
       <div class="rb-home-cta">
-        <a class="btn btn--acc" href="robot.html">See the robot and its drives <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn" href="explore.html?map=robot_run5">Walk into the 3-D place of this drive <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn" href="simulator.html">Drive it in the simulator <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--acc" href="low1.html">See LOW 1 and its drives <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn rb-sub" href="explore.html?map=low1_outdoor_20261219">Walk into the 3-D place of this street <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn rb-sub" href="robot.html">LOW 0, our first test robot <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -258,7 +278,7 @@
     <div class="wrap">
       <div class="h4-head">
         <h2 class="h4-h2" id="h4-places-h"><span><!-- gen:val:places.count_word -->Nine<!-- /gen:val:places.count_word --> real places.</span> <span>Pick one and walk in.</span></h2>
-        <p class="h4-lead"><span class="when-touch">Tap</span><span class="when-fine">Click</span> a picture, or a point on its path to start there. <b>Real places, not videos.</b></p>
+        <p class="h4-lead"><span class="when-touch">Tap</span><span class="when-fine">Click</span> a picture<span class="v4-lead-path">, or a point on its path to start there</span>. <b>Real places, not videos.</b></p>
       </div>
       <!-- gen:cards -->
       <ul class="v4-cards">

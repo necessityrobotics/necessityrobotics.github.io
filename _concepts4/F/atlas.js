@@ -284,6 +284,16 @@ export async function mountAtlas(root, links, opts = {}) {
         L.el.style.transform = `translate(${x.toFixed(1)}px, ${o.y.toFixed(1)}px)`;
       }
     }
+    // a phone (12-19): a name that would cover a name already placed is hidden; its shape is still a door
+    if (S.W < 761) {
+      const kept = [];
+      for (const L of labels) {
+        if (L.el.hidden) continue;
+        const r = L.el.getBoundingClientRect(), pad = 3;
+        if (kept.some(k => r.left < k.right + pad && r.right > k.left - pad && r.top < k.bottom + pad && r.bottom > k.top - pad)) L.el.hidden = true;
+        else kept.push(r);
+      }
+    }
     if (more) draw();
   }
   root.addEventListener('pointermove', e => {

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
   <title>LOW 1, our second test robot · Necessity Robotics</title>
-  <meta name="description" content="LOW 1 is our second test robot: a laptop on wheels with our stereo camera. On 9 December 2026 it drove on its own in a home, with nrs-edge and, for the first time, xclean live on the robot.">
+  <meta name="description" content="LOW 1 is our second test robot: a laptop on wheels with our stereo camera. On 19 December 2026 a person drove it along a street, with xclean live on the robot. On 9 December 2026 it drove on its own in a home.">
   <link rel="canonical" href="https://necessityrobotics.github.io/low1.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Necessity Robotics">
   <meta property="og:title" content="LOW 1, our second test robot · Necessity Robotics">
-  <meta property="og:description" content="LOW 1 is our second test robot: a laptop on wheels with our stereo camera. On 9 December 2026 it drove on its own in a home, with nrs-edge and, for the first time, xclean live on the robot.">
+  <meta property="og:description" content="LOW 1 is our second test robot: a laptop on wheels with our stereo camera. On 19 December 2026 a person drove it along a street, with xclean live on the robot. On 9 December 2026 it drove on its own in a home.">
   <meta property="og:url" content="https://necessityrobotics.github.io/low1.html">
   <meta property="og:image" content="https://necessityrobotics.github.io/img/robot/share_low1.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -58,7 +58,7 @@
         <div class="nr-dd-panel" id="nr-dd-robot">
           <p class="nr-dd-h">Test robot</p>
           <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
-          <a class="nr-dd-item" href="low1.html" aria-current="page"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home.</span></a>
+          <a class="nr-dd-item" href="low1.html" aria-current="page"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home and on a street.</span></a>
           <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
         </div>
       </div>
@@ -83,12 +83,12 @@
 
 <main id="main" tabindex="-1">
   <header class="phead phead--poster ab-head" data-head-over>
-    <div class="phead-bg" aria-hidden="true"><img src="img/robot/low1_hero.jpg" alt="" width="1600" height="900" decoding="async" fetchpriority="high"></div>
+    <div class="phead-bg" aria-hidden="true"><img src="img/robot/low1_street_hero.jpg" alt="" width="1600" height="900" decoding="async" fetchpriority="high"></div>
     <div class="wrap">
-      <p class="eyebrow">Test robot &middot; 9 December 2026</p>
-      <h1 aria-label="LOW one, our second test robot, drives on its own in a home.">LOW 1, our second test robot, drives on its own in a home.</h1>
-      <p class="lead">LOW 1 means &ldquo;Laptop On Wheels, version 1&rdquo;. It carries a laptop and our stereo camera on larger wheels and a taller camera post than LOW 0. On 9 December 2026 it drove on its own in a home in India. For the first time, xclean, our SLAM software, ran live on one of our robots: it tracked the whole run. It does no task yet. It is a test robot, not a product.</p>
-      <p class="phead-cap"><b>Behind this text</b> LOW 1 just before its run on 9 December 2026, filmed by a phone. Its laptop shows the robot&rsquo;s own control page.</p>
+      <p class="eyebrow">Test robot &middot; 9 and 19 December 2026</p>
+      <h1 aria-label="LOW one, our second test robot, on a street and in a home.">LOW 1, our second test robot, on a street and in a home.</h1>
+      <p class="lead">LOW 1 means &ldquo;Laptop On Wheels, version 1&rdquo;. It carries a laptop and our stereo camera. On 19 December 2026 a person drove it along a street in India for 7 minutes, and xclean, our SLAM software, ran live on its laptop and never lost tracking. On 9 December 2026 it drove on its own in a home. It does no task yet. It is a test robot, not a product.</p>
+      <p class="phead-cap"><b>Behind this text</b> LOW 1 on the street on 19 December 2026, filmed by an action camera.</p>
     </div>
   </header>
 
@@ -96,19 +96,64 @@
     <div class="wrap doc ab-doc">
       <aside class="toc" aria-label="On this page">
         <span class="label">On this page</span>
-        <a href="#numbers">The run in numbers</a><a href="#robot">The robot</a><a href="#drive">Its drive on its own</a><a href="#hand">Driven by hand</a><a href="#place">Its path</a><a href="#new">New since LOW 0</a><a href="#limits">What it is not</a><a href="#next">Next</a>
+        <a href="#street">On a street</a><a href="#eye">Through its camera</a><a href="#map3d">Its 3-D map</a><a href="#learned">What the data shows</a><a href="#robot">The robot</a><a href="#numbers">In a home</a><a href="#drive">Its drive on its own</a><a href="#hand">Driven by hand</a><a href="#place">Its path</a><a href="#new">New since LOW 0</a><a href="#limits">What it is not</a><a href="#next">Next</a>
       </aside>
       <div class="prose">
-        <h2 id="numbers">The run in numbers</h2>
-        <p>One run of 9 minutes, in a home, on 9 December 2026. Every number below is from the robot&rsquo;s own log or from xclean, live on the robot.</p>
+        <h2 id="street">On a street, driven by hand</h2>
+        <p>On 19 December 2026 a person drove LOW 1 along a street in India for 7 minutes 24 seconds, with the arrow buttons of its control page. A second person filmed it with an action camera. xclean ran live on the robot&rsquo;s laptop and the laptop recorded every camera frame.</p>
+        <figure class="rb-fig">
+          <video controls muted playsinline preload="metadata" poster="img/robot/low1_street_poster.jpg" width="960" height="540" aria-label="Video, 41 seconds at 2 times speed, no sound, filmed by an action camera: a person drives LOW 1 along a street; a motorcycle passes">
+            <source src="img/robot/low1_street.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Video, 41 s at 2&times; speed, no sound, filmed by an action camera.</b> The camera was hand-held. We steadied the footage in software and graded its colour.</figcaption>
+        </figure>
         <ul class="rb-nums">
-          <li><b>37 s</b><span>on its own, 6.7 m, until it bumped a chair</span></li>
-          <li><b>100 %</b><span>xclean tracking, live on the robot, for the whole run of 9 minutes (0 frames lost)</span></li>
-          <li><b>0.10 s</b><span>from a camera frame to its xclean position (median; 0.15 s for 95 % of frames)</span></li>
-          <li><b>62 ms</b><span>nrs-edge depth for one stereo pair on the robot&rsquo;s laptop (median)</span></li>
-          <li><b>32.5 m</b><span>the whole run; about 24 m of it driven by hand from a phone</span></li>
-          <li><b>0.34 m</b><span>camera height above the floor, measured by the robot</span></li>
+          <li><b>7 min 24 s</b><span>the run, recorded on the robot&rsquo;s laptop</span></li>
+          <li><b>100 %</b><span>xclean tracking, live on the robot, from the first frame to the last; tracking never lost, 1.2 % of the camera frames skipped</span></li>
+          <li><b>37 ms</b><span>from a camera frame to its xclean position (median; 70 ms for 95 % of frames)</span></li>
+          <li><b>1.2 %</b><span>of the camera frames dropped (107 of 8,873)</span></li>
+          <li><b>30 m</b><span>driven, up to 12.3 m from the start, at about 0.1 m/s</span></li>
+          <li><b>0.81 m</b><span>the nearest road its camera sees: its blind zone (median)</span></li>
         </ul>
+        <p>On this run the laptop ran xclean and the control page only. On 9 December it also ran nrs-edge depth and the driving logic, so the two runs do not compare directly.</p>
+
+        <h2 id="eye">Through its camera</h2>
+        <figure class="rb-fig">
+          <video controls muted playsinline preload="metadata" poster="img/robot/low1_street_eye_poster.jpg" width="1280" height="720" aria-label="Video, about 66 seconds, the speed changes and is shown in each frame, no sound: the robot's camera with boxes, labels and masks on cars, people, motorcycles and a cow; the depth from nrs-edge; a 2-D map with the path from xclean">
+            <source src="img/robot/low1_street_eye.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Video, about 66 s, no sound. The speed changes; each frame shows it.</b> Top left: the robot&rsquo;s camera. RF-DETR-Seg (Apache-2.0, from Roboflow) puts a box, a label and a mask on each object that it finds. Top right: the depth from nrs-edge. Bottom left: a 2-D map from the depth, with the path from xclean. The robot recorded the camera and computed the xclean positions live. We computed the depth, the objects and the 2-D map afterwards on our PC, from that recording.</figcaption>
+        </figure>
+
+        <h2 id="map3d">Its 3-D map</h2>
+        <figure class="rb-fig">
+          <a href="explore.html?map=low1_outdoor_20261219"><img src="img/places/low1_outdoor_20261219.jpg" alt="The street from LOW 1's camera: a road between walls and trees, a white car parked far ahead" width="1280" height="800" loading="lazy" decoding="async"></a>
+          <figcaption>A 3-D map of the street, from the robot&rsquo;s own camera images and its live xclean positions, with depth from nrs-large. It has 2 million Gaussian splats. <a href="explore.html?map=low1_outdoor_20261219">Walk into it in your browser</a>. The map shows the road and the lower parts of the walls. Trees and the sky are soft.</figcaption>
+        </figure>
+        <p>Before we built the map, RF-DETR-Seg marked the people, vehicles and animals in each of the 586 images that the map uses: 1.7 % of the pixels. The map builder does not learn from marked pixels, so the street behind them, seen from other places on the path, fills the gap.</p>
+        <figure class="rb-fig">
+          <img src="img/robot/low1_street_map_masked.jpg" alt="Three pairs of views rendered from the 3-D map. Left, without the masks: a parked white car, the same car further on, and a dark blob in the sky left by a passing rider. Right, with the masks: the road and the houses without them" width="1288" height="1216" loading="lazy" decoding="async">
+          <figcaption>Views rendered from the map, without the masks (left) and with them (right). A parked car does not move, so the builder&rsquo;s own motion check kept it. The masks removed it. The spots where the cars stood are soft, and the shadows of people and vehicles can remain.</figcaption>
+        </figure>
+
+        <h2 id="learned">What the data shows</h2>
+        <div class="rb-run">
+          <h3 class="rb-run-h">A cow walked past</h3>
+          <figure class="rb-fig">
+            <img src="img/robot/low1_street_cow.jpg" alt="Three frames from the robot's camera, about one second apart: the same cow, labelled cow 93 %, then horse 62 %, then elephant 49 %" width="1888" height="400" loading="lazy" decoding="async">
+            <figcaption>The same cow in three frames, 1.2 s and then 4.6 s apart.</figcaption>
+          </figure>
+          <p>At 1 min 27 s a cow walked in front of the robot. RF-DETR-Seg labelled it a cow, at up to 93 %. On other frames it labelled the same cow a horse (62 %) or an elephant (49 %). On one frame it labelled a flare of the sun a frisbee. The model learned from colour photos, but our camera gives grey images. The robot also does not yet compare labels from frame to frame.</p>
+          <p>Over the whole run, the detector found at least one object in 54 % of the frames (one frame each 0.1 s). Cars were in 1,932 of 4,383 frames, people in 405 and motorcycles in 228.</p>
+        </div>
+        <div class="rb-run">
+          <h3 class="rb-run-h">Its blind zone on the road</h3>
+          <figure class="rb-fig">
+            <img src="img/robot/low1_street_blind_zone.png" alt="Chart: the nearest road that the camera sees, every 0.1 s of the run. The line stays near 0.81 m for 7 minutes, just above a dashed line at 0.79 m from geometry" width="1440" height="624" loading="lazy" decoding="async">
+            <figcaption>The nearest road that the camera sees, from the depth at the bottom of each image, every 0.1 s of the run.</figcaption>
+          </figure>
+          <p>The camera cannot see the road closer than 0.81 m in front of the robot (median; 0.78 to 0.84 m for 90 % of the frames). Geometry gives 0.79 m, from the camera height, its tilt and its field of view. An object lower than the camera and closer than this is invisible to the robot. The same depth gives a camera height of 0.345 m. On 9 December the robot measured 0.34 m.</p>
+        </div>
 
         <h2 id="robot">The robot</h2>
         <p>Two 3-D models of LOW 1. Both use the same parts list. The upper deck, the motor mounts and the camera holder come from our CAD file. We measured the other parts from photos, so their sizes are approximate.</p>
@@ -155,6 +200,17 @@
           <li><b>Speed:</b> up to about 0.25 m/s; it turns on the spot at about 60 degrees per second. We measured both from xclean&rsquo;s positions.</li>
         </ul>
 
+        <h2 id="numbers">In a home, in numbers</h2>
+        <p>One run of 9 minutes, in a home, on 9 December 2026. Every number below is from the robot&rsquo;s own log or from xclean, live on the robot.</p>
+        <ul class="rb-nums">
+          <li><b>37 s</b><span>on its own, 6.7 m, until it bumped a chair</span></li>
+          <li><b>100 %</b><span>xclean tracking, live on the robot, for the whole run of 9 minutes; tracking never lost, about half of the camera frames skipped to keep up</span></li>
+          <li><b>0.10 s</b><span>from a camera frame to its xclean position (median; 0.15 s for 95 % of frames)</span></li>
+          <li><b>62 ms</b><span>nrs-edge depth for one stereo pair on the robot&rsquo;s laptop (median)</span></li>
+          <li><b>29 m</b><span>the whole run, from the xclean path (smoothed); about 22 m of it driven by hand from a phone</span></li>
+          <li><b>0.34 m</b><span>camera height above the floor, measured by the robot</span></li>
+        </ul>
+
         <h2 id="drive">Its drive on its own</h2>
         <div class="rb-run" id="auto">
           <h3 class="rb-run-h">37 s on its own, then a chair</h3>
@@ -173,9 +229,9 @@
           </figure>
         </div>
 
-        <h2 id="hand">Driven by hand</h2>
+        <h2 id="hand">Driven by hand in the home</h2>
         <div class="rb-run" id="manual">
-          <h3 class="rb-run-h">About 24 m from a phone</h3>
+          <h3 class="rb-run-h">About 22 m from a phone</h3>
           <p class="rb-run-k">The arrow buttons of the control page &middot; xclean kept tracking</p>
           <figure class="rb-fig">
             <video controls muted playsinline preload="metadata" poster="img/robot/low1_phone_hand_poster.jpg" width="1280" height="720" aria-label="Video, 18 seconds at 2 times speed, no sound: a person drives LOW 1 with the arrow buttons of a control page on a phone">
@@ -204,14 +260,18 @@
         <ul class="ab-list">
           <li><b>It does no task.</b> It has no arm. It only drives and avoids obstacles.</li>
           <li><b>It bumped a chair</b> when it turned on the spot close to it.</li>
-          <li><b>It drove on its own for only 37 s.</b> A person drove it for the rest of the run.</li>
-          <li><b>The laptop dropped half of the camera frames,</b> because it was overloaded. xclean still tracked the whole run.</li>
-          <li><b>One run, one place, no pass mark written before the test.</b> We did not test it for reliability or repeatability.</li>
+          <li><b>It drove on its own for only 37 s,</b> in the home. A person drove it for the rest of that run.</li>
+          <li><b>In the home, the laptop dropped half of the camera frames,</b> because it was overloaded. xclean still tracked the whole run.</li>
+          <li><b>One run in each place, no pass mark written before the tests.</b> We did not test it for reliability or repeatability.</li>
+          <li><b>On the street, a person drove it all the time.</b> It did not drive on its own outdoors.</li>
+          <li><b>xclean used only the camera on the street,</b> not the IMU of the camera.</li>
+          <li><b>The depth, the objects and the 2-D map in the street video were computed afterwards</b> on our PC, not live on the robot.</li>
+          <li><b>The object detector makes mistakes,</b> for example a cow labelled an elephant.</li>
           <li><b>Some sizes are estimates.</b> We did not measure the robot with a tape. The wheel size comes from a photo.</li>
         </ul>
 
         <h2 id="next">Next</h2>
-        <p>LOW 1 is a step to our first robot: four wheels and an arm, for one paid task. In milestone 1 of our first round, xclean and nrs-edge run live on that robot&rsquo;s own computer, with pass marks that we publish before the test.</p>
+        <p>LOW 1 is a step to our first bimanual robot: two arms of our own design, on a wheeled base. In milestone 2 of our first round, xclean and nrs-edge run live on the computer of that wheeled base, with pass marks that we publish before the test.</p>
         <p class="ab-mail"><a class="btn btn--acc" href="robot.html">LOW 0</a> <a class="btn btn--ion" href="investors.html#round">What the round builds</a> <a class="btn" href="nrs-edge.html">nrs-edge</a> <a class="btn" href="xclean.html">xclean</a></p>
       </div>
     </div>

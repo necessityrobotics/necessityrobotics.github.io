@@ -58,7 +58,7 @@
         <div class="nr-dd-panel" id="nr-dd-robot">
           <p class="nr-dd-h">Test robot</p>
           <a class="nr-dd-item" href="robot.html" aria-current="page"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
-          <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home.</span></a>
+          <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home and on a street.</span></a>
           <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
         </div>
       </div>
@@ -152,7 +152,7 @@
           <li>It records every image and every IMU sample. Afterwards, xclean works out its path from the recording, and our map builder turns the same recording into a 3-D place, with depth from nrs-large.</li>
         </ol>
         <p><b>Safety.</b> A person walked with the robot in every run. That person held a keyboard with a cable to the laptop: the long white cable in the videos. One key pauses the robot and one key stops it. The arrow keys drive it by hand. The Raspberry Pi stops the motors by itself when no command arrives for 0.5 s.</p>
-        <p class="fd-note">xclean did not run live on the robot in these runs. It tracked the recordings afterwards. The first live run of xclean on a robot is milestone 1 of our first round.</p>
+        <p class="fd-note">xclean did not run live on LOW 0. It tracked the recordings afterwards. xclean first ran live on a robot on 9 December 2026, on our next test robot, <a href="low1.html">LOW 1</a>.</p>
 
         <h2 id="drives">Its drives</h2>
         <p>Each video has four views. <b>Top left:</b> an action camera or a phone films the robot. <b>Top right:</b> the robot&rsquo;s path from xclean. <b>Bottom:</b> the robot&rsquo;s own camera, and the depth from nrs-edge, computed again from the recording for the video. <b>The bar at the bottom:</b> what the robot decided at that moment, from its log. The long white cable is the cable of the keyboard that a person held beside the robot. Next to each video: the 3-D place that our map builder made from the same run. Walk into it.</p>
@@ -299,7 +299,7 @@
         </ul>
 
         <h2 id="next">Next</h2>
-        <p>LOW 0 is a step to our first robot: four wheels and an arm, for one paid task. In milestone 1 of our first round, xclean and nrs-edge run live on that robot&rsquo;s own computer, with pass marks that we publish before the test.</p>
+        <p>LOW 0 is a step to our first bimanual robot: two arms of our own design, on a wheeled base. In milestone 2 of our first round, xclean and nrs-edge run live on the computer of that wheeled base, with pass marks that we publish before the test.</p>
         <p class="ab-mail"><a class="btn btn--ion" href="investors.html#round">What the round builds</a> <a class="btn" href="nrs-edge.html">nrs-edge</a> <a class="btn" href="xclean.html">xclean</a></p>
       </div>
     </div>
