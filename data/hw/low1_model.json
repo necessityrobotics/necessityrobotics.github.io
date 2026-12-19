@@ -10,10 +10,10 @@
   "made": 4733,
   "bought": 796
  },
- "wheel_d": 115.0,
+ "wheel_d": 100.0,
  "wheel_w": 40.0,
  "track_mm": 276,
  "wheelbase_mm": 150,
  "camera_height_mm": 339,
- "note": "Deck, motor mounts and camera holder from the owner's design file. Wheels, lower plate and bought parts measured from photos. Wheel diameter and the deck height are estimates."
+ "note": "Deck, motor mounts and camera holder from the owner's design file. Wheels, lower plate and bought parts measured from photos. Wheel diameter 100 mm, from the owner. The deck height is an estimate."
 }
