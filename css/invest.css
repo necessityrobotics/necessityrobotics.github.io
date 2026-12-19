@@ -35,3 +35,10 @@
 /* Total row of the budget table. */
 .v12 .fd-t3 tr.iv-total td { color: var(--fg); font-weight: 600; border-bottom: 0; border-top: 1px solid var(--line-3); }
 .v12 .iv-money td:nth-child(2), .v12 .iv-money td:nth-child(3) { white-space: nowrap; }
+
+/* Six milestones: two rows of three, then the next round across the full width. */
+.v12 .iv-tl.iv-tl--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; }
+.v12 .iv-tl.iv-tl--6 > li.iv-tl-next { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+  .v12 .iv-tl.iv-tl--6 { grid-template-columns: 1fr; row-gap: 0; }
+}

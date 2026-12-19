@@ -464,7 +464,14 @@ async function startLive(handle) {
     if (dir.lengthSq() < 1e-6) dir.set(0, 0, -1); else dir.normalize();
     dir.lerp(R.f, ss(ramp(e, 0.3, 0.9))).normalize();                            // high up: one steady heading
     rp.copy(P(a, 0.3 * (1 - e), h)).addScaledVector(dir, -back);
-    T.copy(P(a + LOOK_M * (1 - e) + 6 * e, 0, 1.05 * (1 - e))).lerp(mid, 0.85 * Math.pow(e, 1.6));   // high up: the whole park
+    // high up: the whole park. A phone (portrait) is narrow: aimed at the path, the loop spills off one side, so the
+    // view turns to the middle of the park early and fully (owner 12-20: keep it centred on a phone)
+    const kMid = PHONE ? ss(ramp(e, 0.02, 0.45)) : 0.85 * Math.pow(e, 1.6);
+    if (PHONE) {                                   // and the camera moves behind the middle, so the loop sits square in the frame
+      const kc = ss(ramp(e, 0.15, 0.6));
+      rp.x += (mid.x - dir.x * back - rp.x) * kc; rp.z += (mid.z - dir.z * back - rp.z) * kc;
+    }
+    T.copy(P(a + LOOK_M * (1 - e) + 6 * e, 0, 1.05 * (1 - e))).lerp(mid, kMid);
     R.endTarget.copy(T);                                                          // the eight places start from this view
     // the pointer (desktop): a little parallax round the target, more as the view rises
     if (!REDUCE && (par.x || par.y)) {
