@@ -17,7 +17,7 @@ const gl = wire && !calm ? (wire.getContext('webgl', { antialias: true, alpha: t
 if (stage && gl) {
   root.classList.add('st-on');
   start().catch((e) => { console.warn('[stage]', e); root.classList.remove('st-on'); });
-}
+} else root.classList.remove('st-on');                  // the head script switched it on early: no WebGL here, so back to the still
 
 // The OAK-D Lite in the model (bought parts): box x -49.5..41.5, y 108.3..136.3, z -177.2..-159.6 mm.
 const OAK = { x: -4, y: 122.3, face: -177.2, w: 91, h: 28 };

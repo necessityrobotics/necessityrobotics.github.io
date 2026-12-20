@@ -29,8 +29,9 @@ const PHONE = window.matchMedia('(max-width: 759px)');             // the compac
 // ------------------------------------------------------------------ names, credit, the switcher (from data/places.json)
 $('xp-name').textContent = place.name;
 document.title = `${place.name} · a 3-D place you can walk through · Necessity Robotics`;
-$('xp-count').textContent = `Place ${place.n} of ${place.of}`;
-$('xp-pill').setAttribute('aria-label', `${place.name}. Place ${place.n} of ${place.of}. Change place.`);
+const countWord = place.grp === 'drive' ? 'Drive' : 'Place';
+$('xp-count').textContent = `${countWord} ${place.n} of ${place.of}`;
+$('xp-pill').setAttribute('aria-label', `${place.name}. ${countWord} ${place.n} of ${place.of}. Change place.`);
 const pic = $('xp-pill-pic');
 pic.src = place.still; pic.hidden = false;
 for (const [id, to, word] of [['xp-prev', place.prev, 'Previous'], ['xp-next', place.next, 'Next']]) {

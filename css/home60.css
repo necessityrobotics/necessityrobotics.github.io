@@ -58,3 +58,8 @@ body.v12 .h60 .h-cta .btn--acc:hover { background: #fff; border-color: #fff; col
   body.v12 .h60 .h-id .c-eyebrow { display: flex; }
   .h60 { padding-top: calc(64px + 20px); }
 }
+
+/* 12 places (owner 12-20): two big, two rows of three, then the office and the building site two by two: no lone card */
+@media (min-width: 1000px) {
+  .h4-places .v4-card:nth-child(n+9) { grid-column: span 3; }
+}

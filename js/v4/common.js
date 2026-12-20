@@ -58,10 +58,14 @@ export function loadPlaces() {
     placesP = Promise.all([getJSON('data/places.json'), getJSON('data/maps.json')]).then(([doc, maps]) => {
       const mapOf = Object.fromEntries(maps.maps.map((m) => [m.id, m]));
       const list = doc.places.filter((p) => mapOf[p.id]);
+      // the 12 public places are counted on their own; the robots' drive maps (robot_run*, low1_*) are a second set,
+      // so "Place n of 12" matches the home page and the 3-D places page (owner 12-20)
+      const isDrive = (p) => /^(robot_run|low1_)/.test(p.id);
+      const grp = { place: list.filter((p) => !isDrive(p)), drive: list.filter(isDrive) };
       const places = list.map((p, i) => {
-        const map = mapOf[p.id];
+        const map = mapOf[p.id], g = isDrive(p) ? 'drive' : 'place';
         return {
-          ...p, n: i + 1, of: list.length, own: !!map.own_data, path_m: map.stats.path_m, length: fmtLen(map.stats.path_m),
+          ...p, grp: g, n: grp[g].indexOf(p) + 1, of: grp[g].length, own: !!map.own_data, path_m: map.stats.path_m, length: fmtLen(map.stats.path_m),
           href: exploreHref(p.id), prev: list[(i + list.length - 1) % list.length].id, next: list[(i + 1) % list.length].id, map,
         };
       });
