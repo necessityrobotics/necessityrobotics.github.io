@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e0cf' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f2f5fa'/%3E%3C/svg%3E">
 <script>document.documentElement.dataset.acc = 'trio';(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},s=q.get('still'),k=null;try{k=sessionStorage.getItem('nr-still');}catch(e){}var t=matchMedia('(hover: none), (pointer: coarse)').matches,ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);var et=c.effectiveType||'',slow=c.saveData===true||/(^|-)2g$/.test(et)||(t&&(et==='3g'||(c.downlink>0&&c.downlink<1)));var weak=t&&((n.deviceMemory>0&&n.deviceMemory<=3)||(!ios&&n.hardwareConcurrency>0&&n.hardwareConcurrency<=4));if(s==='1'){d.classList.add('nr-still');d.classList.remove('f-drift');}}catch(e){}})();</script>
-<script>document.documentElement.classList.add('js'); window.__fOpen = '/explore.html'; window.__noAccentBar = true;</script>
-<script>/* before any other script: f-desk (desktop), f-drift (the first picture walks in from the first paint), f-hidden (a background tab holds it). Scroll: the page restores positions itself (manual): each history entry keeps its own position (history.state.fy, saved as the visitor scrolls), so Back and Forward return there, also inside the page; a reload restores nothing and starts at the top, where the first screen walks. */(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),m=function(x){return matchMedia(x).matches;};if(!m('(max-width: 760px)')){d.classList.add('f-desk');if(!m('(prefers-reduced-motion: reduce)')&&q.get('snap')!=='1'&&q.get('ride')!=='0')d.classList.add('f-drift');}var h=function(){d.classList.toggle('f-hidden',document.visibilityState==='hidden');};h();document.addEventListener('visibilitychange',h);if(!('scrollRestoration' in history))return;history.scrollRestoration='manual';var sv=function(){try{var s=history.state;s=s&&typeof s==='object'?Object.assign({},s):{};s.fy=Math.round(scrollY);history.replaceState(s,'');}catch(e){}},tm=0;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(sv,250);},{passive:true});addEventListener('pagehide',sv);var go=function(){var s=history.state;if(s&&typeof s.fy==='number')scrollTo(0,s.fy);};addEventListener('popstate',go);var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward'){addEventListener('DOMContentLoaded',go);addEventListener('load',go);}}catch(e){}})();</script>
+<script>document.documentElement.classList.add('js');</script>
+
 <script type="importmap">
 {"imports":{
   "three":"/vendor/three/three.module.js",
@@ -31,43 +31,23 @@
   "@sparkjsdev/spark":"/vendor/spark/spark.module.js"
 }}
 </script>
-<script>/* speed 12-19: start the home's scripts and hero map files now, in parallel (same files, earlier) */
-(function(){try{
-var d=document,h=d.head,q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},mm=function(s){return matchMedia(s).matches;};if(q.get('pre')==='0')return;
-function L(rel,href,as){var l=d.createElement('link');l.rel=rel;l.href=href;if(as){l.as=as;l.crossOrigin='anonymous';}h.appendChild(l);}
-['/js/config.js','/js/place/mount.js','/js/touchpad.js','/_concepts4/F/place/mount.js','/_concepts4/F/dark.js','/js/place/tilt.js','/_concepts4/F/accent.js','/js/world/caps.js'].forEach(function(u){L('modulepreload',u);});
-var PHONE=mm('(max-width: 760px)'),TOUCH=mm('(hover: none), (pointer: coarse)'),MEM=n.deviceMemory,SAVE=c.saveData===true;
-var SMALL=TOUCH&&Math.min(screen.width,screen.height)<600,SLOW=/(^|-)2g$|^3g$/.test(c.effectiveType||'');
-var STILL=d.documentElement.classList.contains('nr-still');
-var LIVE=!STILL&&(!(PHONE||SMALL)||(!SAVE&&!SLOW&&(MEM==null||MEM>=4)&&q.get('phone3d')!=='0'));
-if(!LIVE)return;
-['/_concepts4/F/place/engine.js','/vendor/three/three.module.js','/vendor/three/three.core.js','/vendor/spark/spark.module.js','/js/viewer/scene.js','/js/viewer/layers.js','/js/viewer/assets.js','/js/viewer/util.js','/_concepts4/F/place/path.js','/_concepts4/F/points.js','/_concepts4/F/place/controls.js','/js/place/steps.js','/vendor/three/addons/postprocessing/Pass.js','/js/world/cache.js'].forEach(function(u){L('modulepreload',u);});
-window.__nrPre=Object.fromEntries(['data/places.json','data/maps.json','data/routes.json','js/place/ground.json'].map(function(u){return [u,fetch(u).catch(function(){return null;})];}));
-var LOCAL=/^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(location.hostname),F=q.get('assets');
-var prod=F==='prod'||(F!=='dev'&&!LOCAL),base=prod?'https://huggingface.co/datasets/Pyassahu/xclean-maps/resolve/main/maps_nrs/oak_161206/':location.origin+'/assets/maps/oak_161206/';
-var files=[base+'traj.json',base+'keyframes.json',TOUCH?location.origin+'/data/home/oak_161206_touch_200k.spz':base+'splats_lite.spz'];
-if(prod){var p=d.createElement('link');p.rel='preconnect';p.href='https://huggingface.co';p.crossOrigin='anonymous';h.appendChild(p);}
-var go=function(hit){files.forEach(function(u,i){if(!hit[i])L('preload',u,'fetch');});};
-if(typeof caches!=='undefined'&&window.isSecureContext!==false&&!SAVE){caches.open('nr-maps-v2').then(function(cc){return Promise.all(files.map(function(u){return cc.match(u).then(function(r){return !!r;});}));}).then(go,function(){go([]);});}
-else go([]);
-}catch(e){}})();</script>
+
 <!-- the v4 sections (8894); F's stage (C's photo + the live site's pull-back); the V12 skin (black, V11 type, one accent) -->
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/v4.css">
 <link rel="stylesheet" href="css/home4.css">
-<link rel="stylesheet" href="css/dark.css">
 <link rel="stylesheet" href="css/x.css">
 <link rel="stylesheet" href="css/ml.css">
 <link rel="stylesheet" href="css/depth.css">
-<link rel="stylesheet" href="/_concepts4/F/place/place.css" data-pl-css="1">
-<link rel="stylesheet" href="/_concepts4/F/c.css">
-<link rel="stylesheet" href="/_concepts4/F/home.css">
-<link rel="stylesheet" href="/_concepts4/F/f.css">
 <link rel="stylesheet" href="css/recolour.css">
 <link rel="stylesheet" href="css/v12.css">
 <link rel="stylesheet" href="css/accent.css">
 <link rel="stylesheet" href="css/fund.css">
 <link rel="stylesheet" href="css/robot.css">
+<link rel="stylesheet" href="css/home60.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="preload" href="data/hw/low1_made.f32" as="fetch" crossorigin>
+<link rel="preload" href="data/hw/low1_bought.f32" as="fetch" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://necessityrobotics.github.io/#org","name":"Necessity Robotics",
@@ -127,68 +107,34 @@ else go([]);
 </header>
 <!-- /gen:header -->
 <main id="main">
-  <section class="h-hero" id="hero" aria-label="Necessity Robotics">
-    <div class="h-stage" id="stage" data-stop="0">
-
-      <div class="h-place" id="place" aria-hidden="true">
-        <picture>
-          <source id="still-p" media="(max-width: 760px)" srcset="/img/places/oak_161206_p.jpg">
-          <img class="pl-still" id="still" src="/_concepts4/F/img/first.jpg" data-place="oak_161206" alt="" fetchpriority="high">
-        </picture>
-      </div>
-      <!-- the first screen: the dark over the place (dark.js; site v4.1's "out of the dark") -->
-      <canvas class="f-dark" id="dark" aria-hidden="true"></canvas>
-      <!-- stops 4 and 5: the eight places, the floating trajectories (atlas.js): names and islands are doors -->
-      <div class="f-atlas-in" id="atlas-in">
-        <canvas class="f-atlas-canvas" aria-hidden="true"></canvas>
-        <div class="f-atlas-labels"></div>
-        <div class="f-atlas-pick" role="dialog" hidden></div>
-      </div>
-      <div class="h-veil" id="veil"></div>
-
-      <div class="h-first" id="first">
-        <div class="h-id">
+  <section class="st" id="hero" aria-label="Necessity Robotics">
+    <div class="st-pin">
+      <canvas class="st-wire" aria-hidden="true"></canvas>
+      <canvas class="st-pov" aria-hidden="true"></canvas>
+      <div class="st-id">
           <p class="c-eyebrow">A robotics company from India</p>
           <p class="h-name"><span>Necessity</span> <span class="h-name-2">Robotics</span></p>
           <h1 class="h-h1">Building robots to pass the <span class="h-acc">physical Turing test.</span></h1>
           <p class="h-sub fd-today"><b>Today:</b> an early startup. We released our first work as a proof of concept: open-source software that is built to tell a robot where it is, and how far away things are. It shows what our small team can build. <span class="h-next"><b>Next:</b> our own actuators and hands, and a bimanual robot built on them.</span></p>
           <div class="h-cta">
             <a class="btn btn--acc h-go" href="explore.html?map=oak_161206&amp;at=117" data-open="">Walk into the place <span aria-hidden="true">&rarr;</span></a>
-            <a class="btn h-more" href="#s1">See how <span aria-hidden="true">&darr;</span></a>
+            <a class="btn h-more" href="#about">See how <span aria-hidden="true">&darr;</span></a>
             <a class="btn fd-inv" href="investors.html">For investors <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
+      <span class="st-cue" aria-hidden="true"></span>
+      <img class="st-still" src="img/home60/low1_eye_moto.jpg" width="1296" height="400" alt="Left: LOW 1's camera view of a motorcycle and its rider, outlined as two objects. Right: the same view as depth." loading="lazy" decoding="async">
+      <div class="st-caps">
+        <div class="st-cap"><p class="c-k">Test robot &middot; 19 December 2026</p><h2>LOW 1 drives on a street.</h2><p>LOW 1, &ldquo;Laptop On Wheels, version 1&rdquo;, is our second test robot. It carries a laptop and our stereo camera.</p></div>
+        <div class="st-cap"><p class="c-k">Depth model &middot; small</p><h2>nrs-edge</h2><p>How far away each point is, in a small model for the computer inside a robot.</p></div>
+        <div class="st-cap"><p class="c-k">RF-DETR-Seg</p><p>RF-DETR-Seg (Apache-2.0, from Roboflow) puts a box, a label and a mask on each object that it finds.</p></div>
+        <div class="st-cap st-cap--end"><ul class="rb-nums rb-nums--4">
+        <li><b>7 min 24 s</b><span>on a street, xclean live on the robot</span></li>
+        <li><b>100 %</b><span>xclean tracking, live on the robot, never lost</span></li>
+        <li><b>37 ms</b><span>from a camera frame to its position (median)</span></li>
+        <li><b>0.81 m</b><span>its blind zone: the nearest road its camera sees</span></li>
+      </ul><p>The robot recorded the camera and computed the xclean positions live. We computed the depth, the objects and the 2-D map afterwards on our PC, from that recording.</p><div class="st-cta"><button class="btn btn--acc" type="button" data-film>LOW 1 drives on a street.</button><a class="btn" href="low1.html">See LOW 1 and its drives <span aria-hidden="true">&rarr;</span></a></div></div>
       </div>
-      <p class="h-hint" id="hint"><span class="h-plate">Plate I &middot; A park path under trees</span><span id="hint-t">Scroll: move along the path, then rise above it.</span><span class="h-look" id="h-look" role="group" aria-label="How to look around" hidden><button class="h-look-b" type="button" data-look="phone" aria-pressed="false" aria-label="Look by moving your phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3" width="9" height="18" rx="1.2"/><path d="M4 9.2a7 7 0 0 0 0 5.6M20 9.2a7 7 0 0 1 0 5.6"/></svg><span>Phone</span></button><button class="h-look-b" type="button" data-look="touch" aria-pressed="false" aria-label="Look by touch only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 11.5V5a1.5 1.5 0 0 1 3 0v5.5m0-1a1.5 1.5 0 0 1 3 0v1.5m0-.5a1.5 1.5 0 0 1 3 0v4a6.5 6.5 0 0 1-6.5 6.5h-.4a6.5 6.5 0 0 1-5-2.4L4.4 15a1.5 1.5 0 0 1 2.3-1.9l2.8 2.6"/></svg><span>Touch</span></button></span></p>
-
-      <div class="h-cap" data-cap="1" id="s1">
-        <p class="c-k">I &middot; The place</p>
-        <h2>One camera. One walk.</h2>
-        <p>A person carried a stereo camera down this path. xclean, our software, tracked it in a real-time replay of the recording. <b>Our depth model</b> worked out the depth. <span class="h-live"><span class="when-fine">Move your mouse: near trees slide past far trees.</span><span class="when-touch">Drag sideways to look around.</span></span></p>
-      </div>
-      <div class="h-cap" data-cap="2">
-        <p class="c-k">II &middot; Pull back</p>
-        <h2>A video cannot leave its camera. This place can.</h2>
-        <p><span class="h-nocl">Scroll to rise above the path. <span class="h-live"><span class="when-fine">Drag to look around.</span><span class="when-touch">Drag sideways to look around.</span></span></span><span class="h-cl">This is the same place, seen from 64 m above the path.</span></p>
-      </div>
-      <div class="h-cap" data-cap="3">
-        <p class="c-k">III &middot; The whole place</p>
-        <h2>227 m of a real park, in 3&#8209;D.</h2>
-        <p><span class="h-cl">Seen from straight above, to scale. </span>Every point comes from the camera's photos. <b>The line is the path xclean tracked.</b> <span class="h-live"><span class="when-fine">Drag to turn the view.</span><span class="when-touch">Drag sideways to turn the view.</span></span></p>
-      </div>
-      <div class="h-cap h-cap--go h-cap--top" data-cap="5">
-        <h2 class="f-go-h">Pick one.</h2>
-        <p class="h-live"><span class="when-fine">Click</span><span class="when-touch">Tap</span> a shape: walk in, or compare its depth, classic vs ML.</p>
-        <p class="h-still h-nocl">Scroll on and pick one.</p>
-        <p class="h-cl">Tap a plate. Walk in, or see its depth.</p>
-        <div class="h-cap-cta">
-          <a class="btn btn--acc" id="go" href="explore.html?map=oak_161206&amp;at=117" data-open="">Walk into the park <span aria-hidden="true">&rarr;</span></a>
-        </div>
-        <p class="f-cap-credit">Soybean places: Source images: The Rosario Dataset, CIFASIS-CONICET, CC BY 4.0.</p>
-      </div>
-
-      <ol class="h-rail" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
-      <p class="h-state" id="state" role="status"></p>
     </div>
   </section>
 
@@ -280,6 +226,17 @@ else go([]);
         <h2 class="h4-h2" id="h4-places-h"><span><!-- gen:val:places.count_word -->Nine<!-- /gen:val:places.count_word --> real places.</span> <span>Pick one and walk in.</span></h2>
         <p class="h4-lead"><span class="when-touch">Tap</span><span class="when-fine">Click</span> a picture<span class="v4-lead-path">, or a point on its path to start there</span>. <b>Real places, not videos.</b></p>
       </div>
+      <ol class="h60-caps">
+          <li><a class="h60-plate-pic" href="explore.html?map=oak_161206&amp;at=117"><img src="img/home60/park_1.jpg" alt="Picture of the 3-D place: A park path under trees" width="720" height="450" loading="lazy" decoding="async"></a><p class="c-k">I &middot; The place</p>
+        <h2>One camera. One walk.</h2>
+        <p>A person carried a stereo camera down this path. xclean, our software, tracked it in a real-time replay of the recording. <b>Our depth model</b> worked out the depth.</p></li>
+          <li><a class="h60-plate-pic" href="explore.html?map=oak_161206&amp;at=117"><img src="img/home60/park_2.jpg" alt="The same park in 3-D, seen from above the path" width="720" height="450" loading="lazy" decoding="async"></a><p class="c-k">II &middot; Pull back</p>
+        <h2>A video cannot leave its camera. This place can.</h2>
+        <p>This is the same place, seen from 64 m above the path.</p></li>
+          <li><a class="h60-plate-pic" href="explore.html?map=oak_161206&amp;at=117"><img src="img/home60/park_3.jpg" alt="The whole park in 3-D, seen from straight above, with the path xclean tracked" width="720" height="450" loading="lazy" decoding="async"></a><p class="c-k">III &middot; The whole place</p>
+        <h2>227 m of a real park, in 3&#8209;D.</h2>
+        <p>Seen from straight above, to scale. Every point comes from the camera's photos. <b>The line is the path xclean tracked.</b></p></li>
+      </ol>
       <!-- gen:cards -->
       <ul class="v4-cards">
         <li class="v4-card" data-place="oak_161206">
@@ -508,7 +465,24 @@ else go([]);
 <script type="module" src="js/v4/route-door.js"></script>
 <script type="module" src="js/home4.js"></script>
 <script type="module" src="js/depth.js"></script>
-<script type="module" src="/_concepts4/F/home.js"></script>
 <script type="module" src="js/low0.js"></script>
+<dialog class="h60-dlg" id="h60-dlg" aria-label="LOW 1 drives on a street.">
+  <form method="dialog"><button class="h60-x" aria-label="Close">&times;</button></form>
+  <video id="h60-fv" controls playsinline preload="none" width="1080" height="1350"></video>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('h60-dlg'), fv = document.getElementById('h60-fv');
+  document.querySelectorAll('[data-film]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!fv.src) { fv.poster = 'img/home60/low1_street_film_poster.jpg'; fv.src = 'img/home60/low1_street_film.mp4'; }
+      if (d.showModal) { d.showModal(); var p = fv.play(); if (p && p.catch) p.catch(function () {}); } else location.href = 'img/home60/low1_street_film.mp4';
+    });
+  });
+  d.addEventListener('close', function () { fv.pause(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
+<script type="module" src="js/home60/stage.js"></script>
 </body>
 </html>

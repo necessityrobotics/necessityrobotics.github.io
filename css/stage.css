@@ -1,0 +1,69 @@
+/* Home first screen + scroll scene (12-20). The live site's colours: black, bone (--acc), Sitka headings.
+   Without the scene (no WebGL, reduced motion, no script) the same content stands as a plain, static first screen. */
+
+/* ---- static first (no scene) ---- */
+.st { position: relative; }
+.st-pin { position: relative; }
+.st-wire, .st-pov, .st-cue { display: none; }
+.st-id { max-width: 860px; margin: 0 auto; padding: calc(64px + clamp(48px, 10vh, 120px)) 24px clamp(40px, 8vh, 88px); text-align: center; }
+.st-id .c-eyebrow { display: inline-flex; align-items: center; gap: 16px; margin: 0 0 22px; font: 500 12.5px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--fg-3, #a6a6a6); }
+.st-id .c-eyebrow::before, .st-id .c-eyebrow::after { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .6; }
+.st-id .h-name { margin: 0; font: 600 clamp(54px, 8.4vw, 124px)/.96 var(--display); letter-spacing: -.022em; color: var(--fg, #f4f4f4); }
+.st-id .h-name-2 { font-style: italic; font-weight: 500; }
+.st-id .h-h1 { margin: 26px auto 0; font: 600 clamp(22px, 2.3vw, 32px)/1.22 var(--display); max-width: 24ch; }
+.st-id .h-acc { font-style: italic; color: var(--acc, #e8e0cf); }
+.st-id .h-sub { margin: 18px auto 0; max-width: 54ch; font-size: 17px; line-height: 1.62; color: var(--fg-2, #cdcdcd); }
+body.v12 .st-id .h-sub b { color: var(--fg, #f4f4f4); font-weight: 600; }
+.st-id .h-next { display: block; margin-top: 6px; }
+.st-id .h-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+body.v12 .st-id .h-cta .btn--acc { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+body.v12 .st-id .h-cta .btn--acc:hover { background: #fff; border-color: #fff; color: #000; }
+.st-still { display: block; width: min(1200px, calc(100% - 48px)); height: auto; margin: 0 auto; border-radius: 10px; }
+.st-caps { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 28px; }
+.st-cap .c-k { margin: 0 0 8px; font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-3, #a6a6a6); }
+.st-cap h2 { margin: 0 0 8px; font: 500 clamp(26px, 3vw, 40px)/1.1 var(--display); }
+.st-cap p { margin: 0; max-width: 56ch; color: var(--fg-2, #cdcdcd); font-size: 17px; }
+.st-cap .rb-nums { margin: 0 0 18px; }
+.st-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+body.v12 .st-cta .btn--acc { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+
+/* ---- the scene ---- */
+.st-on .st { height: 400vh; height: 400svh; }
+.st-on .st-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
+.st-on .st-wire, .st-on .st-pov { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-on .st-pov { opacity: 0; transition: opacity .25s; }
+.st-on .st-still { display: none; }
+.st-on .st-id { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; padding: 64px 24px 0; z-index: 2; will-change: opacity, transform; }
+.st-on .st-id::before { content: ""; position: absolute; inset: -12% -20%; z-index: -1; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,.18) 65%, transparent); pointer-events: none; }
+.st-on .st-cue { display: block; position: absolute; left: 50%; bottom: 26px; width: 22px; height: 34px; margin-left: -11px; border: 1.5px solid rgba(244,244,244,.45); border-radius: 12px; z-index: 2; }
+.st-on .st-cue::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--acc, #e8e0cf); animation: st-cue 1.8s ease-in-out infinite; }
+@keyframes st-cue { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(10px); opacity: .2; } }
+
+.st-on .st-caps { position: absolute; inset: auto 0 0 0; max-width: none; padding: 0; display: block; z-index: 2; pointer-events: none; }
+.st-on .st-cap { position: absolute; left: clamp(20px, 5vw, 72px); right: clamp(20px, 5vw, 72px); bottom: clamp(28px, 7vh, 72px); max-width: 600px;
+  opacity: 0; transform: translateY(14px); }
+.st-on.st-live .st-cap { transition: opacity .45s ease, transform .45s ease; }   /* no fade before the first frame: no caption flash at load */
+.st-on .st-cap.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.st-on .st-cap { text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+.st-on .st-cap p { color: #e6e6e6; }
+.st-on .st-cap--end { max-width: 900px; }
+.st-on .st-cap--end .rb-nums { gap: 10px 28px; }
+
+/* phones and tall screens: the robot view sits across the width, the words below it */
+@media (max-aspect-ratio: 11/10) {
+  .st-on .st-cap { bottom: max(24px, 4vh); }
+}
+@media (max-width: 600px) {
+  .st-id .h-sub { font-size: 15.5px; }
+  .st-id .h-cta .btn { flex: 1 1 auto; justify-content: center; }
+  .st-on .st-cap h2 { font-size: 26px; }
+  .st-on .st-cap p { font-size: 15.5px; }
+  .st-on .st-cap--end .rb-nums { grid-template-columns: 1fr 1fr; }
+  .st-on .st-cap--end .rb-nums span { font-size: 12.5px; }
+}
+
+/* fund.css hides the "Next:" line on phones; it is half of who we are, so it stays */
+@media (max-width: 760px) { body.v12 .st-id .h-next { display: block; } }
+body.v12 .st-cap .c-k { font: 500 12px/1.4 var(--mono); letter-spacing: .2em; }
+@media (max-width: 600px) { body.v12 .st-cap .c-k { font-size: 11px; letter-spacing: .14em; } }
+
