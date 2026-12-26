@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <title>Our humanoid, in design · Necessity Robotics</title>
+  <meta name="description" content="Our own humanoid design: its actuators, its hands and its body, designed in-house. A film from our physics simulation. It is not built yet.">
+  <link rel="canonical" href="https://necessityrobotics.github.io/humanoid.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Necessity Robotics">
+  <meta property="og:title" content="Our humanoid, in design · Necessity Robotics">
+  <meta property="og:description" content="Our own humanoid design: its actuators, its hands and its body, designed in-house. A film from our physics simulation. It is not built yet.">
+  <meta property="og:url" content="https://necessityrobotics.github.io/humanoid.html">
+  <meta property="og:image" content="https://necessityrobotics.github.io/img/humanoid/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Computer picture of our humanoid design, walking. Not built.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e0cf' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f2f5fa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/v4.css">
+  <link rel="stylesheet" href="css/pages4.css">
+  <link rel="stylesheet" href="css/x.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","@sparkjsdev/spark":"./vendor/spark/spark.module.js"}}</script>
+  <script type="module" src="js/v4/common.js"></script>
+  <script type="module" src="js/x.js"></script>
+  <script type="module" src="js/site.js"></script>
+<script>document.documentElement.dataset.acc = 'trio';(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),n=navigator,c=n.connection||{},s=q.get('still'),k=null;try{k=sessionStorage.getItem('nr-still');}catch(e){}var t=matchMedia('(hover: none), (pointer: coarse)').matches,ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);var et=c.effectiveType||'',slow=c.saveData===true||/(^|-)2g$/.test(et)||(t&&(et==='3g'||(c.downlink>0&&c.downlink<1)));var weak=t&&((n.deviceMemory>0&&n.deviceMemory<=3)||(!ios&&n.hardwareConcurrency>0&&n.hardwareConcurrency<=4));if(s==='1'){d.classList.add('nr-still');d.classList.remove('f-drift');}}catch(e){}})();</script>
+<link rel="stylesheet" href="css/recolour.css">
+<link rel="stylesheet" href="css/v12.css">
+<link rel="stylesheet" href="css/accent.css">
+<link rel="stylesheet" href="css/fund.css">
+<link rel="stylesheet" href="css/robot.css">
+<link rel="stylesheet" href="css/humanoid.css">
+</head>
+<body class="ab v12">
+<a class="skip" href="#main">Skip to content</a>
+<!-- gen:header -->
+<header class="v4-head nr-head">
+  <div class="wrap v4-head-in">
+    <a class="wordmark v4-wordmark" href="./" aria-label="Necessity Robotics, home">Necessity <i>Robotics</i></a>
+    <nav class="v4-nav nr-nav" id="v4-nav" aria-label="Main">
+      <div class="nr-dd" data-dd="products">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-products">Open source<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel nr-dd-panel--2 fd-dd3" id="nr-dd-products">
+          <p class="nr-dd-h">Open source</p>
+          <a class="nr-dd-item nr-dd-item--path" href="xclean.html"><span class="nr-dd-k">Live SLAM</span><span class="nr-dd-n">xclean</span><span class="nr-dd-t">Tells a robot where it is, from a stereo camera.</span><span class="nr-dd-s">Open source &middot; Apache-2.0</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="depth.html"><span class="nr-dd-k">Depth model &middot; large</span><span class="nr-dd-n">nrs-large</span><span class="nr-dd-t">How far away each point is, from two camera photos. Our larger, more exact model.</span><span class="nr-dd-s">57 million parameters &middot; Free download</span></a>
+          <a class="nr-dd-item nr-dd-item--ml" href="nrs-edge.html"><span class="nr-dd-k">Depth model &middot; small</span><span class="nr-dd-n">nrs-edge</span><span class="nr-dd-t">How far away each point is, in a small model for the computer inside a robot.</span><span class="nr-dd-s">6 million parameters &middot; Free download</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="maps.html">3-D places</a>
+      <div class="nr-dd" data-dd="robot">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Robots<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-robot">
+          <p class="nr-dd-h">Robots</p>
+          <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
+          <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home and on a street.</span></a>
+          <a class="nr-dd-item" href="humanoid.html" aria-current="page"><span class="nr-dd-n">Humanoid</span><span class="nr-dd-t">Our own design, in simulation. Not built yet.</span></a>
+          <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
+        </div>
+      </div>
+      <div class="nr-dd" data-dd="research">
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-research">Research<span class="nr-chev" aria-hidden="true"></span></button>
+        <div class="nr-dd-panel" id="nr-dd-research">
+          <p class="nr-dd-h">Research</p>
+          <a class="nr-dd-item" href="results.html"><span class="nr-dd-n">Results</span><span class="nr-dd-t">Every route and every loss, in one table.</span></a>
+          <a class="nr-dd-item" href="paper.html"><span class="nr-dd-n">Paper</span><span class="nr-dd-t">The method and the test protocol.</span></a>
+        </div>
+      </div>
+      <a class="nr-a" href="about.html">About</a>
+      <a class="nr-a" href="investors.html">Investors</a>
+      <a class="nr-a" href="about.html#join">Join us</a>
+      <a class="nr-a nr-a--contact" href="about.html#contact">Contact</a>
+    </nav>
+    <a class="nr-cta" href="about.html#contact">Contact</a>
+    <button class="v4-menu-btn" type="button" aria-expanded="false" aria-controls="v4-nav"><span class="v4-menu-ico" aria-hidden="true"></span><span class="v4-menu-txt">Menu</span></button>
+  </div>
+</header>
+<!-- /gen:header -->
+
+<main id="main" tabindex="-1">
+  <header class="phead phead--poster ab-head hu-head" data-head-over>
+    <div class="wrap">
+      <p class="eyebrow">In design &middot; simulation only</p>
+      <h1>Our own humanoid, in design.</h1>
+      <p class="lead">We design the actuators, the hands and the body in-house, as one machine. We test the robot in a physics simulation. It is not built yet.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight hu-cad" id="film" aria-labelledby="hu-cad-h">
+    <div class="wrap">
+      <h2 id="hu-cad-h">See it walk.</h2>
+      <p class="lead">One film of 47 seconds shows the robot, a hand and the actuators from different sides.</p>
+      <figure class="rb-fig hu-film">
+          <video controls muted playsinline preload="metadata" poster="img/humanoid/film_poster.jpg" width="1920" height="1080" aria-label="Film, 47 seconds, no sound, made on a computer: the humanoid walks through a dark hall; the camera passes its head, its feet and its chest and goes around it; a hand closes and opens; then three linear and four rotary actuators move; at the end the robot walks towards the camera">
+            <source src="img/humanoid/film_1080.mp4" type="video/mp4" media="(min-width: 900px)">
+            <source src="img/humanoid/film_720.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Film, 47 s, no sound. Computer simulation, not built.</b> The walk comes from our physics simulator. The hall, the light and the camera are computer graphics. The hands are simplified for the film and do not have their true proportions. &copy; 2026 Necessity Robotics. All rights reserved.</figcaption>
+        </figure>
+      <ul class="hu-shots">
+        <li><figure><img src="img/humanoid/shot_walk.jpg" alt="Computer picture: the whole robot walks, seen from the front and the side" width="1600" height="900" loading="lazy" decoding="async"><figcaption>The whole robot, walking</figcaption></figure></li>
+        <li><figure><img src="img/humanoid/shot_chest.jpg" alt="Computer picture: chest, shoulders and arms of the robot, matte black with gold parts" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Chest and shoulders</figcaption></figure></li>
+      </ul>
+      <p class="hu-note">Computer pictures. Not built. They show the outside only. We simplified the shapes of the hands and the actuators and changed their proportions, so do not measure them. <a href="rights.html">Who owns these designs</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap doc ab-doc">
+      <aside class="toc" aria-label="On this page">
+        <span class="label">On this page</span>
+        <a href="#film">The film</a><a href="#robot">The robot</a><a href="#linear">Linear actuators</a><a href="#rotary">Rotary actuators</a><a href="#hands">The hands</a><a href="#tests">Test results</a><a href="#limits">What it is not</a><a href="#rights">Rights</a><a href="#next">Next</a>
+      </aside>
+      <div class="prose">
+        <h2 id="robot">The robot</h2>
+        <ul class="rb-nums hu-page-nums">
+          <li><b>27</b><span>joints in the body, on actuators of our own design</span></li>
+          <li><b>78 kg</b><span>calculated mass, hands included; the battery and the computer are assumed</span></li>
+          <li><b>1.7 m</b><span>approximate height</span></li>
+        </ul>
+        <figure class="rb-fig"><img src="img/humanoid/head.jpg" alt="Computer picture of the head: a small dark screen shows two bright eyes and a voice line behind two gold guard bars" width="1600" height="900" loading="lazy" decoding="async"><figcaption><b>Computer picture. Not built.</b> A small screen shows its eyes and its voice. It does not talk yet.</figcaption></figure>
+        <p>Since the first design we made the actuators tougher against hard stops and added rubber stops, cooling fans and an emergency stop button. This made the robot about 5 kg heavier.</p>
+
+        <h2 id="linear">Linear actuators</h2>
+        <p>A linear actuator pushes and pulls like a muscle. We designed three sizes. A faster version of the large size, with 5,150 N, moves the hips and the knees.</p>
+        <ul class="hu-cards"><li class="hu-card"><img src="img/humanoid/linear-s.jpg" alt="Computer picture of the linear actuator, small" width="960" height="600" loading="lazy" decoding="async"><h3>Linear actuator, small</h3><dl><div><dt>Short push or pull</dt><dd>500 N</dd></div><div><dt>Rod travel</dt><dd>50 mm</dd></div><div><dt>Mass</dt><dd>0.48 kg</dd></div></dl></li><li class="hu-card"><img src="img/humanoid/linear-m.jpg" alt="Computer picture of the linear actuator, medium" width="960" height="600" loading="lazy" decoding="async"><h3>Linear actuator, medium</h3><dl><div><dt>Short push or pull</dt><dd>3,900 N</dd></div><div><dt>Rod travel</dt><dd>80 mm</dd></div><div><dt>Mass</dt><dd>1.44 kg</dd></div></dl></li><li class="hu-card"><img src="img/humanoid/linear-l.jpg" alt="Computer picture of the linear actuator, large" width="960" height="600" loading="lazy" decoding="async"><h3>Linear actuator, large</h3><dl><div><dt>Short push or pull</dt><dd>8,000 N</dd></div><div><dt>Rod travel</dt><dd>80 mm</dd></div><div><dt>Mass</dt><dd>2.75 kg</dd></div></dl></li></ul>
+
+        <h2 id="rotary">Rotary actuators</h2>
+        <p>A rotary actuator turns a joint. We designed four sizes. The elbow got its own size.</p>
+        <ul class="hu-cards hu-cards--4"><li class="hu-card"><img src="img/humanoid/rotary-s.jpg" alt="Computer picture of the rotary actuator, small" width="960" height="600" loading="lazy" decoding="async"><h3>Rotary actuator, small</h3><dl><div><dt>Short peak torque</dt><dd>36 Nm</dd></div><div><dt>Longer work, with a fan</dt><dd>about 14 Nm</dd></div><div><dt>Mass</dt><dd>0.69 kg</dd></div></dl></li><li class="hu-card"><img src="img/humanoid/rotary-e.jpg" alt="Computer picture of the rotary actuator, elbow" width="960" height="600" loading="lazy" decoding="async"><h3>Rotary actuator, elbow</h3><dl><div><dt>Short peak torque</dt><dd>70 Nm</dd></div><div><dt>Longer work, with a fan</dt><dd>about 26 Nm</dd></div><div><dt>Mass</dt><dd>0.93 kg</dd></div></dl></li><li class="hu-card"><img src="img/humanoid/rotary-m.jpg" alt="Computer picture of the rotary actuator, medium" width="960" height="600" loading="lazy" decoding="async"><h3>Rotary actuator, medium</h3><dl><div><dt>Short peak torque</dt><dd>113 Nm</dd></div><div><dt>Longer work, with a fan</dt><dd>about 48 Nm</dd></div><div><dt>Mass</dt><dd>1.66 kg</dd></div></dl></li><li class="hu-card"><img src="img/humanoid/rotary-l.jpg" alt="Computer picture of the rotary actuator, large" width="960" height="600" loading="lazy" decoding="async"><h3>Rotary actuator, large</h3><dl><div><dt>Short peak torque</dt><dd>204 Nm</dd></div><div><dt>Longer work, with a fan</dt><dd>about 55 Nm</dd></div><div><dt>Mass</dt><dd>2.46 kg</dd></div></dl></li></ul>
+        <p>&ldquo;Longer work&rdquo; is the torque that the actuator can give while it turns at half speed for a long time, with a small fan, in a room at 35 &deg;C. We calculated it with an assumed heat path.</p>
+
+        <h2 id="hands">The hands</h2>
+        <figure class="rb-fig"><img src="img/humanoid/hand.jpg" alt="Computer picture: a dark robot hand with three fingers and a thumb, half closed, in front of a black background" width="1600" height="900" loading="lazy" decoding="async"><figcaption><b>Computer picture. Not built.</b> A simplified shape. It does not have the true proportions of our hand.</figcaption></figure>
+        <p>We design our own hands. The real design is confidential, so the pictures and the film show a simplified shape. The test results below come from the real design, in simulation.</p>
+
+        <h2 id="tests">Test results</h2>
+        <p>All these results are from simulation. We wrote the pass rules before the final tests and we keep the failed results.</p>
+        <h3>The actuators</h3>
+        <figure class="hu-prog"><figcaption><b>Load in a sudden stop</b><span>The joint stops at once from 90 % of its top speed. Share of the allowed limit, worst size. Lower is better. The thin line is the limit.</span></figcaption><ul><li><p>Rotary actuators</p><div class="hu-bar is-old"><span>First design</span><div class="hu-trk"><i class="hu-lim" style="left:23.8%"></i><i style="width:100.0%"></i></div><b>420 %</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i class="hu-lim" style="left:23.8%"></i><i style="width:23.1%"></i></div><b>97 %</b></div></li><li><p>Linear actuators</p><div class="hu-bar is-old"><span>First design</span><div class="hu-trk"><i class="hu-lim" style="left:23.8%"></i><i style="width:46.7%"></i></div><b>196 %</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i class="hu-lim" style="left:23.8%"></i><i style="width:21.4%"></i></div><b>90 %</b></div></li></ul></figure>
+        <figure class="hu-prog"><figcaption><b>Top speed of the joints</b><span>Degrees in one second, without load. Higher is better.</span></figcaption><ul><li><p>Elbow</p><div class="hu-bar is-old"><span>First design</span><div class="hu-trk"><i style="width:46.2%"></i></div><b>178&deg;/s</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:100.0%"></i></div><b>385&deg;/s</b></div></li><li><p>Turn of the hip and the waist</p><div class="hu-bar is-old"><span>First design</span><div class="hu-trk"><i style="width:46.2%"></i></div><b>178&deg;/s</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:80.0%"></i></div><b>308&deg;/s</b></div></li><li><p>Knee</p><div class="hu-bar is-old"><span>First design</span><div class="hu-trk"><i style="width:60.3%"></i></div><b>232&deg;/s</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:76.1%"></i></div><b>293&deg;/s</b></div></li></ul></figure>
+        <p>The new actuators are 10 to 22 % heavier than the first ones. In some extreme cases the load still goes over the limit, for example when the small linear actuator carries a heavy limb and hits a hard object at full speed. Only a test on real parts can show the true friction, wear and heat.</p>
+        <h3>The hand</h3>
+        <figure class="hu-prog"><figcaption><b>Objects held by the hand</b><span>Share of tries. Higher is better.</span></figcaption><ul><li><p>41 objects that we used for the design</p><div class="hu-bar is-old"><span>First method</span><div class="hu-trk"><i style="width:83.0%"></i></div><b>83 %</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:90.0%"></i></div><b>90 %</b></div></li><li><p>Ten new thin, flat objects near a table edge</p><div class="hu-bar is-old"><span>First method</span><div class="hu-trk"><i style="width:43.0%"></i></div><b>43 %</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:92.0%"></i></div><b>92 %</b></div></li><li><p>Ten new thin, flat objects, no table edge near</p><div class="hu-bar is-old"><span>First method</span><div class="hu-trk"><i style="width:51.0%"></i></div><b>51 %</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:79.0%"></i></div><b>79 %</b></div></li></ul></figure>
+        <p>Each number is the share of tries in which the simulated hand lifted the object and kept it. On 26 more objects that we did not use for the design, it held 84 %. We added errors in position, friction and grip force. The shape of the hand stayed the same; the way it grips got better. The program knows the shape of each object; a real robot must see it first. The last test did not pass our own rule: the mean got better, but one of the ten objects got worse. A key that lies against a wall still fails, and a small steel plate stays in the hand in only about 45 % of the tries.</p>
+        <h3>The body, walking</h3>
+        <ul class="rb-nums hu-four">
+          <li><b>0.95 m/s</b><span>walking speed, like a slow human walk</span></li><li><b>100 of 100</b><span>walks on a flat floor stayed up</span></li><li><b>100 of 100</b><span>stayed up on a 4&deg; slope with pushes of 200 N</span></li><li><b>53 of 56</b><span>walks of one minute stayed up, with pushes of 300 N</span></li>
+        </ul>
+        <figure class="hu-prog"><figcaption><b>Walks that stayed up when we pushed the robot</b><span>Out of 100 walks. Higher is better.</span></figcaption><ul><li><p>Pushes of 300 N</p><div class="hu-bar is-old"><span>Earlier walk</span><div class="hu-trk"><i style="width:84.0%"></i></div><b>84</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:98.0%"></i></div><b>98</b></div></li><li><p>Pushes of 500 N</p><div class="hu-bar is-old"><span>Earlier walk</span><div class="hu-trk"><i style="width:57.0%"></i></div><b>57</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:94.0%"></i></div><b>94</b></div></li><li><p>Pushes of 700 N</p><div class="hu-bar is-old"><span>Earlier walk</span><div class="hu-trk"><i style="width:45.0%"></i></div><b>45</b></div><div class="hu-bar is-now"><span>Now</span><div class="hu-trk"><i style="width:87.0%"></i></div><b>87</b></div></li></ul></figure>
+        <p>Each test has 100 walks of 12 s; only the one-minute test has 56 walks. A push lasts 0.12 s and comes from a random side. We also found a fault in our own simulator: the two legs could pass through each other. We corrected it, trained the walk again and repeated the tests. The numbers here are all from the corrected simulator. When a push is strong, the legs still touch at times.</p>
+
+        <h2 id="limits">What it is not</h2>
+        <ul class="ab-list">
+          <li><b>It is not built.</b> No part of it exists yet.</li>
+          <li><b>It only walks straight.</b> It does not start, stop, turn or do a task.</li>
+          <li><b>The simulated controller knows its exact position and speed.</b> A real robot must measure them, with errors.</li>
+          <li><b>The design is not ready to build.</b> We must still finish it, its safety parts included.</li>
+          <li><b>The strength, the forces and the mass are calculated.</b> The battery and the computer are assumed parts. We did not test wear, vibration or repeated loads.</li>
+          <li><b>Not every part is ours.</b> The design also uses parts of other makers.</li>
+        </ul>
+
+        <h2 id="rights">Rights</h2>
+        <p><b>&copy; 2026 Necessity Robotics. All rights reserved.</b> The pictures, the film and the text on this page are not open source. You may look at them here. You may not copy, build, change, sell or train models on them without our written permission. Our released software keeps its own open licence. <a href="rights.html">Read the full notice</a></p>
+
+        <h2 id="next">Next</h2>
+        <p>The actuators and the hands come first, because every robot that we want to build needs them. We will measure the real parts against these calculations and publish the difference. The full humanoid is a later aim, not a part of our first round.</p>
+        <p class="ab-mail"><a class="btn btn--acc" href="investors.html#round">What the round builds</a> <a class="btn" href="low1.html">LOW 1, our test robot</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- gen:footer -->
+<footer class="foot v4-foot">
+  <div class="wrap">
+    <p><span>&copy; 2026 Necessity Robotics</span><span class="dot" aria-hidden="true">&middot;</span><a href="about.html">About</a><span class="dot" aria-hidden="true">&middot;</span><a href="about.html#join">Join us</a><span class="dot" aria-hidden="true">&middot;</span><a href="mailto:necessityrobotics@gmail.com">necessityrobotics@gmail.com</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://github.com/necessityrobotics">GitHub</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://www.linkedin.com/company/necessity-robotics" rel="me">LinkedIn</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://www.youtube.com/@necessityrobotics" rel="me">YouTube</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://x.com/necessityrobo" rel="me">X</a><span class="dot" aria-hidden="true">&middot;</span><a href="maps.html">3-D places</a><span class="dot" aria-hidden="true">&middot;</span><a href="robot.html">Test robot</a><span class="dot" aria-hidden="true">&middot;</span><a href="simulator.html">Simulator</a><span class="dot" aria-hidden="true">&middot;</span><a href="credits.html">Data credits</a></p>
+    <p class="fd-legal">Private limited company, registered in India. Humanoid, hand and actuator designs: &copy; 2026 Necessity Robotics, all rights reserved. <a href="rights.html">Design rights</a></p>
+  </div>
+</footer>
+<!-- /gen:footer -->
+</body>
+</html>

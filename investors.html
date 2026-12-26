@@ -55,11 +55,12 @@
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
       <div class="nr-dd" data-dd="robot">
-        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Robots<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-robot">
-          <p class="nr-dd-h">Test robot</p>
+          <p class="nr-dd-h">Robots</p>
           <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
           <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home and on a street.</span></a>
+          <a class="nr-dd-item" href="humanoid.html"><span class="nr-dd-n">Humanoid</span><span class="nr-dd-t">Our own design, in simulation. Not built yet.</span></a>
           <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
         </div>
       </div>
@@ -392,7 +393,7 @@
           <li><b>We have not hired yet.</b> Today the team is the two founders. The five specialists join with this round. No co-founder from these fields has joined yet.</li>
           <li><b>The models that guide the arms do not exist yet.</b> We have recorded no demonstration. We will train them in this round.</li>
           <li><b>The tasks are not chosen yet.</b> We have not yet talked with buyers. Milestone 1 includes at least 10 buyer talks.</li>
-          <li><b>Our actuators, hands and robot are a plan.</b> We have not designed them yet, apart from our arm prototype. We have not bought the test cell yet.</li>
+          <li><b>Our actuators, hands and robot are not built.</b> We have designed first versions and tested them only <a href="humanoid.html">in a computer simulation</a>. These designs are not ready to build. We have not bought the test cell yet.</li>
           <li><b>xclean has run live on a robot in two published runs,</b> both on LOW 1: for 9 minutes in a home on 9 December 2026, and for 7 minutes on a street on 19 December 2026, with the robot driven by hand. Before that, a person carried the camera indoors on 28 November 2026; on that laptop xclean skipped 38.7 % of the images. Our other tests on moving routes are real-time replays of recordings.</li>
           <li><b>xclean is not more accurate than the two published systems we compared it with,</b> ORB-SLAM3 and OKVIS2-X. On the routes that we kept out of development, it was worse more often than better. Every route and every loss is on the <a href="results.html">Results</a> page.</li>
           <li><b>nrs-large is slow:</b> <!-- gen:val:model.s_per_view -->0.28<!-- /gen:val:model.s_per_view --> s per photo pair on one RTX 5090. We use it after a recording, not live. On one other public set it scored worse than the published result for the same design.</li>

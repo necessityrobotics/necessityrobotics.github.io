@@ -62,6 +62,7 @@
   "alternateName":"NecessityRobotics","url":"https://necessityrobotics.github.io/",
   "publisher":{"@id":"https://necessityrobotics.github.io/#org"}}]}
 </script>
+<link rel="stylesheet" href="css/humanoid.css">
 </head>
 <body class="v12">
 <a class="skip" href="#places">Skip to the places</a>
@@ -81,11 +82,12 @@
       </div>
       <a class="nr-a" href="maps.html">3-D places</a>
       <div class="nr-dd" data-dd="robot">
-        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Test robot<span class="nr-chev" aria-hidden="true"></span></button>
+        <button class="nr-dd-btn" type="button" aria-expanded="false" aria-controls="nr-dd-robot">Robots<span class="nr-chev" aria-hidden="true"></span></button>
         <div class="nr-dd-panel" id="nr-dd-robot">
-          <p class="nr-dd-h">Test robot</p>
+          <p class="nr-dd-h">Robots</p>
           <a class="nr-dd-item" href="robot.html"><span class="nr-dd-n">LOW 0</span><span class="nr-dd-t">Our first test robot: its drives, its falls and its 3-D places.</span></a>
           <a class="nr-dd-item" href="low1.html"><span class="nr-dd-n">LOW 1</span><span class="nr-dd-t">Our second test robot: xclean live on the robot, in a home and on a street.</span></a>
+          <a class="nr-dd-item" href="humanoid.html"><span class="nr-dd-n">Humanoid</span><span class="nr-dd-t">Our own design, in simulation. Not built yet.</span></a>
           <a class="nr-dd-item" href="simulator.html"><span class="nr-dd-n">Simulator</span><span class="nr-dd-t">Drive LOW 0 in our 3-D places, in your browser.</span></a>
         </div>
       </div>
@@ -213,6 +215,31 @@
       </div>
     </div>
   </section>
+
+  <!-- humanoid:start -->
+  <section class="h4-sec rb-home" id="humanoid" aria-labelledby="hu-home-h">
+    <div class="wrap">
+      <p class="eyebrow">In design &middot; simulation only</p>
+      <h2 class="h4-h2" id="hu-home-h"><span>Our own humanoid,</span> <span>in design.</span></h2>
+      <p class="h4-lead">We design its actuators, its hands and its body in-house, as one machine. We test it in a physics simulation. It is not built yet. We build the actuators and the hands first.</p>
+      <div class="hu-home-v">
+        <figure class="rb-fig hu-film">
+          <video controls muted playsinline preload="none" poster="img/humanoid/film_poster.jpg" width="1920" height="1080" aria-label="Film, 47 seconds, no sound, made on a computer: the humanoid walks through a dark hall; the camera passes its head, its feet and its chest and goes around it; a hand closes and opens; then three linear and four rotary actuators move; at the end the robot walks towards the camera">
+            <source src="img/humanoid/film_1080.mp4" type="video/mp4" media="(min-width: 900px)">
+            <source src="img/humanoid/film_720.mp4" type="video/mp4">
+          </video>
+          <figcaption><b>Film, 47 s, no sound. Computer simulation, not built.</b> The walk comes from our physics simulator. The hall, the light and the camera are computer graphics. The hands are simplified for the film and do not have their true proportions. &copy; 2026 Necessity Robotics. All rights reserved.</figcaption>
+        </figure>
+      </div>
+      <ul class="rb-nums hu-page-nums">
+          <li><b>98 of 100</b><span>simulated walks stayed up with pushes of 300 N</span></li><li><b>43 &rarr; 92 %</b><span>new thin, flat objects held by the simulated hand near a table edge, first and now</span></li><li><b>420 &rarr; 97 %</b><span>load on a rotary actuator in a sudden stop, as a share of its limit, first design and now</span></li>
+        </ul>
+      <div class="rb-home-cta">
+        <a class="btn rb-sub" href="humanoid.html">See the robot and its actuators <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+  <!-- humanoid:end -->
 
   <section class="h4-sec h4-places" id="places" aria-labelledby="h4-places-h">
     <div class="wrap">
@@ -489,5 +516,6 @@
 })();
 </script>
 <script type="module" src="js/home60/stage.js"></script>
+
 </body>
 </html>
