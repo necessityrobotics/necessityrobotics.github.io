@@ -37,4 +37,5 @@
 .v12 .hu-trk { position: relative; height: 10px; background: rgba(255,255,255,.07); } .v12 .hu-trk > i { display: block; height: 100%; background: #77777a; } .v12 .is-now .hu-trk > i { background: #c9a24a; } .v12 .hu-trk > .hu-lim { position: absolute; top: -4px; bottom: -4px; height: auto; width: 2px; background: #f2f2f2 !important; }
 @media (max-width: 520px) { .v12 .hu-prog { padding: 14px 14px 4px; } .v12 .hu-bar { grid-template-columns: 84px minmax(0, 1fr) 58px; gap: 8px; font-size: 13.5px; } }
 @media (min-width: 700px) { .v12 .hu-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.v12 .hu-card dl div + div { border-top: 1px solid rgba(255,255,255,.08); } .v12 .hu-card dl div:first-child dd { color: #e3bd68; font-weight: 600; } .v12 .hu-card dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .v12 .hu-shots { grid-template-columns: minmax(0, 1fr); } }
